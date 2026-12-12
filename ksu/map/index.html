@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KSU CAMPUS MAP｜京都産業大学のまわりの推しスポット</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1f2a33;--mute:#5c6670;--navy:#0a3d62;--accent:#e2572b;--line:#ddd6c8;--forest-dark:#0a3d62;--earth-orange:#e2572b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Kaku Gothic ProN","Meiryo",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header{background:linear-gradient(135deg,#0a3d62,#13597f);color:#fff;text-align:center;padding:36px 16px 90px}
+header .tags span{display:inline-block;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:2px 10px;margin:0 3px}
+header h1{font-size:clamp(26px,4.5vw,44px);letter-spacing:.06em;margin:12px 0 6px}
+header p{opacity:.9;font-size:15px}
+.wrap{max-width:1200px;margin:-60px auto 0;padding:0 16px 40px}
+.map-grid{display:grid;grid-template-columns:1.8fr 1fr;gap:20px}
+.map-wrapper{background:#e9eef0;border-radius:16px;padding:14px;box-shadow:0 8px 24px rgba(10,61,98,.12);display:flex;flex-direction:column;justify-content:center}
+.map-hint{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.panel{background:#fff;border-radius:16px;padding:22px;box-shadow:0 8px 24px rgba(10,61,98,.12);display:flex;flex-direction:column}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;margin-right:8px}
+.oshi-badge{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:6px}
+.panel h2{font-size:22px;margin:10px 0 2px}
+.panel .sub{color:var(--mute);font-size:14px;margin-bottom:10px}
+.tip{background:#fff5ef;border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:14px;margin:12px 0}
+.tip b{color:var(--accent)}
+.access{font-size:13px;color:var(--mute)}
+.navs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto;padding-top:14px}
+.nav-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 6px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.nav-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+section{margin-top:34px}
+section h3{font-size:20px;border-bottom:3px solid var(--navy);padding-bottom:6px;margin-bottom:14px}
+.reviews{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 4px 14px rgba(10,61,98,.08)}
+.rv{border-bottom:1px solid #eee;padding:8px 0;font-size:14px}.rv:last-child{border:0}
+.rv .st{color:#f59e0b}.rv .meta{font-size:12px;color:var(--mute)}
+.access-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ac{background:#fff;border-radius:12px;padding:14px;box-shadow:0 4px 14px rgba(10,61,98,.08);font-size:14px}.ac b{display:block;font-size:15px;margin-bottom:4px}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
+@media(max-width:860px){.map-grid{grid-template-columns:1fr}.access-cards{grid-template-columns:1fr}}
+/* ジオラマ風3Dマップ */
+    .map3d-scene {
+      perspective: 1400px;
+      padding: 6px 4px 14px;
+    }
+
+    .map3d {
+      position: relative;
+      border-radius: 14px;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx, 12deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.25s ease-out;
+      box-shadow: 0 30px 40px -18px rgba(29, 53, 42, 0.55), 0 8px 14px rgba(29, 53, 42, 0.18);
+    }
+
+    .map3d img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+    }
+
+    .map3d::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      pointer-events: none;
+      background: linear-gradient(160deg, rgba(255,255,255,0.18), rgba(255,255,255,0) 40%, rgba(0,0,0,0.12));
+    }
+
+    .map3d .route {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      transform: translateZ(8px);
+    }
+
+    .route path {
+      fill: none;
+      stroke: #fff4e6;
+      stroke-width: 5;
+      stroke-dasharray: 12 10;
+      stroke-linecap: round;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.45));
+      animation: busflow 1.2s linear infinite;
+    }
+
+    @keyframes busflow {
+      to { stroke-dashoffset: -22; }
+    }
+
+    /* 浮かぶピン */
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -100%) translateZ(40px);
+      transform-style: preserve-3d;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: inherit;
+    }
+
+    .pin-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: float 2.6s ease-in-out infinite;
+      transition: transform 0.25s ease;
+    }
+
+    .map-pin:nth-child(3) .pin-body { animation-delay: -0.6s; }
+    .map-pin:nth-child(4) .pin-body { animation-delay: -1.3s; }
+    .map-pin:nth-child(5) .pin-body { animation-delay: -1.9s; }
+
+    @keyframes float {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -8px; }
+    }
+
+    .pin-head {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--forest-dark);
+      color: #fff;
+      font-weight: bold;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      border: 3px solid #fff;
+      box-shadow: 0 6px 10px rgba(0,0,0,0.35);
+    }
+
+    .map-pin.oshi .pin-head {
+      background: var(--earth-orange);
+    }
+
+    .pin-stem {
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 12px solid #fff;
+      margin-top: -2px;
+    }
+
+    .pin-label {
+      position: absolute;
+      bottom: 100%;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      background: rgba(255,255,255,0.94);
+      color: var(--forest-dark);
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    }
+
+    .map-pin.oshi .pin-label::before {
+      content: "★ ";
+      color: var(--earth-orange);
+    }
+
+    .pin-shadow {
+      width: 26px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.35);
+      filter: blur(2px);
+      margin-top: 2px;
+      animation: shadow 2.6s ease-in-out infinite;
+    }
+
+    .map-pin:nth-child(3) .pin-shadow { animation-delay: -0.6s; }
+    .map-pin:nth-child(4) .pin-shadow { animation-delay: -1.3s; }
+    .map-pin:nth-child(5) .pin-shadow { animation-delay: -1.9s; }
+
+    @keyframes shadow {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(0.7); opacity: 0.45; }
+    }
+
+    .map-pin:hover .pin-body,
+    .map-pin.active .pin-body {
+      transform: scale(1.22);
+    }
+
+    .map-pin.active .pin-head {
+      box-shadow: 0 0 0 6px rgba(255,255,255,0.55), 0 10px 16px rgba(0,0,0,0.4);
+    }
+
+    @media (max-width: 600px) {
+      .map3d-scene { padding-top: 34px; }
+      .pin-head { width: 26px; height: 26px; font-size: 0.8rem; border-width: 2px; }
+      .pin-stem { border-left-width: 5px; border-right-width: 5px; border-top-width: 8px; }
+      .pin-label { font-size: 0.62rem; padding: 0.1rem 0.4rem; margin-bottom: 3px; }
+      .map-pin:not(.active) .pin-label { display: none; }
+      .map-pin:hover .pin-body, .map-pin.active .pin-body { transform: scale(1.1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pin-body, .pin-shadow, .route path { animation: none; }
+    }
+</style>
+</head>
+<body>
+<header>
+  <div class="tags"><span>京都産業大学</span><span>上賀茂</span><span>大学生の推しスポット</span></div>
+  <h1>KSU CAMPUS MAP</h1>
+  <p>授業のあとに、ちょっと寄りたい。京産大のまわりの推しスポット6選</p>
+</header>
+<div class="wrap">
+  <div class="map-grid">
+    <div class="map-wrapper">
+      <div class="map-hint"><span>📍 ピンを押して詳細をチェック</span><span>★＝推しスポット</span></div>
+      <div class="map3d-scene" id="ksu-map"><div class="map3d" id="map3d">
+        <img src="map.jpg" alt="京都産業大学のまわりのジオラマ風イラストマップ">
+        <button class="map-pin active" data-id="0" style="left:32.7%; top:34.8%;" aria-label="1. 京都産業大学"><span class="pin-body"><span class="pin-label">京都産業大学</span><span class="pin-head">1</span><span class="pin-stem"></span></span><span class="pin-shadow"></span></button><button class="map-pin oshi" data-id="1" style="left:50.8%; top:18.9%;" aria-label="2. 神山天文台"><span class="pin-body"><span class="pin-label">神山天文台</span><span class="pin-head">2</span><span class="pin-stem"></span></span><span class="pin-shadow"></span></button><button class="map-pin oshi" data-id="2" style="left:20.5%; top:63.2%;" aria-label="3. 上賀茂神社"><span class="pin-body"><span class="pin-label">上賀茂神社</span><span class="pin-head">3</span><span class="pin-stem"></span></span><span class="pin-shadow"></span></button><button class="map-pin" data-id="3" style="left:32.7%; top:74.9%;" aria-label="4. 上賀茂手づくり市"><span class="pin-body"><span class="pin-label">上賀茂手づくり市</span><span class="pin-head">4</span><span class="pin-stem"></span></span><span class="pin-shadow"></span></button><button class="map-pin" data-id="4" style="left:71.2%; top:63.2%;" aria-label="5. 深泥池"><span class="pin-body"><span class="pin-label">深泥池</span><span class="pin-head">5</span><span class="pin-stem"></span></span><span class="pin-shadow"></span></button><button class="map-pin" data-id="5" style="left:77.8%; top:28.1%;" aria-label="6. 国際会館駅"><span class="pin-body"><span class="pin-label">国際会館駅</span><span class="pin-head">6</span><span class="pin-stem"></span></span><span class="pin-shadow"></span></button>
+      </div></div>
+    </div>
+    <div class="panel">
+      <div><span class="num" id="dNum">1</span><span class="oshi-badge" id="dOshi">★ 推し</span></div>
+      <h2 id="dTitle"></h2>
+      <p class="sub" id="dSub"></p>
+      <p id="dDesc"></p>
+      <div class="tip"><b>🎒 大学生向けポイント</b><br><span id="dTip"></span></div>
+      <p class="access">🚌 <span id="dAccess"></span></p>
+      <div class="navs"><button class="nav-btn active" data-id="0">1. 京都産業大学</button><button class="nav-btn" data-id="1">2. 神山天文台</button><button class="nav-btn" data-id="2">3. 上賀茂神社</button><button class="nav-btn" data-id="3">4. 上賀茂手づくり市</button><button class="nav-btn" data-id="4">5. 深泥池</button><button class="nav-btn" data-id="5">6. 国際会館駅</button></div>
+    </div>
+  </div>
+
+  <section>
+    <h3>💬 みんなのクチコミ（<span id="rvSpot"></span>）</h3>
+    <div class="reviews" id="reviews"><p class="access">読み込み中…</p></div>
+    <p class="access" style="margin-top:6px">クチコミはSupabaseに貯まったデータを表示しています（講座用のデモデータ）。</p>
+  </section>
+
+  <section>
+    <h3>🚃 大学への行き方</h3>
+    <div class="access-cards">
+      <div class="ac"><b>国際会館駅から</b>京都バス40系統で最短9分。本数が多くていちばん便利。</div>
+      <div class="ac"><b>二軒茶屋駅（叡電）から</b>無料シャトルバスで大学へ。日・祝は運休。</div>
+      <div class="ac"><b>出町柳駅前から</b>京都バス36系統で約20分、快速35系統で約25分。街に出る拠点にも。</div>
+    </div>
+  </section>
+</div>
+<footer>京都産業大学 AIバイブコーディング講座のお手本です（地図はAIで作ったイメージ図で、実際の位置とは異なります）</footer>
+<script>
+const SPOTS=[{"name": "京都産業大学", "x": 32.7, "y": 34.8, "oshi": false, "sub": "上賀茂本山のキャンパス", "desc": "10学部がひとつのキャンパスに集まる大学。坂の上に建物が並び、晴れた日は京都の街が見わたせます。", "tip": "図書館は広くて集中できる。昼の食堂は混むので少し時間をずらすのがコツ。", "access": "国際会館駅から京都バス40系統で最短9分／二軒茶屋駅から無料シャトルバス"}, {"name": "神山天文台", "x": 50.8, "y": 18.9, "oshi": true, "sub": "キャンパスの中にある天文台", "desc": "口径1.3mの「荒木望遠鏡」がある、私立大学では国内最大級の天文台。創立者が天文学者だったことから生まれました。", "tip": "土曜日の天体観望会は要予約。夕方の景色もおすすめ。", "access": "キャンパス内（坂を上った先）"}, {"name": "上賀茂神社", "x": 20.5, "y": 63.2, "oshi": true, "sub": "世界遺産・賀茂別雷神社", "desc": "京都でもっとも古い神社のひとつ。境内を流れる「ならの小川」が気持ちいい。京産大は「賀茂の水まつり」の活性化にも取り組んでいます。", "tip": "入学したらまず友だちと行きたい場所。", "access": "大学からシャトルバス（上賀茂神社方面）"}, {"name": "上賀茂手づくり市", "x": 32.7, "y": 74.9, "oshi": false, "sub": "毎月第4日曜日", "desc": "上賀茂神社の境内、ならの小川沿いに手づくりのお店が並ぶ月1回の市。アクセサリーや焼き菓子、パンなど。", "tip": "朝早めに行くと人気のお店も見られる。次回は12月27日（日）。", "access": "上賀茂神社の境内"}, {"name": "深泥池", "x": 71.2, "y": 63.2, "oshi": false, "sub": "浮島のある天然記念物の池", "desc": "氷河期から生き残った動植物が今も見られる、市街地のすぐそばの貴重な湿原。池の中には浮島があります。", "tip": "卒論や課題に疲れたときの散歩に。夜は暗いので明るいうちに。", "access": "北山駅から徒歩15分ほど"}, {"name": "国際会館駅", "x": 77.8, "y": 28.1, "oshi": false, "sub": "通学の玄関口・地下鉄烏丸線の終点", "desc": "大学へは京都バス40系統で最短9分。となりの国立京都国際会館や宝が池公園も気持ちいい場所です。", "tip": "始発駅なので地下鉄に座りやすい。朝のバスは混むので早めに。", "access": "地下鉄烏丸線 国際会館駅"}];
+const SB='https://jlcvrwamtsjzdvpnczii.supabase.co', KEY='sb_publishable_4qOIxoIVb2NTaGTdWt2DpQ_iqdmzq62';
+let REV=[];
+const pins=document.querySelectorAll('.map-pin'), navs=document.querySelectorAll('.nav-btn');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showReviews(name){
+  document.getElementById('rvSpot').textContent=name;
+  const list=REV.filter(r=>r.spot===name);
+  const el=document.getElementById('reviews');
+  if(!REV.length){return;}
+  if(!list.length){el.innerHTML='<p class="access">まだクチコミがありません。</p>';return;}
+  const avg=list.reduce((s,r)=>s+(+r.rating||0),0)/list.length;
+  el.innerHTML='<p style="font-weight:700;margin-bottom:4px">平均 <span class="st">★</span>'+avg.toFixed(1)+'（'+list.length+'件）</p>'+list.slice(0,6).map(r=>'<div class="rv"><span class="st">'+'★'.repeat(+r.rating||0)+'</span> <span class="meta">'+esc(r.grade)+'・'+esc(r.genre)+'</span><div>'+esc(r.comment)+'</div></div>').join('');
+}
+function selectSpot(i){
+  const s=SPOTS[i];
+  dNum.textContent=i+1; dTitle.textContent=s.name; dSub.textContent=s.sub; dDesc.textContent=s.desc; dTip.textContent=s.tip; dAccess.textContent=s.access;
+  dOshi.style.display=s.oshi?'inline-block':'none';
+  pins.forEach((p,j)=>p.classList.toggle('active',j===i)); navs.forEach((b,j)=>b.classList.toggle('active',j===i));
+  showReviews(s.name);
+}
+pins.forEach(p=>p.addEventListener('click',()=>selectSpot(+p.dataset.id)));
+navs.forEach(b=>b.addEventListener('click',()=>selectSpot(+b.dataset.id)));
+const scene=document.getElementById('ksu-map'), map3d=document.getElementById('map3d');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  scene.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;map3d.style.setProperty('--ry',(x*10).toFixed(2)+'deg');map3d.style.setProperty('--rx',(12-y*8).toFixed(2)+'deg');});
+  scene.addEventListener('pointerleave',()=>{map3d.style.setProperty('--ry','0deg');map3d.style.setProperty('--rx','12deg');});
+}
+selectSpot(0);
+fetch(SB+'/rest/v1/ksu_reviews_demo?select=spot,genre,grade,rating,comment&order=created_at.desc&limit=500',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}})
+ .then(r=>r.json()).then(j=>{REV=Array.isArray(j)?j:[];showReviews(dTitle.textContent);})
+ .catch(()=>{document.getElementById('reviews').innerHTML='<p class="access">クチコミを読み込めませんでした。</p>';});
+</script>
+</body>
+</html>

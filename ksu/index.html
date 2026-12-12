@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>京都産業大学 AIバイブコーディング講座｜講座サイト</title>
+<link rel="stylesheet" href="../style.css">
+<style>header{background:#0a3d62}.note{font-size:13px;color:var(--mute)}</style>
+<style>
+.stp-progress{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:14px;color:var(--mute)}
+.stp-bar{flex:1;height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden}.stp-bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+.stp-card{scroll-margin-top:64px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.stp-card.open{border:2px solid var(--brand);box-shadow:0 4px 14px rgba(5,168,221,.15)}
+.stp-head{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:14px 18px;font:inherit;text-align:left;cursor:pointer}
+.stp-num{flex:none;width:32px;height:32px;border-radius:50%;background:#e5e7eb;color:var(--ink);display:grid;place-items:center;font-weight:900}
+.stp-card.open .stp-num{background:var(--brand);color:#fff}.stp-card.done .stp-num{background:var(--good);color:#fff}
+.stp-title{flex:1;font-weight:700;font-size:16px}.stp-min{font-size:13px;color:var(--mute)}
+.stp-state{font-size:13px;font-weight:700;color:var(--good);min-width:3.5em;text-align:right}
+.stp-card.done .stp-title{color:var(--mute)}
+.stp-body{display:none;padding:4px 18px 18px}.stp-card.open .stp-body{display:block}
+.stp-foot{margin-top:16px;text-align:right}
+.pop-wrap{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:50}
+.pop-p{position:absolute;width:10px;height:14px;border-radius:2px;will-change:transform,opacity;animation:popfly 1s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes popfly{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.pop-txt{position:absolute;transform:translate(-50%,-50%);font-weight:900;font-size:30px;color:var(--brand);text-shadow:0 2px 0 #fff,0 0 12px #fff;white-space:nowrap;animation:poptxt 1s ease-out forwards}
+@keyframes poptxt{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}25%{transform:translate(-50%,-90%) scale(1.25);opacity:1}100%{transform:translate(-50%,-160%) scale(1);opacity:0}}
+.stp-card.justdone .stp-num{animation:numpop .5s ease}
+@keyframes numpop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
+</style>
+</head>
+<body>
+<header><h1>京都産業大学 AIバイブコーディング講座</h1><span class="sub">U23 AIチャンピオンシップ 講座②｜つくる → 公開する → 貯める → 見る</span></header>
+<main>
+<section id="make" class="on">
+  <h2>上から順に、1つずつ進めよう</h2>
+  <p class="lead">終わったら「できた！次へ」を押すと、次のステップが開きます。迷ったら、まわりの人や講師に声をかけてください。</p>
+  <div class="card" style="border-left:4px solid var(--brand)">
+    <h3>今日いちばん伝えたいこと</h3>
+    <p style="margin:0"><b>AI活用の鍵を握るのは「貯めること」。</b>自分たちだけのデータが貯まるほど、AIはもっと役に立ちます。今日は、つくる・公開する・貯める・見る、をひと通り体験します。</p>
+  </div>
+  <div class="stp-progress"><span>進み具合</span><div class="stp-bar"><i></i></div><b id="stpCount">0 / 11</b><button class="btn ghost" id="stpReset" type="button" style="padding:4px 10px;font-size:12px">はじめから</button></div>
+  <div class="stp-card" data-step="1">
+    <button class="stp-head" type="button"><span class="stp-num">1</span><span class="stp-title">アイスブレイク：キャラカードをつくって話そう</span><span class="stp-min">10分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <p>MBTIと動物を選ぶと、AIがあなた専用のキャラクターカードを作ります。できたら、まわりの人と見せ合いましょう。</p>
+      <p><a class="btn" href="https://u23-icebreak.vercel.app/?s=ksu-1216" target="_blank" rel="noopener">アイスブレイクを開く</a></p>
+      <p class="note">話すこと：① カードのキャラと、自分に似ているところ　② 「こんなのあったら」と思うもの<br>本名や連絡先などは入力しないでください。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+  <div class="stp-card" data-step="2">
+    <button class="stp-head" type="button"><span class="stp-num">2</span><span class="stp-title">アカウントを準備する（GitHub・Vercel・Supabase）</span><span class="stp-min">8分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <p>まだの人は、ここで作ります。<b>GitHubを最初に作り、VercelとSupabaseは「GitHubで続ける（Continue with GitHub）」</b>で作ると、いちばん早く終わります。</p>
+      <ol style="line-height:1.9;padding-left:1.3em;margin:0">
+        <li><a href="https://github.com/signup" target="_blank" rel="noopener">GitHub</a>：メールアドレス・パスワード・ユーザー名を決めて作成（メールに届く確認コードを入れる）</li>
+        <li><a href="https://vercel.com/signup" target="_blank" rel="noopener">Vercel</a>：Hobby（無料）を選び、Continue with GitHub</li>
+        <li><a href="https://supabase.com/dashboard/sign-up" target="_blank" rel="noopener">Supabase</a>：Continue with GitHub</li>
+      </ol>
+      <p class="note">作成済みの人は、3つともログインできるかだけ確かめて、次へ進んでください。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+  <div class="stp-card" data-step="3">
+    <button class="stp-head" type="button"><span class="stp-num">3</span><span class="stp-title">きょうのゴールを見る</span><span class="stp-min">2分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <p>今日は、<b>京都産業大学のまわりの観光MAP</b>を自分のAIで作り、自分のURLで公開します。さらに、<b>クチコミをSupabaseに貯めて、ダッシュボードで見る</b>ところまで進みます。</p>
+      <p><a class="btn" href="map/" target="_blank" rel="noopener">お手本のMAPを開く</a> <a class="btn ghost" href="dashboard.html?demo=1" target="_blank" rel="noopener">お手本のダッシュボードを開く</a></p>
+      <p class="note">だれに・なにを・どんな形で見せるかは自由です。お手本と同じでなくてOK。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+  <div class="stp-card" data-step="4">
+    <button class="stp-head" type="button"><span class="stp-num">4</span><span class="stp-title">考える：AIに質問してもらい、プロンプトを一緒に作る</span><span class="stp-min">7分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <p>下の文をコピーして、〇〇を書きかえてAIに貼ります。AIの質問に答えていくと、頼み方（プロンプト）ができあがります。</p>
+<pre class="prompt" id="p1">京都産業大学（京都市北区上賀茂）のまわりの、大学生向けの観光MAPのWebページを作りたいです。
+だれに：〇〇
+なにを：〇〇
+形：〇〇
+作る前に、私に質問を3つして、AIにWebページを作ってもらうためのプロンプトを一緒に作ってください。</pre>
+<button class="btn" data-copy="p1">プロンプトをコピー</button>
+      <p class="note">例）だれに：京産大に入ったばかりの1年生／なにを：授業のあとに寄れる場所／形：地図のピンを押すと説明が出る<br>スポットの例：上賀茂神社、神山天文台、深泥池、国際会館駅、二軒茶屋駅、出町柳、上賀茂手づくり市</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+  <div class="stp-card" data-step="5">
+    <button class="stp-head" type="button"><span class="stp-num">5</span><span class="stp-title">AIで作る：index.html を1ファイルで書いてもらう</span><span class="stp-min">5分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <div class="grid2"><div>
+<pre class="prompt" id="p2">上のプロンプトで、index.html の1ファイルだけで動くWebページを作ってください。
+CSSとJavaScriptも同じファイルに入れて、全文を1つのコードで返してください。</pre>
+<button class="btn" data-copy="p2">プロンプトをコピー</button>
+      <p class="note">返ってきたコードは、右上のコピーボタンで全部コピーします。途中で切れたら「続きを書いて」と頼みます。</p>
+      </div><div><p class="note" style="margin:0">▶ 作業動画：AIに作ってもらう</p><video controls preload="none" poster="../videos/v1.jpg" src="../videos/v1.mp4" style="width:100%;border-radius:8px;margin-top:6px"></video></div></div>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+  <div class="stp-card" data-step="6">
+    <button class="stp-head" type="button"><span class="stp-num">6</span><span class="stp-title">GitHubに置く：箱を作って index.html を保存</span><span class="stp-min">8分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <div class="grid2"><div>
+      <ol style="margin:0;padding-left:1.3em;line-height:1.9">
+        <li>「GitHubで新しく作る」を押す</li>
+        <li>名前は <b>ksu-map</b>、<b>Add README を On</b> → Create repository</li>
+        <li><b>Add file → Create new file</b></li>
+        <li>名前は <b>index.html</b>、AIのコードを貼り付け</li>
+        <li><b>Commit changes...</b> → もう一度 <b>Commit changes</b></li>
+      </ol>
+      <p style="margin-top:10px"><a class="btn" href="https://github.com/new" target="_blank" rel="noopener">GitHubで新しく作る</a></p>
+      </div><div><p class="note" style="margin:0">▶ 作業動画：箱（リポジトリ）を作る</p><video controls preload="none" poster="../videos/v2.jpg" src="../videos/v2.mp4" style="width:100%;border-radius:8px;margin-top:6px"></video><p class="note" style="margin:10px 0 0">▶ 作業動画：index.html を置いて保存</p><video controls preload="none" poster="../videos/v3.jpg" src="../videos/v3.mp4" style="width:100%;border-radius:8px;margin-top:6px"></video></div></div>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+  <div class="stp-card" data-step="7">
+    <button class="stp-head" type="button"><span class="stp-num">7</span><span class="stp-title">Vercelで公開：自分のURLを開く</span><span class="stp-min">7分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <div class="grid2"><div>
+      <ol style="margin:0;padding-left:1.3em;line-height:1.9">
+        <li>「Vercelを開く」を押す</li>
+        <li>ksu-map の <b>Import</b>（出ないときは左の選択で自分のGitHubの名前）</li>
+        <li>何も変えずに <b>Deploy</b></li>
+        <li>Continue to Project → Domains の下の <b>URL</b> を開く</li>
+        <li>まわりの人とURLを見せ合う</li>
+      </ol>
+      <p style="margin-top:10px"><a class="btn" href="https://vercel.com/new" target="_blank" rel="noopener">Vercelを開く</a></p>
+      </div><div><p class="note" style="margin:0">▶ 作業動画：Vercelで公開する</p><video controls preload="none" poster="../videos/v4.jpg" src="../videos/v4.mp4" style="width:100%;border-radius:8px;margin-top:6px"></video></div></div>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+  <div class="stp-card" data-step="8">
+    <button class="stp-head" type="button"><span class="stp-num">8</span><span class="stp-title">Supabase：データの箱（プロジェクト）と表をつくる</span><span class="stp-min">8分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <ol style="margin:0 0 10px;padding-left:1.3em;line-height:1.9">
+        <li><a href="https://supabase.com/dashboard/projects" target="_blank" rel="noopener">Supabase</a>で <b>New project</b></li>
+        <li>名前は <b>ksu-reviews</b>。Database Password は <b>Generate a password</b> を押すだけでOK。Region は <b>Northeast Asia (Tokyo)</b> → <b>Create new project</b>（1〜2分待つ）</li>
+        <li>左のメニューの <b>SQL Editor</b> を開き、下のSQLを貼って右下の <b>Run</b></li>
+        <li>「Success. No rows returned」と出たらOK。左の <b>Table Editor</b> に <b>reviews</b> ができています</li>
+      </ol>
+<pre class="prompt" id="sql1">-- クチコミを貯める表をつくる
+create table reviews (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  spot text not null,
+  genre text,
+  grade text,
+  rating int check (rating between 1 and 5),
+  comment text
+);
+-- 安全のための設定：だれでも「読む」だけできる
+alter table reviews enable row level security;
+create policy "誰でも読める" on reviews for select using (true);</pre>
+<button class="btn" data-copy="sql1">表をつくるSQLをコピー</button>
+      <p class="note">SQL（エスキューエル）は、データの箱に「こんな表を作って」と頼むための言葉です。自分で書けなくても、AIに作ってもらえます。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+  <div class="stp-card" data-step="9">
+    <button class="stp-head" type="button"><span class="stp-num">9</span><span class="stp-title">クチコミを入れる：自分で書く＋AIで増やす</span><span class="stp-min">7分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <div class="grid2"><div>
+      <p><b>① 自分のクチコミを1〜2件</b><br>〇〇を書きかえて、SQL Editor で Run します。</p>
+<pre class="prompt" id="sql2">insert into reviews (spot, genre, grade, rating, comment) values
+('〇〇', '〇〇', '〇年', 5, 'ここに自分のクチコミを書く');</pre>
+<button class="btn" data-copy="sql2">自分のクチコミ用SQLをコピー</button>
+      <p class="note">genre（ジャンル）の例：カフェ・ごはん／自然・散歩／神社・歴史／勉強・作業／遊び・買い物／交通・アクセス<br>grade（学年）の例：1年／2年／3年／4年／院生</p>
+      </div><div>
+      <p><b>② AIでクチコミを10件ふやす</b><br>AIに頼んで、返ってきたSQLをそのまま SQL Editor に貼って Run します。</p>
+<pre class="prompt" id="ai1">京都産業大学のまわりのスポット（上賀茂神社、神山天文台、深泥池、国際会館駅、二軒茶屋駅、出町柳、上賀茂手づくり市、京都産業大学）について、大学生が書いたような短いクチコミを10件作ってください。
+・genre は「カフェ・ごはん／自然・散歩／神社・歴史／勉強・作業／遊び・買い物／交通・アクセス」から選ぶ
+・grade は「1年／2年／3年／4年／院生」から選ぶ
+・rating は 1〜5
+・実在の人の名前やお店の悪口は書かない
+次のSQLの形で、1つのコードとして返してください。
+insert into reviews (spot, genre, grade, rating, comment) values (...), (...);</pre>
+<button class="btn ghost" data-copy="ai1">AIへの頼み方をコピー</button>
+      </div></div>
+      <p class="note">Table Editor で reviews を開くと、1行ずつ貯まっているのが見えます。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+  <div class="stp-card" data-step="10">
+    <button class="stp-head" type="button"><span class="stp-num">10</span><span class="stp-title">ダッシュボードで見る・AIで分析する</span><span class="stp-min">7分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <ol style="margin:0;padding-left:1.3em;line-height:1.9">
+        <li>Supabaseの左下 <b>Project Settings → API Keys</b> で <b>Publishable key</b> をコピー（<b>secret キーは使わない</b>）</li>
+        <li><b>Data API</b> の画面で <b>Project URL</b> をコピー</li>
+        <li>下のボタンでダッシュボードを開き、2つを貼って「つないで表示する」</li>
+        <li>「分析の頼み方＋データをコピー」を押して、AIに貼る</li>
+      </ol>
+      <p style="margin-top:10px"><a class="btn" href="dashboard.html" target="_blank" rel="noopener">ダッシュボードを開く</a> <a class="btn ghost" href="dashboard.html?demo=1" target="_blank" rel="noopener">講師のデモを見る</a></p>
+      <p class="note">データが増えるほど、見えてくることが増えます。これが「貯める」の力です。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+  <div class="stp-card" data-step="11">
+    <button class="stp-head" type="button"><span class="stp-num">11</span><span class="stp-title">U23 AIチャンピオンシップへ：つくりたいものを1つ決める</span><span class="stp-min">5分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <p><b>お題：だれの、どんな困りごとを助けるアプリをつくる？</b><br>今日の型（AIで作る → GitHub → Vercel → Supabaseに貯める）で、U23の作品がつくれます。</p>
+      <ul style="line-height:1.9;margin:0;padding-left:1.3em">
+        <li>プレエントリー締切：<b>1月15日（金）23:59</b></li>
+        <li>本エントリー（作品提出）締切：<b>1月29日（金）23:59</b>（個人またはチーム5名まで）</li>
+        <li>学内審査・代表決定：<b>2月5日（金）13:00〜</b></li>
+        <li>審査の観点：主体性・好き／新奇性・面白さ／カタチにする力／AI活用力／伝える力／安心して使える設計</li>
+      </ul>
+      <p style="margin-top:10px"><a class="btn" href="https://u23-ksu.vercel.app/" target="_blank" rel="noopener">U23 京産大の大会ページを開く</a></p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+  <details class="card" style="padding:14px 18px">
+    <summary style="cursor:pointer;font-weight:700">⭐ 早く終わった人へ：MAPを直す・ジオラマ風にする</summary>
+    <div class="grid2" style="margin-top:12px"><div>
+      <p><b>直す</b>：同じAIのチャットで頼み、全文をコピー → GitHubで index.html の鉛筆マーク → 全部置きかえ → Commit</p>
+<pre class="prompt" id="p3">いまのHTMLに、〇〇（例：雨の日でも行けるスポットのコーナー）を追加してください。
+変更したあとの index.html の全文を返してください。</pre>
+<button class="btn ghost" data-copy="p3">直し方の頼み方をコピー</button>
+      </div><div>
+      <p><b>ジオラマ風にする</b>：画像を作って map.jpg で保存 → GitHubの Add file → Upload files</p>
+<pre class="prompt" id="p4">京都市北区・京都産業大学のまわりの観光地図を、ジオラマ風の3Dイラストで作ってください。
+・斜め上から見下ろした立体的な地形（アイソメトリック）、横長（16:9）
+・奥（上）に山の斜面に建つ大学のキャンパスと、白いドームの天文台
+・左手前に、朱色の鳥居と森に囲まれた神社と、そばを流れる小川
+・右側に、浮島のある静かな池
+・右奥に、近代的な大きな会議場の建物と地下鉄の駅の入口
+・手前に、川（賀茂川）と、カフェや店が並ぶ街並み
+・それぞれを結ぶ道路と、走るバス
+・冬の晴れた日、やさしい色合い
+・文字や地名は入れない</pre>
+<button class="btn ghost" data-copy="p4">画像の頼み方をコピー</button>
+<pre class="prompt" id="p5">地図を、同じフォルダにある map.jpg の画像に置きかえてください。
+ピンは画像の上に置き、影をつけてふわふわ浮かぶようにしてください。
+変更したあとの index.html の全文を返してください。</pre>
+<button class="btn ghost" data-copy="p5">HTMLの頼み方をコピー</button>
+    </div></div>
+  </details>
+
+  <p class="note" style="text-align:right">動画の音声：VOICEVOX:玄野武宏</p>
+</section>
+</main>
+<div id="toast" style="display:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#333;color:#fff;padding:8px 16px;border-radius:8px;z-index:60"></div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=async function(){var t=document.getElementById(b.dataset.copy).innerText;try{await navigator.clipboard.writeText(t);var o=document.getElementById('toast');o.textContent='コピーしました';o.style.display='block';clearTimeout(o._h);o._h=setTimeout(function(){o.style.display='none'},1600);}catch(e){}}});
+</script>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('#make .stp-card'));
+  var KEY='vc-ksu-done', done={};
+  try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+  function paint(){
+    var n=0;cards.forEach(function(c){var d=!!done[c.dataset.step];c.classList.toggle('done',d);c.querySelector('.stp-state').textContent=d?'✓ できた':'';if(d)n++;});
+    document.getElementById('stpCount').textContent=n+' / '+cards.length;
+    document.querySelector('.stp-bar i').style.width=(n/cards.length*100)+'%';
+  }
+  function pop(btn,big){
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var r=btn.getBoundingClientRect(),w=document.createElement('div');w.className='pop-wrap';
+    w.style.left=(r.left+r.width/2)+'px';w.style.top=(r.top+r.height/2)+'px';
+    var cols=['#05a8dd','#f59e0b','#ef4444','#10b981','#8b5cf6','#ec4899','#facc15'],n=big?90:40;
+    for(var i=0;i<n;i++){var e=document.createElement('i');e.className='pop-p';var a=Math.random()*Math.PI*2,d=(big?160:90)+Math.random()*(big?260:140);
+      e.style.background=cols[i%cols.length];e.style.setProperty('--dx',Math.cos(a)*d+'px');e.style.setProperty('--dy',(Math.sin(a)*d-60)+'px');e.style.setProperty('--r',(Math.random()*720-360)+'deg');
+      e.style.animationDuration=(0.8+Math.random()*0.6)+'s';w.appendChild(e);}
+    
+    document.body.appendChild(w);setTimeout(function(){w.remove()},1600);
+  }
+  function open(c,scroll){cards.forEach(function(x){x.classList.toggle('open',x===c)});if(scroll)c.scrollIntoView({behavior:'smooth',block:'start'});}
+  cards.forEach(function(c,i){
+    c.querySelector('.stp-head').onclick=function(){if(c.classList.contains('open')){c.classList.remove('open')}else{open(c,false)}};
+    c.querySelector('.stp-done').onclick=function(){var b=this;done[c.dataset.step]=1;save();paint();
+      var all=cards.every(function(x){return done[x.dataset.step]});pop(b,all);
+      c.classList.add('justdone');setTimeout(function(){c.classList.remove('justdone')},600);
+      if(cards[i+1])setTimeout(function(){open(cards[i+1],true)},550);};
+  });
+  document.getElementById('stpReset').onclick=function(){done={};save();paint();open(cards[0],true);};
+  paint();
+  var first=cards.filter(function(c){return !done[c.dataset.step]})[0]||cards[cards.length-1];open(first,false);
+})();
+</script>
+</body>
+</html>

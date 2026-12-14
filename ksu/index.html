@@ -37,6 +37,10 @@
   <div class="card" style="border-left:4px solid var(--brand)">
     <h3>今日いちばん伝えたいこと</h3>
     <p style="margin:0"><b>AI活用の鍵を握るのは「貯めること」。</b>自分たちだけのデータが貯まるほど、AIはもっと役に立ちます。今日は、つくる・公開する・貯める・見る、をひと通り体験します。</p>
+    <p style="margin:10px 0 0;font-size:14px;color:var(--mute)">目指すのは、<b>使うほどデータが貯まる武器</b>。たとえば…<br>
+    ・授業・学び：講義ノート×振り返り → 自分の学び方が見える<br>
+    ・サークル・部活：練習・活動ログ → チームの成長が見える<br>
+    ・就活・キャリア：自己分析ノート → 自分の強みが言葉になる</p>
   </div>
   <div class="stp-progress"><span>進み具合</span><div class="stp-bar"><i></i></div><b id="stpCount">0 / 11</b><button class="btn ghost" id="stpReset" type="button" style="padding:4px 10px;font-size:12px">はじめから</button></div>
   <div class="stp-card" data-step="1">
@@ -211,7 +215,7 @@ insert into reviews (spot, genre, grade, rating, comment) values (...), (...);</
     <summary style="cursor:pointer;font-weight:700">⭐ 早く終わった人へ：MAPを直す・ジオラマ風にする</summary>
     <div class="grid2" style="margin-top:12px"><div>
       <p><b>直す</b>：同じAIのチャットで頼み、全文をコピー → GitHubで index.html の鉛筆マーク → 全部置きかえ → Commit</p>
-<pre class="prompt" id="p3">いまのHTMLに、〇〇（例：雨の日でも行けるスポットのコーナー）を追加してください。
+<pre class="prompt" id="p3">いまのHTMLに、〇〇（例：オープンキャンパスの前後に回れるモデルコース）を追加してください。
 変更したあとの index.html の全文を返してください。</pre>
 <button class="btn ghost" data-copy="p3">直し方の頼み方をコピー</button>
       </div><div>

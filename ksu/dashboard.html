@@ -123,7 +123,7 @@ $('go').onclick=()=>load();$('reload').onclick=()=>load(new URLSearchParams(loca
 $('copyAI').onclick=async()=>{
   const head='spot,genre,grade,rating,comment';
   const csv=rows.map(r=>[r.spot,r.genre,r.grade,r.rating,r.comment].map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
-  const text=`次のデータは、京都産業大学の学生が書いた「大学のまわりのスポット」のクチコミです（CSV形式）。
+  const text=`次のデータは、京都産業大学の学生が、オープンキャンパスに来る高校生に向けて書いた「大学のまわりのおすすめスポット」のクチコミです（CSV形式）。
 このデータを分析して、次の3つを教えてください。
 1. 人気のスポットと、その理由（クチコミの言葉から）
 2. 学年やジャンルによる違い

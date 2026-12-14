@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KSU CAMPUS MAP｜京都産業大学のまわりの推しスポット</title>
+<title>KSU CAMPUS MAP｜オープンキャンパスに来る高校生へのおすすめスポット</title>
 <style>
 :root{--bg:#f4f1ea;--card:#fff;--ink:#1f2a33;--mute:#5c6670;--navy:#0a3d62;--accent:#e2572b;--line:#ddd6c8;--forest-dark:#0a3d62;--earth-orange:#e2572b}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -212,25 +212,25 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
 </head>
 <body>
 <header>
-  <div class="tags"><span>京都産業大学</span><span>上賀茂</span><span>大学生の推しスポット</span></div>
+  <div class="tags"><span>京都産業大学</span><span>上賀茂</span><span>オープンキャンパスに来る高校生へ</span></div>
   <h1>KSU CAMPUS MAP</h1>
-  <p>授業のあとに、ちょっと寄りたい。京産大のまわりの推しスポット6選</p>
+  <p>オープンキャンパスに来る高校生へ。在学生がすすめる、京産大まわりのおすすめスポット6選</p>
 </header>
 <div class="wrap">
   <div class="map-grid">
     <div class="map-wrapper">
-      <div class="map-hint"><span>📍 ピンを押して詳細をチェック</span><span>★＝推しスポット</span></div>
+      <div class="map-hint"><span>📍 ピンを押して詳細をチェック</span><span>★＝在学生のイチオシ</span></div>
       <div class="map3d-scene" id="ksu-map"><div class="map3d" id="map3d">
         <img src="map.jpg" alt="京都産業大学のまわりのジオラマ風イラストマップ">
         <button class="map-pin active" data-id="0" style="left:45.5%; top:34.0%;" aria-label="1. 京都産業大学"><span class="pin-body"><span class="pin-label">京都産業大学</span><span class="pin-head">1</span><span class="pin-stem"></span></span><span class="pin-shadow"></span></button><button class="map-pin oshi" data-id="1" style="left:34.5%; top:19.5%;" aria-label="2. 神山天文台"><span class="pin-body"><span class="pin-label">神山天文台</span><span class="pin-head">2</span><span class="pin-stem"></span></span><span class="pin-shadow"></span></button><button class="map-pin oshi" data-id="2" style="left:22.5%; top:52.0%;" aria-label="3. 上賀茂神社"><span class="pin-body"><span class="pin-label">上賀茂神社</span><span class="pin-head">3</span><span class="pin-stem"></span></span><span class="pin-shadow"></span></button><button class="map-pin" data-id="3" style="left:32.5%; top:64.5%;" aria-label="4. 上賀茂手づくり市"><span class="pin-body"><span class="pin-label">上賀茂手づくり市</span><span class="pin-head">4</span><span class="pin-stem"></span></span><span class="pin-shadow"></span></button><button class="map-pin" data-id="4" style="left:70.0%; top:60.0%;" aria-label="5. 深泥池"><span class="pin-body"><span class="pin-label">深泥池</span><span class="pin-head">5</span><span class="pin-stem"></span></span><span class="pin-shadow"></span></button><button class="map-pin" data-id="5" style="left:79.5%; top:41.0%;" aria-label="6. 国際会館駅"><span class="pin-body"><span class="pin-label">国際会館駅</span><span class="pin-head">6</span><span class="pin-stem"></span></span><span class="pin-shadow"></span></button>
       </div></div>
     </div>
     <div class="panel">
-      <div><span class="num" id="dNum">1</span><span class="oshi-badge" id="dOshi">★ 推し</span></div>
+      <div><span class="num" id="dNum">1</span><span class="oshi-badge" id="dOshi">★ イチオシ</span></div>
       <h2 id="dTitle"></h2>
       <p class="sub" id="dSub"></p>
       <p id="dDesc"></p>
-      <div class="tip"><b>🎒 大学生向けポイント</b><br><span id="dTip"></span></div>
+      <div class="tip"><b>🎒 高校生へのおすすめポイント</b><br><span id="dTip"></span></div>
       <p class="access">🚌 <span id="dAccess"></span></p>
       <div class="navs"><button class="nav-btn active" data-id="0">1. 京都産業大学</button><button class="nav-btn" data-id="1">2. 神山天文台</button><button class="nav-btn" data-id="2">3. 上賀茂神社</button><button class="nav-btn" data-id="3">4. 上賀茂手づくり市</button><button class="nav-btn" data-id="4">5. 深泥池</button><button class="nav-btn" data-id="5">6. 国際会館駅</button></div>
     </div>
@@ -253,7 +253,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
 </div>
 <footer>京都産業大学 AIバイブコーディング講座のお手本です（地図はAIで作ったイメージ図で、実際の位置とは異なります）</footer>
 <script>
-const SPOTS=[{"name": "京都産業大学", "x": 32.7, "y": 34.8, "oshi": false, "sub": "上賀茂本山のキャンパス", "desc": "10学部がひとつのキャンパスに集まる大学。坂の上に建物が並び、晴れた日は京都の街が見わたせます。", "tip": "図書館は広くて集中できる。昼の食堂は混むので少し時間をずらすのがコツ。", "access": "国際会館駅から京都バス40系統で最短9分／二軒茶屋駅から無料シャトルバス"}, {"name": "神山天文台", "x": 50.8, "y": 18.9, "oshi": true, "sub": "キャンパスの中にある天文台", "desc": "口径1.3mの「荒木望遠鏡」がある、私立大学では国内最大級の天文台。創立者が天文学者だったことから生まれました。", "tip": "土曜日の天体観望会は要予約。夕方の景色もおすすめ。", "access": "キャンパス内（坂を上った先）"}, {"name": "上賀茂神社", "x": 20.5, "y": 63.2, "oshi": true, "sub": "世界遺産・賀茂別雷神社", "desc": "京都でもっとも古い神社のひとつ。境内を流れる「ならの小川」が気持ちいい。京産大は「賀茂の水まつり」の活性化にも取り組んでいます。", "tip": "入学したらまず友だちと行きたい場所。", "access": "大学からシャトルバス（上賀茂神社方面）"}, {"name": "上賀茂手づくり市", "x": 32.7, "y": 74.9, "oshi": false, "sub": "毎月第4日曜日", "desc": "上賀茂神社の境内、ならの小川沿いに手づくりのお店が並ぶ月1回の市。アクセサリーや焼き菓子、パンなど。", "tip": "朝早めに行くと人気のお店も見られる。次回は12月27日（日）。", "access": "上賀茂神社の境内"}, {"name": "深泥池", "x": 71.2, "y": 63.2, "oshi": false, "sub": "浮島のある天然記念物の池", "desc": "氷河期から生き残った動植物が今も見られる、市街地のすぐそばの貴重な湿原。池の中には浮島があります。", "tip": "卒論や課題に疲れたときの散歩に。夜は暗いので明るいうちに。", "access": "北山駅から徒歩15分ほど"}, {"name": "国際会館駅", "x": 77.8, "y": 28.1, "oshi": false, "sub": "通学の玄関口・地下鉄烏丸線の終点", "desc": "大学へは京都バス40系統で最短9分。となりの国立京都国際会館や宝が池公園も気持ちいい場所です。", "tip": "始発駅なので地下鉄に座りやすい。朝のバスは混むので早めに。", "access": "地下鉄烏丸線 国際会館駅"}];
+const SPOTS=[{"name": "京都産業大学", "x": 32.7, "y": 34.8, "oshi": false, "sub": "オープンキャンパスの会場", "desc": "10学部がひとつのキャンパスに集まる大学。坂の上に建物が並び、晴れた日は京都の街が見わたせます。", "tip": "坂と階段が多いので、歩きやすい靴で来てね。お昼は学食で食べると、大学生活のイメージがぐっとわきます。", "access": "国際会館駅から京都バス40系統で最短9分／二軒茶屋駅から無料シャトルバス"}, {"name": "神山天文台", "x": 50.8, "y": 18.9, "oshi": true, "sub": "キャンパスの中にある天文台", "desc": "口径1.3mの「荒木望遠鏡」がある、私立大学では国内最大級の天文台。創立者が天文学者だったことから生まれました。", "tip": "キャンパスの中にあるので、見学のついでに寄りたい場所。天体観望会は予約制なので、行きたい人は公式サイトで日程をチェック。", "access": "キャンパス内（坂を上った先）"}, {"name": "上賀茂神社", "x": 20.5, "y": 63.2, "oshi": true, "sub": "世界遺産・賀茂別雷神社", "desc": "京都でもっとも古い神社のひとつ。境内を流れる「ならの小川」が気持ちいい。京産大は「賀茂の水まつり」の活性化にも取り組んでいます。", "tip": "大学からシャトルバスで行けるので、帰りに寄りやすい。受験に向けてお参りしていくのもおすすめ。", "access": "大学からシャトルバス（上賀茂神社方面）"}, {"name": "上賀茂手づくり市", "x": 32.7, "y": 74.9, "oshi": false, "sub": "毎月第4日曜日", "desc": "上賀茂神社の境内、ならの小川沿いに手づくりのお店が並ぶ月1回の市。アクセサリーや焼き菓子、パンなど。", "tip": "開催は毎月第4日曜日。オープンキャンパスの日と重なったら、帰りにのぞいてみて。", "access": "上賀茂神社の境内"}, {"name": "深泥池", "x": 71.2, "y": 63.2, "oshi": false, "sub": "浮島のある天然記念物の池", "desc": "氷河期から生き残った動植物が今も見られる、市街地のすぐそばの貴重な湿原。池の中には浮島があります。", "tip": "大学のすぐそばに、こんな自然があることを知ってほしい。歩いて回るなら明るいうちに。", "access": "北山駅から徒歩15分ほど"}, {"name": "国際会館駅", "x": 77.8, "y": 28.1, "oshi": false, "sub": "通学の玄関口・地下鉄烏丸線の終点", "desc": "大学へは京都バス40系統で最短9分。となりの国立京都国際会館や宝が池公園も気持ちいい場所です。", "tip": "はじめて来るなら、ここからバスに乗るのがわかりやすい。帰りのバスは混むので、時間に余裕をもって。", "access": "地下鉄烏丸線 国際会館駅"}];
 const SB='https://jlcvrwamtsjzdvpnczii.supabase.co', KEY='sb_publishable_4qOIxoIVb2NTaGTdWt2DpQ_iqdmzq62';
 let REV=[];
 const pins=document.querySelectorAll('.map-pin'), navs=document.querySelectorAll('.nav-btn');

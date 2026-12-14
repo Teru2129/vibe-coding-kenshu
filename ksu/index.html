@@ -64,9 +64,9 @@
   <div class="stp-card" data-step="3">
     <button class="stp-head" type="button"><span class="stp-num">3</span><span class="stp-title">きょうのゴールを見る</span><span class="stp-min">2分</span><span class="stp-state"></span></button>
     <div class="stp-body">
-      <p>今日は、<b>京都産業大学のまわりの観光MAP</b>を自分のAIで作り、自分のURLで公開します。さらに、<b>クチコミをSupabaseに貯めて、ダッシュボードで見る</b>ところまで進みます。</p>
+      <p>今日は、<b>オープンキャンパスに来る高校生に向けた、京都産業大学のまわりのおすすめスポットMAP</b>を自分のAIで作り、自分のURLで公開します。さらに、<b>クチコミをSupabaseに貯めて、ダッシュボードで見る</b>ところまで進みます。</p>
       <p><a class="btn" href="map/" target="_blank" rel="noopener">お手本のMAPを開く</a> <a class="btn ghost" href="dashboard.html?demo=1" target="_blank" rel="noopener">お手本のダッシュボードを開く</a></p>
-      <p class="note">だれに・なにを・どんな形で見せるかは自由です。お手本と同じでなくてOK。</p>
+      <p class="note">見せる相手は「オープンキャンパスに来る高校生」。どんな高校生に・なにを・どんな形で見せるかは自由です。お手本と同じでなくてOK。</p>
       <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
     </div>
   </div>
@@ -74,13 +74,13 @@
     <button class="stp-head" type="button"><span class="stp-num">4</span><span class="stp-title">考える：AIに質問してもらい、プロンプトを一緒に作る</span><span class="stp-min">7分</span><span class="stp-state"></span></button>
     <div class="stp-body">
       <p>下の文をコピーして、〇〇を書きかえてAIに貼ります。AIの質問に答えていくと、頼み方（プロンプト）ができあがります。</p>
-<pre class="prompt" id="p1">京都産業大学（京都市北区上賀茂）のまわりの、大学生向けの観光MAPのWebページを作りたいです。
+<pre class="prompt" id="p1">京都産業大学（京都市北区上賀茂）のオープンキャンパスに来る高校生に向けて、大学のまわりのおすすめスポットMAPのWebページを作りたいです。
 だれに：〇〇
 なにを：〇〇
 形：〇〇
 作る前に、私に質問を3つして、AIにWebページを作ってもらうためのプロンプトを一緒に作ってください。</pre>
 <button class="btn" data-copy="p1">プロンプトをコピー</button>
-      <p class="note">例）だれに：京産大に入ったばかりの1年生／なにを：授業のあとに寄れる場所／形：地図のピンを押すと説明が出る<br>スポットの例：上賀茂神社、神山天文台、深泥池、国際会館駅、二軒茶屋駅、出町柳、上賀茂手づくり市</p>
+      <p class="note">例）だれに：はじめて京産大に来る高校2年生／なにを：見学のあとに寄れる場所／形：地図のピンを押すと説明が出る<br>スポットの例：上賀茂神社、神山天文台、深泥池、国際会館駅、二軒茶屋駅、出町柳、上賀茂手づくり市</p>
       <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
     </div>
   </div>
@@ -166,7 +166,7 @@ create policy "誰でも読める" on reviews for select using (true);</pre>
       <p class="note">genre（ジャンル）の例：カフェ・ごはん／自然・散歩／神社・歴史／勉強・作業／遊び・買い物／交通・アクセス<br>grade（学年）の例：1年／2年／3年／4年／院生</p>
       </div><div>
       <p><b>② AIでクチコミを10件ふやす</b><br>AIに頼んで、返ってきたSQLをそのまま SQL Editor に貼って Run します。</p>
-<pre class="prompt" id="ai1">京都産業大学のまわりのスポット（上賀茂神社、神山天文台、深泥池、国際会館駅、二軒茶屋駅、出町柳、上賀茂手づくり市、京都産業大学）について、大学生が書いたような短いクチコミを10件作ってください。
+<pre class="prompt" id="ai1">京都産業大学のまわりのスポット（上賀茂神社、神山天文台、深泥池、国際会館駅、二軒茶屋駅、出町柳、上賀茂手づくり市、京都産業大学）について、在学生がオープンキャンパスに来る高校生に向けて書いたような、短いおすすめコメントを10件作ってください。
 ・genre は「カフェ・ごはん／自然・散歩／神社・歴史／勉強・作業／遊び・買い物／交通・アクセス」から選ぶ
 ・grade は「1年／2年／3年／4年／院生」から選ぶ
 ・rating は 1〜5
@@ -216,7 +216,7 @@ insert into reviews (spot, genre, grade, rating, comment) values (...), (...);</
 <button class="btn ghost" data-copy="p3">直し方の頼み方をコピー</button>
       </div><div>
       <p><b>ジオラマ風にする</b>：画像を作って map.jpg で保存 → GitHubの Add file → Upload files</p>
-<pre class="prompt" id="p4">京都市北区・京都産業大学のまわりの観光地図を、ジオラマ風の3Dイラストで作ってください。
+<pre class="prompt" id="p4">京都市北区・京都産業大学のまわりの、オープンキャンパスに来る高校生向けのおすすめスポット地図を、ジオラマ風の3Dイラストで作ってください。
 ・斜め上から見下ろした立体的な地形（アイソメトリック）、横長（16:9）
 ・奥（上）に山の斜面に建つ大学のキャンパスと、白いドームの天文台
 ・左手前に、朱色の鳥居と森に囲まれた神社と、そばを流れる小川

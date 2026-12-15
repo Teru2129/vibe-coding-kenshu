@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/map", "destination": "/ksu/map/", "permanent": false },
+    { "source": "/map/", "destination": "/ksu/map/", "permanent": false }
+  ]
+}

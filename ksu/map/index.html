@@ -209,13 +209,49 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
       .pin-body, .pin-shadow, .route path { animation: none; }
     }
 </style>
+<style id="ksu-theme">
+:root{--bg:#f2f6fa;--ink:#1f2a37;--mute:#5f6b78;--navy:#071c33;--accent:#ff8a3d;--line:#dde5ee;--forest-dark:#0b7fb0;--earth-orange:#ff8a3d;--brand:#0aa5dc}
+body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Meiryo",system-ui,sans-serif;background:var(--bg);background-image:radial-gradient(1200px 500px at 100% -10%,rgba(10,165,220,.08),transparent 60%)}
+.ksu-bar{position:sticky;top:0;z-index:30;background:rgba(7,28,51,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;padding:10px 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ksu-bar .mark{display:inline-flex;align-items:center;gap:8px;font-weight:900;letter-spacing:.06em;font-size:14px}
+.ksu-bar .mark i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#0aa5dc,#6c5ce7);display:grid;place-items:center;font-style:normal;font-size:12px}
+.ksu-bar b{font-size:14px;font-weight:700;opacity:.9}
+.ksu-bar a{margin-left:auto;color:#fff;font-size:13px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:99px}
+header.hero{position:relative;overflow:hidden;text-align:left;padding:0;background:linear-gradient(115deg,#071c33 0%,#0c2f52 45%,rgba(12,47,82,.55) 100%),url(map.jpg) right center/cover no-repeat}
+header.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 15% 110%,rgba(10,165,220,.35),transparent 70%);pointer-events:none}
+.hero-in{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:48px 20px 100px}
+header.hero .tags span{color:#9fe4ff;border-color:rgba(159,228,255,.4);letter-spacing:.1em;padding:4px 12px;margin:0 6px 6px 0}
+header.hero h1{font-weight:900;font-size:clamp(32px,5.2vw,54px);margin:16px 0 8px}
+header.hero h1 em{font-style:normal;background:linear-gradient(90deg,#4fd1ff,#b8a6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header.hero p{opacity:.85}
+.map-wrapper{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(7,28,51,.1)}
+.panel{border-radius:18px;box-shadow:0 10px 30px rgba(7,28,51,.1);border-top:4px solid transparent;border-image:linear-gradient(90deg,#0aa5dc,#6c5ce7) 1;border-image-slice:1}
+.panel{border-image:none;border-top:0;position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#0aa5dc,#6c5ce7)}
+.num{background:linear-gradient(135deg,#0aa5dc,#6c5ce7);border-radius:10px}
+.oshi-badge{background:linear-gradient(135deg,#ff8a3d,#f25f5c);border-radius:99px}
+.panel h2{font-weight:900}
+.tip{background:#fff4ec;border-left-color:#ff8a3d;border-radius:10px}.tip b{color:#d0621f}
+.nav-btn{border-radius:10px;color:#1f2a37}
+.nav-btn:hover{border-color:#0aa5dc}
+.nav-btn.active{background:linear-gradient(135deg,#0aa5dc,#0b7fb0);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(10,165,220,.3)}
+section h3{font-weight:900;border-bottom:0;padding:0 0 0 12px;border-left:5px solid #0aa5dc;line-height:1.4}
+.reviews,.ac{border-radius:16px;border:1px solid var(--line);box-shadow:0 2px 10px rgba(7,28,51,.04)}
+.ac b{color:#085f86}
+.ac{border-top:4px solid #0aa5dc}.ac:nth-child(2){border-top-color:#ff8a3d}.ac:nth-child(3){border-top-color:#8b7cf6}
+footer{padding:28px 16px}
+.wrap{position:relative;z-index:2}
+@media(max-width:700px){.ksu-bar b{display:none}.hero-in{padding:36px 18px 90px}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
-<header>
+<header class="ksu-bar"><span class="mark"><i>KSU</i>× AI</span><b>京都産業大学 AIバイブコーディング講座｜お手本</b><a href="../">講座サイトへ</a></header>
+<header class="hero"><div class="hero-in">
   <div class="tags"><span>京都産業大学</span><span>上賀茂</span><span>オープンキャンパスに来る高校生へ</span></div>
-  <h1>KSU CAMPUS MAP</h1>
+  <h1>KSU <em>CAMPUS MAP</em></h1>
   <p>オープンキャンパスに来る高校生へ。在学生がすすめる、京産大まわりのおすすめスポット6選</p>
-</header>
+</div></header>
 <div class="wrap">
   <div class="map-grid">
     <div class="map-wrapper">

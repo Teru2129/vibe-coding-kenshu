@@ -27,21 +27,85 @@
 .stp-card.justdone .stp-num{animation:numpop .5s ease}
 @keyframes numpop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
 </style>
+<style id="ksu-theme">
+:root{--brand:#0aa5dc;--teal:#0b7fb0;--teal-d:#085f86;--navy:#071c33;--navy2:#0c2f52;--acc:#ff8a3d;--good:#10a37f;--bg:#f2f6fa;--line:#dde5ee}
+body{background:var(--bg);background-image:radial-gradient(1200px 500px at 100% -10%,rgba(10,165,220,.08),transparent 60%)}
+header.ksu-bar{position:sticky;top:0;z-index:20;background:rgba(7,28,51,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 22px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ksu-bar .mark{display:inline-flex;align-items:center;gap:8px;font-weight:900;letter-spacing:.06em;font-size:14px}
+.ksu-bar .mark i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#0aa5dc,#6c5ce7);display:grid;place-items:center;font-style:normal;font-size:13px}
+.ksu-bar h1{font-size:14px;font-weight:700;opacity:.9}
+.ksu-bar a.slide{margin-left:auto;color:#fff;font-size:13px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:99px}
+.ksu-bar a.slide:hover{background:rgba(255,255,255,.12)}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(115deg,var(--navy) 0%,var(--navy2) 45%,rgba(12,47,82,.55) 100%),url(map/map.jpg) right center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 15% 110%,rgba(10,165,220,.35),transparent 70%);pointer-events:none}
+.hero-in{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:56px 20px 48px}
+.hero .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;color:#9fe4ff;border:1px solid rgba(159,228,255,.4);padding:4px 12px;border-radius:99px}
+.hero h2{word-break:keep-all;font-size:clamp(30px,5.2vw,54px);line-height:1.2;margin:18px 0 10px;font-weight:900;letter-spacing:.02em}
+.hero h2 em{font-style:normal;background:linear-gradient(90deg,#4fd1ff,#b8a6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .meta{font-size:15px;opacity:.85;margin:0 0 26px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0;list-style:none}
+.flow li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 16px 10px 10px;font-weight:700}
+.flow li b{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:13px;background:linear-gradient(135deg,#0aa5dc,#0b7fb0)}
+.flow li:nth-child(3) b{background:linear-gradient(135deg,#ff8a3d,#f25f5c)}.flow li:nth-child(4) b{background:linear-gradient(135deg,#8b7cf6,#6c5ce7)}
+.flow li small{display:block;font-size:11px;font-weight:500;opacity:.7}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .cta a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;padding:12px 22px;border-radius:12px}
+.hero .cta .go{background:#fff;color:var(--navy)}.hero .cta .go:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.hero .cta .sub2{color:#fff;border:1px solid rgba(255,255,255,.4)}
+main{margin-top:-22px;position:relative;z-index:2}
+.msg{background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 10px 30px rgba(7,28,51,.08);margin-bottom:28px}
+.msg .k{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--brand)}
+.msg h3{font-size:22px;margin:4px 0 6px;font-weight:900}
+.msg h3 span{color:var(--acc)}
+.msg p{margin:0 0 14px;color:var(--mute)}
+.weapons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.weapons div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:linear-gradient(180deg,#fff,#f7fbfe)}
+.weapons b{display:block;font-size:14px}.weapons small{color:var(--mute);font-size:12.5px}
+@media(max-width:700px){.weapons{grid-template-columns:1fr}.hero-in{padding:40px 18px 40px}.ksu-bar h1{display:none}}
+#make>h2{font-size:24px;font-weight:900;margin-top:6px}
+.stp-progress{background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 2px 10px rgba(7,28,51,.05)}
+.stp-bar{height:10px;background:#e8eef4}.stp-bar i{background:linear-gradient(90deg,#0aa5dc,#8b7cf6)}
+.stp-card{border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(7,28,51,.04);transition:box-shadow .2s,transform .2s}
+.stp-card:hover{box-shadow:0 6px 20px rgba(7,28,51,.08)}
+.stp-card.open{border:2px solid var(--brand);box-shadow:0 12px 32px rgba(10,165,220,.18)}
+.stp-head{padding:16px 20px}
+.stp-num{width:36px;height:36px;border-radius:11px;background:#eef3f8;font-size:15px}
+.stp-card.open .stp-num{background:linear-gradient(135deg,#0aa5dc,#6c5ce7)}
+.stp-card.done .stp-num{background:var(--good)}
+.stp-min{background:#eef3f8;border-radius:99px;padding:2px 10px;font-weight:700}
+.btn{border-radius:10px;font-weight:700}
+.stp-done{background:linear-gradient(135deg,#0aa5dc,#0b7fb0);padding:10px 20px;box-shadow:0 6px 16px rgba(10,165,220,.3)}
+.stp-done:hover{filter:brightness(1.05)}
+</style>
 </head>
 <body>
-<header><h1>京都産業大学 AIバイブコーディング講座</h1><span class="sub">U23 AIチャンピオンシップ 講座②｜つくる → 公開する → 貯める → 見る</span><a href="https://docs.google.com/presentation/d/1YkrfUDNWY4guLXabzb88KkDac9V6hmIAcFv805iZOz0/edit" target="_blank" rel="noopener" style="margin-left:auto;color:#fff;font-size:14px;font-weight:700">📄 スライド</a></header>
+<header class="ksu-bar"><span class="mark"><i>KSU</i>× AI</span><h1>京都産業大学 AIバイブコーディング講座</h1><a class="slide" href="https://docs.google.com/presentation/d/1YkrfUDNWY4guLXabzb88KkDac9V6hmIAcFv805iZOz0/edit" target="_blank" rel="noopener">📄 スライド</a></header>
+<div class="hero"><div class="hero-in">
+  <span class="eyebrow">U23 AIチャンピオンシップ｜講座②｜京都産業大学</span>
+  <h2>AIで、<wbr><em>つくって・<wbr>公開して・<wbr>貯める。</em></h2>
+  <p class="meta">12月16日（水）13:15〜14:45｜90分ハンズオン｜お題：オープンキャンパスに来る高校生へのおすすめスポットMAP</p>
+  <ul class="flow">
+    <li><b>01</b><span>つくる<small>AI ＋ HTML</small></span></li>
+    <li><b>02</b><span>公開する<small>GitHub・Vercel</small></span></li>
+    <li><b>03</b><span>貯める<small>Supabase</small></span></li>
+    <li><b>04</b><span>見る<small>ダッシュボード・AI分析</small></span></li>
+  </ul>
+  <div class="cta"><a class="go" href="#make">ステップ1からはじめる ↓</a><a class="sub2" href="map/" target="_blank" rel="noopener">お手本MAPを見る</a></div>
+</div></div>
 <main>
 <section id="make" class="on">
+  <div class="msg">
+    <div class="k">今日いちばん伝えたいこと</div>
+    <h3>AI活用の鍵を握るのは、<span>「貯めること」</span>。</h3>
+    <p>自分たちだけのデータが貯まるほど、AIはもっと役に立ちます。目指すのは、使うほどデータが貯まる武器。たとえば…</p>
+    <div class="weapons">
+      <div><b>📘 講義ノート×振り返り</b><small>授業・学び → 自分の学び方が見える</small></div>
+      <div><b>🏃 練習・活動ログ</b><small>サークル・部活 → チームの成長が見える</small></div>
+      <div><b>💼 自己分析ノート</b><small>就活・キャリア → 自分の強みが言葉になる</small></div>
+    </div>
+  </div>
   <h2>上から順に、1つずつ進めよう</h2>
   <p class="lead">終わったら「できた！次へ」を押すと、次のステップが開きます。迷ったら、まわりの人や講師に声をかけてください。</p>
-  <div class="card" style="border-left:4px solid var(--brand)">
-    <h3>今日いちばん伝えたいこと</h3>
-    <p style="margin:0"><b>AI活用の鍵を握るのは「貯めること」。</b>自分たちだけのデータが貯まるほど、AIはもっと役に立ちます。今日は、つくる・公開する・貯める・見る、をひと通り体験します。</p>
-    <p style="margin:10px 0 0;font-size:14px;color:var(--mute)">目指すのは、<b>使うほどデータが貯まる武器</b>。たとえば…<br>
-    ・授業・学び：講義ノート×振り返り → 自分の学び方が見える<br>
-    ・サークル・部活：練習・活動ログ → チームの成長が見える<br>
-    ・就活・キャリア：自己分析ノート → 自分の強みが言葉になる</p>
-  </div>
   <div class="stp-progress"><span>進み具合</span><div class="stp-bar"><i></i></div><b id="stpCount">0 / 11</b><button class="btn ghost" id="stpReset" type="button" style="padding:4px 10px;font-size:12px">はじめから</button></div>
   <div class="stp-card" data-step="1">
     <button class="stp-head" type="button"><span class="stp-num">1</span><span class="stp-title">アイスブレイク：キャラカードをつくって話そう</span><span class="stp-min">10分</span><span class="stp-state"></span></button>

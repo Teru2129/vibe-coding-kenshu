@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--brand:#0aa5dc;--teal:#0b7fb0;--teal-d:#085f86;--navy:#071c33;--navy2:#0c2f52;--acc:#ff8a3d;--good:#10a37f;--bg:#f2f6fa;--panel:#fff;--ink:#1f2a37;--mute:#5f6b78;--line:#dde5ee;--soft:#f5f9fc;--acc2:#e6f6fc}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(1200px 500px at 100% -10%,rgba(10,165,220,.08),transparent 60%)}
 h1,h2,h3{line-height:1.15;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -54,7 +54,18 @@ textarea{resize:vertical;min-height:84px}
 .tabs a.on{background:linear-gradient(135deg,#0aa5dc,#6c5ce7);color:#fff}
 .tabs a b{display:inline-block;margin-left:6px;font-size:12px;background:#eef3f8;color:var(--teal-d);border-radius:99px;padding:0 8px}
 .tabs a.on b{background:rgba(255,255,255,.25);color:#fff}
-@media(max-width:700px){.ksu-bar b{display:none}.hero-in{padding:34px 18px 52px}.ind{display:flex}.ind select{min-width:0;flex:1}}
+@media(max-width:700px){.ksu-bar b{display:none}}
+@media(max-width:600px){
+ .hero-in{padding:26px 16px 46px}.hero h1{font-size:28px;margin:12px 0 8px}.hero .meta{font-size:13.5px;margin-bottom:16px}
+ .flow{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px}
+ .flow li{flex-direction:column;align-items:flex-start;gap:6px;padding:10px;font-size:14px}.flow li small{font-size:10.5px}
+ .ind{padding:8px 8px 8px 12px}
+ .tabs{padding:0 12px}.tabs div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px}
+ .tabs a{padding:11px 2px;font-size:12.5px;white-space:nowrap}.tabs a b{display:none}
+ main{padding:18px 12px 48px}.panel{padding:18px 16px}.item{padding:14px 16px}
+ #aForm{flex-wrap:wrap}#aForm>div{grid-template-columns:1fr 1fr;width:100%}
+ .msg{max-width:100%}
+.hero-in{padding:34px 18px 52px}.ind{display:flex}.ind select{min-width:0;flex:1}}
 </style>
 <header class="ksu-bar"><span class="mark"><i>KSU</i>× AI</span><b>京都産業大学｜就活・キャリア</b><a class="back" href="/ksu/">講座サイトへ</a></header>
 <div class="hero"><div class="hero-in">
@@ -167,7 +178,7 @@ main{padding:26px 18px 60px}
     </div>
     <div class="panel">
       <h2>AIと壁打ち</h2>
-      <p class="small" id="aHint">左で設問を選んで「壁打ちをはじめる」を押してください。</p>
+      <p class="small" id="aHint">設問を選んで「壁打ちをはじめる」を押してください。</p>
       <div class="chat" id="chat" aria-live="polite"></div>
       <form id="aForm" class="row" hidden>
         <textarea id="aIn" placeholder="AIの質問に答える" style="flex:1;min-height:64px"></textarea>
@@ -213,7 +224,7 @@ function renderNotes(){
   $('noteList').innerHTML=notes.length?notes.map(n=>`<article class="item" data-id="${esc(n.id)}"><h3>${esc(n.title)}</h3>
     <dl>${[['状況',n.sit],['行動',n.act],['結果',n.res],['強み',n.str]].filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>
     <div class="acts"><button type="button" data-edit="${esc(n.id)}">直す</button><button type="button" data-del="${esc(n.id)}">消す</button></div></article>`).join('')
-    :'<div class="empty">まだエピソードがありません。左から1つ書いてみましょう。<br>小さな経験でも大丈夫です。</div>';
+    :'<div class="empty">まだエピソードがありません。フォームから1つ書いてみましょう。<br>小さな経験でも大丈夫です。</div>';
   renderPick();
 }
 $('noteList').onclick=async e=>{const t=e.target;
@@ -241,7 +252,7 @@ function renderEs(){
   $('esList').innerHTML=list.length?list.map(x=>`<article class="item"><h3>${esc(x.question)}</h3>
     <div class="meta"><span class="chip acc">${esc(x.industry)}</span>${x.company?`<span class="chip">${esc(x.company)}</span>`:''}${x.result?`<span class="chip">${esc(x.result)}</span>`:''}${x.year?`<span class="chip">${esc(x.year)}年度</span>`:''}<span class="chip">${esc((x.answer||'').length)}字</span>${x.sample?'<span class="chip smp">サンプル（架空）</span>':''}</div>
     <p>${esc(x.answer)}</p></article>`).join('')
-    :'<div class="empty">この業界の合格ESはまだありません。<br>先輩にもらったESを左から貯めていきましょう。</div>';
+    :'<div class="empty">この業界の合格ESはまだありません。<br>先輩にもらったESをフォームから貯めていきましょう。</div>';
 }
 $('esForm').onsubmit=async e=>{e.preventDefault();
   const d={industry:$('eInd').value,company:$('eCo').value.trim(),question:$('eQ').value.trim(),answer:$('eA').value.trim(),year:$('eY').value.trim(),result:$('eR').value};

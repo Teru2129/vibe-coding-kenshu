@@ -258,7 +258,7 @@ function refs(){const ind=industry==='すべて'?null:industry;return (ind?es.fi
 function renderAi(){const r=refs();$('aRefs').textContent=industry==='すべて'?'上の「業界」を選ぶと、その業界の先輩ESを参考にします（今は全業界から'+r.length+'件）。':industry+'の先輩ES '+r.length+'件を参考にします。'}
 $('aQs').onchange=()=>{$('aQoW').hidden=!$('aQs').value.startsWith('その他')};
 function question(){return $('aQs').value.startsWith('その他')?($('aQo').value.trim()||'自由設問'):$('aQs').value}
-function context_unused(){
+function context(){
   const picked=new Set([...document.querySelectorAll('#aPick input:checked')].map(i=>i.value));
   const ns=notes.filter(n=>picked.has(n.id)).map(n=>({タイトル:n.title,状況:n.sit,行動:n.act,結果:n.res,強み:n.str}));
   const rs=refs().map(x=>({設問:x.question,本文:x.answer,結果:x.result}));
@@ -281,7 +281,10 @@ async function ask(extra,isDraft){
     const j=await r.json();if(!r.ok||!j.text)throw new Error(j.error||'');
     chat.push({role:'assistant',content:j.text});
     if(isDraft){box.remove();$('dText').textContent=j.text.trim();count();$('draft').hidden=false;$('draft').scrollIntoView({behavior:'smooth',block:'nearest'})}else box.textContent=j.text;
-  }catch(err){chat.pop();box.textContent='AIにつながりませんでした。少し待って、もう一度送ってください。'}
+  }catch(err){chat.pop();box.textContent='いまはAIにつながりません。下のボタンでプロンプトをコピーして、自分のAI（ChatGPT・Gemini・Claudeなど）に貼り付けて壁打ちしてください。';
+    const bt=document.createElement('button');bt.type='button';bt.className='btn';bt.style.marginTop='10px';bt.textContent='プロンプトをコピー';
+    bt.onclick=async()=>{const p=context()+'\n\n'+(extra||'');try{await navigator.clipboard.writeText(p);bt.textContent='コピーしました'}catch(e){bt.textContent='コピーできませんでした'}};
+    box.appendChild(document.createElement('br'));box.appendChild(bt)}
   busy=false;$('aSend').disabled=$('aDraft').disabled=$('aStart').disabled=false;
 }
 function count(){const n=$('dText').textContent.replace(/\s/g,'').length;$('dCount').textContent=n+'字／'+$('aLen').value+'字以内'}

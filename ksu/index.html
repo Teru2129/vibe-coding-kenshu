@@ -85,11 +85,13 @@ main{margin-top:-22px;position:relative;z-index:2}
  .flow{gap:8px}.flow li{padding:8px 10px 8px 8px;gap:8px;font-size:15px}
  .hero .cta{display:grid;gap:10px}.hero .cta a{justify-content:center;padding:13px 16px}
  .msg{padding:18px 16px}.msg h3{font-size:20px}
- .stp-head{padding:12px 12px;gap:10px}.stp-num{width:32px;height:32px;flex:none}
+ .stp-head{padding:10px 12px;gap:10px;min-height:68px}
+ .flow{grid-auto-rows:1fr}.stp-num{width:32px;height:32px;flex:none}
  .stp-title{font-size:15px;line-height:1.45}.stp-min{font-size:12px;padding:2px 8px}
  .stp-body{padding-left:14px;padding-right:14px}
  .stp-foot .btn{width:100%}
 }
+@media(max-width:380px){.stp-title{font-size:14px}.stp-num{width:30px;height:30px}}
 </style>
 </head>
 <body>

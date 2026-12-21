@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>クチコミ・ダッシュボード｜関学 AIバイブコーディング講座</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+header{background:#0a3d62}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-size:30px;color:var(--teal);line-height:1.2}
+.kpi span{font-size:13px;color:var(--mute)}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:9em 1fr 5.5em;gap:8px;align-items:center;font-size:14px}
+.bar .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .track{background:#eef2f6;border-radius:6px;height:20px;overflow:hidden}
+.bar .fill{height:100%;background:var(--brand);border-radius:6px;transition:width .6s}
+.bar .val{font-size:13px;color:var(--mute);text-align:right}
+.rv{border-bottom:1px solid #eef2f6;padding:8px 0;font-size:14px}
+.rv .meta{font-size:12px;color:var(--mute)}
+.stars-s{color:#f59e0b;letter-spacing:1px}
+.err{background:#fee2e2;color:var(--bad);border-radius:8px;padding:10px 12px;font-size:14px;display:none;margin-top:10px}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.kpis{grid-template-columns:1fr}.bar{grid-template-columns:7em 1fr 5em}}
+</style>
+</head>
+<body>
+<header><h1>クチコミ・ダッシュボード</h1><span class="sub">自分のSupabaseに貯めたクチコミを、グラフで見る</span><a href="/kgu/" style="margin-left:auto;color:#fff;font-size:14px">← 講座サイトに戻る</a></header>
+<main>
+  <div class="card">
+    <h3>1. 自分のSupabaseとつなぐ</h3>
+    <p class="note" style="margin-top:0">Supabaseの左下「Project Settings」→「API Keys」で確認できます。Project URL は「Data API」の画面にあります。<b>secret（秘密）キーは絶対に貼らない</b>でください。publishable（公開用）キーだけを使います。</p>
+    <label>Project URL（例：https://abcdefg.supabase.co）</label>
+    <input id="url" placeholder="https://xxxxxxxx.supabase.co" autocomplete="off">
+    <label>Publishable key（sb_publishable_ で始まるキー。古いプロジェクトは anon キー）</label>
+    <input id="key" placeholder="sb_publishable_..." autocomplete="off">
+    <label>表の名前</label>
+    <input id="tbl" value="reviews">
+    <p style="margin-top:12px"><button class="btn" id="go">つないで表示する</button> <button class="btn ghost" id="reload" style="display:none">最新にする</button></p>
+    <div class="err" id="err"></div>
+    <p class="note">入れたURLとキーは、このブラウザの中だけに残ります（次に開いたときに入力しなくてよいように）。　<a href="?demo=1">講師のデモデータで見てみる</a></p>
+  </div>
+
+  <div id="dash" style="display:none">
+    <div class="kpis">
+      <div class="kpi"><b id="kCount">0</b><span>クチコミの数</span></div>
+      <div class="kpi"><b id="kAvg">-</b><span>平均の★</span></div>
+      <div class="kpi"><b id="kSpots">0</b><span>スポットの数</span></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>スポット別のクチコミ数</h3><div class="bars" id="bSpot"></div></div>
+      <div class="card"><h3>スポット別の平均★</h3><div class="bars" id="bRate"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>ジャンル別</h3><div class="bars" id="bGenre"></div></div>
+      <div class="card"><h3>学年別</h3><div class="bars" id="bGrade"></div></div>
+    </div>
+    <div class="card">
+      <h3>2. AIに分析してもらう</h3>
+      <p class="note" style="margin-top:0">貯まったクチコミを全部コピーして、ふだん使っているAIに貼ります。データが増えるほど、見えてくることが増えます。</p>
+      <button class="btn" id="copyAI">分析の頼み方＋データをコピー</button>
+      <span id="copied" class="note" style="margin-left:8px"></span>
+    </div>
+    <div class="card"><h3>新しいクチコミ</h3><div id="latest"></div></div>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let rows=[];
+const DEMO={url:'https://jlcvrwamtsjzdvpnczii.supabase.co',key:'sb_publishable_4qOIxoIVb2NTaGTdWt2DpQ_iqdmzq62',tbl:'kgu_reviews_demo'};
+if(new URLSearchParams(location.search).get('demo')){$('url').value=DEMO.url;$('key').value=DEMO.key;$('tbl').value=DEMO.tbl;setTimeout(()=>load(true),0);}
+else try{const s=JSON.parse(localStorage.getItem('kgu_dash')||'{}');if(s.url)$('url').value=s.url;if(s.key)$('key').value=s.key;if(s.tbl)$('tbl').value=s.tbl;}catch(e){}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showErr(m){$('err').textContent=m;$('err').style.display=m?'block':'none';}
+async function load(isDemo){
+  showErr('');
+  let url=$('url').value.trim().replace(/\/+$/,''), key=$('key').value.trim(), tbl=$('tbl').value.trim()||'reviews';
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)){showErr('Project URL の形が違います。https://〇〇.supabase.co の形で入れてください。');return;}
+  if(/^sb_secret_/.test(key)){showErr('それは secret（秘密）キーです。ここには貼らないでください。publishable キーを使います。');$('key').value='';return;}
+  if(!key){showErr('Publishable key を入れてください。');return;}
+  if(isDemo!==true)try{localStorage.setItem('kgu_dash',JSON.stringify({url,key,tbl}));}catch(e){}
+  $('go').disabled=true;$('go').textContent='読み込み中…';
+  try{
+    const r=await fetch(`${url}/rest/v1/${encodeURIComponent(tbl)}?select=*&order=created_at.desc&limit=1000`,{headers:{apikey:key,Authorization:'Bearer '+key}});
+    const j=await r.json().catch(()=>null);
+    if(!r.ok){
+      const msg=(j&&(j.message||j.hint))||r.status;
+      if(r.status===404||/does not exist|Could not find/i.test(msg))showErr(`「${tbl}」という表が見つかりません。STEP 8のSQLを実行したか、表の名前を確かめてください。`);
+      else if(r.status===401)showErr('キーが違うようです。publishable キーをもう一度コピーしてください。');
+      else showErr('読み込めませんでした：'+msg);
+      return;
+    }
+    rows=j||[];
+    if(!rows.length){showErr('つながりました！ でも、まだクチコミが0件です。STEP 9でクチコミを入れて「最新にする」を押してください。');}
+    render();
+    $('dash').style.display='block';$('reload').style.display='inline-block';
+  }catch(e){showErr('つながりませんでした。Project URL を確かめてください。');}
+  finally{$('go').disabled=false;$('go').textContent='つないで表示する';}
+}
+function group(key){const m={};rows.forEach(r=>{const k=(r[key]??'').toString().trim()||'（なし）';(m[k]=m[k]||[]).push(r);});return m;}
+function bars(el,items,max,fmt){
+  $(el).innerHTML=items.length?items.map(([n,v,label])=>`<div class="bar"><span class="name" title="${esc(n)}">${esc(n)}</span><div class="track"><div class="fill" style="width:${max?Math.max(3,v/max*100):0}%"></div></div><span class="val">${label}</span></div>`).join(''):'<p class="note">データがありません</p>';
+}
+function avg(a){const v=a.map(r=>Number(r.rating)).filter(x=>x>=1&&x<=5);return v.length?v.reduce((s,x)=>s+x,0)/v.length:0;}
+function render(){
+  $('kCount').textContent=rows.length;
+  const a=avg(rows);$('kAvg').textContent=a?a.toFixed(1):'-';
+  const bySpot=group('spot');$('kSpots').textContent=Object.keys(bySpot).length;
+  const sc=Object.entries(bySpot).map(([k,v])=>[k,v.length]).sort((x,y)=>y[1]-x[1]).slice(0,10);
+  bars('bSpot',sc.map(([k,n])=>[k,n,n+'件']),sc.length?sc[0][1]:0);
+  const sr=Object.entries(bySpot).map(([k,v])=>[k,avg(v),v.length]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1]).slice(0,10);
+  bars('bRate',sr.map(([k,v,n])=>[k,v,'★'+v.toFixed(1)+'（'+n+'）']),5);
+  const g=Object.entries(group('genre')).map(([k,v])=>[k,v.length]).sort((x,y)=>y[1]-x[1]);
+  bars('bGenre',g.map(([k,n])=>[k,n,n+'件']),g.length?g[0][1]:0);
+  const order=['1年','2年','3年','4年','院生','その他'];
+  const gr=Object.entries(group('grade')).map(([k,v])=>[k,v.length,avg(v)]).sort((x,y)=>(order.indexOf(x[0])+99*(order.indexOf(x[0])<0))-(order.indexOf(y[0])+99*(order.indexOf(y[0])<0)));
+  const gm=Math.max(0,...gr.map(x=>x[1]));
+  bars('bGrade',gr.map(([k,n,a])=>[k,n,n+'件 ★'+(a?a.toFixed(1):'-')]),gm);
+  $('latest').innerHTML=rows.slice(0,20).map(r=>`<div class="rv"><span class="stars-s">${'★'.repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}</span> <b>${esc(r.spot)}</b> <span class="tag">${esc(r.genre)}</span><div>${esc(r.comment)}</div><div class="meta">${esc(r.grade)}${r.created_at?' ・ '+new Date(r.created_at).toLocaleString('ja-JP'):''}</div></div>`).join('')||'<p class="note">まだありません</p>';
+}
+$('go').onclick=()=>load();$('reload').onclick=()=>load(new URLSearchParams(location.search).get('demo')?true:undefined);
+$('copyAI').onclick=async()=>{
+  const head='spot,genre,grade,rating,comment';
+  const csv=rows.map(r=>[r.spot,r.genre,r.grade,r.rating,r.comment].map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const text=`次のデータは、関西学院大学の学生が、神戸三田キャンパスのオープンキャンパスに来る高校生に向けて書いた「キャンパスのまわりのおすすめスポット」のクチコミです（CSV形式）。
+このデータを分析して、次の3つを教えてください。
+1. 人気のスポットと、その理由（クチコミの言葉から）
+2. 学年やジャンルによる違い
+3. このデータから思いつく「こんなアプリがあったら」というアイデアを3つ
+
+${head}
+${csv}`;
+  try{await navigator.clipboard.writeText(text);$('copied').textContent=`コピーしました（${rows.length}件）。AIに貼り付けてください。`;}catch(e){$('copied').textContent='コピーできませんでした';}
+};
+</script>
+</body>
+</html>

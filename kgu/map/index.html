@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KG SANDA MAP｜オープンキャンパスに来る高校生へのおすすめスポット</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1f2a33;--mute:#5c6670;--navy:#0a3d62;--accent:#e2572b;--line:#ddd6c8;--forest-dark:#0a3d62;--earth-orange:#e2572b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Kaku Gothic ProN","Meiryo",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header{background:linear-gradient(135deg,#0a3d62,#13597f);color:#fff;text-align:center;padding:36px 16px 90px}
+header .tags span{display:inline-block;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:2px 10px;margin:0 3px}
+header h1{font-size:clamp(26px,4.5vw,44px);letter-spacing:.06em;margin:12px 0 6px}
+header p{opacity:.9;font-size:15px}
+.wrap{max-width:1200px;margin:-60px auto 0;padding:0 16px 40px}
+.map-grid{display:grid;grid-template-columns:1.8fr 1fr;gap:20px}
+.map-wrapper{background:#e9eef0;border-radius:16px;padding:14px;box-shadow:0 8px 24px rgba(10,61,98,.12);display:flex;flex-direction:column;justify-content:center}
+.map-hint{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.panel{background:#fff;border-radius:16px;padding:22px;box-shadow:0 8px 24px rgba(10,61,98,.12);display:flex;flex-direction:column}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;margin-right:8px}
+.oshi-badge{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:6px}
+.panel h2{font-size:22px;margin:10px 0 2px}
+.panel .sub{color:var(--mute);font-size:14px;margin-bottom:10px}
+.tip{background:#fff5ef;border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:14px;margin:12px 0}
+.tip b{color:var(--accent)}
+.access{font-size:13px;color:var(--mute)}
+.navs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto;padding-top:14px}
+.nav-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 6px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.nav-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+section{margin-top:34px}
+section h3{font-size:20px;border-bottom:3px solid var(--navy);padding-bottom:6px;margin-bottom:14px}
+.reviews{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 4px 14px rgba(10,61,98,.08)}
+.rv{border-bottom:1px solid #eee;padding:8px 0;font-size:14px}.rv:last-child{border:0}
+.rv .st{color:#f59e0b}.rv .meta{font-size:12px;color:var(--mute)}
+.access-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ac{background:#fff;border-radius:12px;padding:14px;box-shadow:0 4px 14px rgba(10,61,98,.08);font-size:14px}.ac b{display:block;font-size:15px;margin-bottom:4px}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:20px}
+@media(max-width:860px){.map-grid{grid-template-columns:1fr}.access-cards{grid-template-columns:1fr}}
+/* ジオラマ風3Dマップ */
+    .map3d-scene {
+      perspective: 1400px;
+      padding: 6px 4px 14px;
+    }
+
+    .map3d {
+      position: relative;
+      border-radius: 14px;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx, 12deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.25s ease-out;
+      box-shadow: 0 30px 40px -18px rgba(29, 53, 42, 0.55), 0 8px 14px rgba(29, 53, 42, 0.18);
+    }
+
+    .map3d img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+    }
+
+    .map3d::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      pointer-events: none;
+      background: linear-gradient(160deg, rgba(255,255,255,0.18), rgba(255,255,255,0) 40%, rgba(0,0,0,0.12));
+    }
+
+    .map3d .route {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      transform: translateZ(8px);
+    }
+
+    .route path {
+      fill: none;
+      stroke: #fff4e6;
+      stroke-width: 5;
+      stroke-dasharray: 12 10;
+      stroke-linecap: round;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.45));
+      animation: busflow 1.2s linear infinite;
+    }
+
+    @keyframes busflow {
+      to { stroke-dashoffset: -22; }
+    }
+
+    /* 浮かぶピン */
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -100%) translateZ(40px);
+      transform-style: preserve-3d;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: inherit;
+    }
+
+    .pin-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: float 2.6s ease-in-out infinite;
+      transition: transform 0.25s ease;
+    }
+
+    .map-pin:nth-child(3) .pin-body { animation-delay: -0.6s; }
+    .map-pin:nth-child(4) .pin-body { animation-delay: -1.3s; }
+    .map-pin:nth-child(5) .pin-body { animation-delay: -1.9s; }
+
+    @keyframes float {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -8px; }
+    }
+
+    .pin-head {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--forest-dark);
+      color: #fff;
+      font-weight: bold;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      border: 3px solid #fff;
+      box-shadow: 0 6px 10px rgba(0,0,0,0.35);
+    }
+
+    .map-pin.oshi .pin-head {
+      background: var(--earth-orange);
+    }
+
+    .pin-stem {
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 12px solid #fff;
+      margin-top: -2px;
+    }
+
+    .pin-label {
+      position: absolute;
+      bottom: 100%;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      background: rgba(255,255,255,0.94);
+      color: var(--forest-dark);
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    }
+
+    .map-pin.oshi .pin-label::before {
+      content: "★ ";
+      color: var(--earth-orange);
+    }
+
+    .pin-shadow {
+      width: 26px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.35);
+      filter: blur(2px);
+      margin-top: 2px;
+      animation: shadow 2.6s ease-in-out infinite;
+    }
+
+    .map-pin:nth-child(3) .pin-shadow { animation-delay: -0.6s; }
+    .map-pin:nth-child(4) .pin-shadow { animation-delay: -1.3s; }
+    .map-pin:nth-child(5) .pin-shadow { animation-delay: -1.9s; }
+
+    @keyframes shadow {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(0.7); opacity: 0.45; }
+    }
+
+    .map-pin:hover .pin-body,
+    .map-pin.active .pin-body {
+      transform: scale(1.22);
+    }
+
+    .map-pin.active .pin-head {
+      box-shadow: 0 0 0 6px rgba(255,255,255,0.55), 0 10px 16px rgba(0,0,0,0.4);
+    }
+
+    @media (max-width: 600px) {
+      .map3d-scene { padding-top: 34px; }
+      .pin-head { width: 26px; height: 26px; font-size: 0.8rem; border-width: 2px; }
+      .pin-stem { border-left-width: 5px; border-right-width: 5px; border-top-width: 8px; }
+      .pin-label { font-size: 0.62rem; padding: 0.1rem 0.4rem; margin-bottom: 3px; }
+      .map-pin:not(.active) .pin-label { display: none; }
+      .map-pin:hover .pin-body, .map-pin.active .pin-body { transform: scale(1.1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pin-body, .pin-shadow, .route path { animation: none; }
+    }
+</style>
+<style id="ksu-theme">
+:root{--bg:#f2f6fa;--ink:#1f2a37;--mute:#5f6b78;--navy:#071c33;--accent:#ff8a3d;--line:#dde5ee;--forest-dark:#0b7fb0;--earth-orange:#ff8a3d;--brand:#0aa5dc}
+body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Meiryo",system-ui,sans-serif;background:var(--bg);background-image:radial-gradient(1200px 500px at 100% -10%,rgba(10,165,220,.08),transparent 60%)}
+.ksu-bar{position:sticky;top:0;z-index:30;background:rgba(7,28,51,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;padding:10px 22px;display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ksu-bar .mark{display:inline-flex;align-items:center;gap:8px;font-weight:900;letter-spacing:.06em;font-size:14px}
+.ksu-bar .mark i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#0aa5dc,#6c5ce7);display:grid;place-items:center;font-style:normal;font-size:12px}
+.ksu-bar b{font-size:14px;font-weight:700;opacity:.9}
+.ksu-bar a{margin-left:auto;color:#fff;font-size:13px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:99px}
+header.hero{position:relative;overflow:hidden;text-align:left;padding:0;background:linear-gradient(115deg,#071c33 0%,#0c2f52 45%,rgba(12,47,82,.55) 100%),url(/kgu/map/map.jpg) right center/cover no-repeat}
+header.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 15% 110%,rgba(10,165,220,.35),transparent 70%);pointer-events:none}
+.hero-in{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:48px 20px 100px}
+header.hero .tags span{color:#9fe4ff;border-color:rgba(159,228,255,.4);letter-spacing:.1em;padding:4px 12px;margin:0 6px 6px 0}
+header.hero h1{font-weight:900;font-size:clamp(32px,5.2vw,54px);margin:16px 0 8px}
+header.hero h1 em{font-style:normal;background:linear-gradient(90deg,#4fd1ff,#b8a6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header.hero p{opacity:.85}
+.map-wrapper{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(7,28,51,.1)}
+.panel{border-radius:18px;box-shadow:0 10px 30px rgba(7,28,51,.1);border-top:4px solid transparent;border-image:linear-gradient(90deg,#0aa5dc,#6c5ce7) 1;border-image-slice:1}
+.panel{border-image:none;border-top:0;position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#0aa5dc,#6c5ce7)}
+.num{background:linear-gradient(135deg,#0aa5dc,#6c5ce7);border-radius:10px}
+.oshi-badge{background:linear-gradient(135deg,#ff8a3d,#f25f5c);border-radius:99px}
+.panel h2{font-weight:900}
+.tip{background:#fff4ec;border-left-color:#ff8a3d;border-radius:10px}.tip b{color:#d0621f}
+.nav-btn{border-radius:10px;color:#1f2a37}
+.nav-btn:hover{border-color:#0aa5dc}
+.nav-btn.active{background:linear-gradient(135deg,#0aa5dc,#0b7fb0);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(10,165,220,.3)}
+section h3{font-weight:900;border-bottom:0;padding:0 0 0 12px;border-left:5px solid #0aa5dc;line-height:1.4}
+.reviews,.ac{border-radius:16px;border:1px solid var(--line);box-shadow:0 2px 10px rgba(7,28,51,.04)}
+.ac b{color:#085f86}
+.ac{border-top:4px solid #0aa5dc}.ac:nth-child(2){border-top-color:#ff8a3d}.ac:nth-child(3){border-top-color:#8b7cf6}
+footer{padding:28px 16px}
+.wrap{position:relative;z-index:2}
+@media(max-width:700px){.ksu-bar b{display:none}.hero-in{padding:36px 18px 90px}}
+@media(max-width:600px){
+ .ksu-bar{padding:10px 14px}.ksu-bar .mark{flex:none}
+ .wrap{padding:0 12px 32px}.map-wrapper{padding:10px}.panel{padding:18px 16px}
+ .pin-head{width:28px;height:28px;font-size:.85rem;border-width:2px}.pin-label{font-size:.62rem;padding:.1rem .45rem;margin-bottom:3px}
+ .pin-label{display:none}.map-pin.active{z-index:5}.map-pin.active .pin-label{display:block}
+ .map-hint{font-size:11.5px}.navs .nav-btn{padding:9px 4px;font-size:12.5px}
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="ksu-bar"><span class="mark"><i>KG</i>× AI</span><b>関西学院大学 AIバイブコーディング講座｜お手本</b><a href="/kgu/">講座サイトへ</a></header>
+<header class="hero"><div class="hero-in">
+  <div class="tags"><span>関西学院大学</span><span>神戸三田キャンパス</span><span>オープンキャンパスに来る高校生へ</span></div>
+  <h1>KG <em>SANDA MAP</em></h1>
+  <p>オープンキャンパスに来る高校生へ。在学生がすすめる、神戸三田キャンパスまわりのおすすめスポット6選</p>
+</div></header>
+<div class="wrap">
+  <div class="map-grid">
+    <div class="map-wrapper">
+      <div class="map-hint"><span>📍 ピンを押して詳細をチェック</span><span>★＝在学生のイチオシ</span></div>
+      <div class="map3d-scene" id="ksu-map"><div class="map3d" id="map3d">
+        <img src="/kgu/map/map.jpg" alt="関西学院大学 神戸三田キャンパスのまわりのジオラマ風イラストマップ">
+        <button class="map-pin active" data-id="0" style="left:50.6%; top:21.0%;" aria-label="1. 関西学院大学 神戸三田キャンパス"><span class="pin-body"><span class="pin-label">関学 神戸三田キャンパス</span><span class="pin-head">1</span><span class="pin-stem"></span></span><span class="pin-shadow"></span></button><button class="map-pin" data-id="1" style="left:30.6%; top:60.0%;" aria-label="2. 新三田駅"><span class="pin-body"><span class="pin-label">新三田駅</span><span class="pin-head">2</span><span class="pin-stem"></span></span><span class="pin-shadow"></span></button><button class="map-pin" data-id="2" style="left:38.5%; top:52.0%;" aria-label="3. 三田駅前"><span class="pin-body"><span class="pin-label">三田駅前</span><span class="pin-head">3</span><span class="pin-stem"></span></span><span class="pin-shadow"></span></button><button class="map-pin oshi" data-id="3" style="left:23.5%; top:30.0%;" aria-label="4. 有馬富士公園"><span class="pin-body"><span class="pin-label">有馬富士公園</span><span class="pin-head">4</span><span class="pin-stem"></span></span><span class="pin-shadow"></span></button><button class="map-pin oshi" data-id="4" style="left:74.5%; top:35.0%;" aria-label="5. 千丈寺湖"><span class="pin-body"><span class="pin-label">千丈寺湖</span><span class="pin-head">5</span><span class="pin-stem"></span></span><span class="pin-shadow"></span></button><button class="map-pin" data-id="5" style="left:56.5%; top:65.0%;" aria-label="6. 三田の里山と田んぼ"><span class="pin-body"><span class="pin-label">三田の里山と田んぼ</span><span class="pin-head">6</span><span class="pin-stem"></span></span><span class="pin-shadow"></span></button>
+      </div></div>
+    </div>
+    <div class="panel">
+      <div><span class="num" id="dNum">1</span><span class="oshi-badge" id="dOshi">★ イチオシ</span></div>
+      <h2 id="dTitle"></h2>
+      <p class="sub" id="dSub"></p>
+      <p id="dDesc"></p>
+      <div class="tip"><b>🎒 高校生へのおすすめポイント</b><br><span id="dTip"></span></div>
+      <p class="access">🚌 <span id="dAccess"></span></p>
+      <div class="navs"><button class="nav-btn active" data-id="0">1. 関学 神戸三田キャンパス</button><button class="nav-btn" data-id="1">2. 新三田駅</button><button class="nav-btn" data-id="2">3. 三田駅前</button><button class="nav-btn" data-id="3">4. 有馬富士公園</button><button class="nav-btn" data-id="4">5. 千丈寺湖</button><button class="nav-btn" data-id="5">6. 三田の里山と田んぼ</button></div>
+    </div>
+  </div>
+
+  <section>
+    <h3>💬 みんなのクチコミ（<span id="rvSpot"></span>）</h3>
+    <div class="reviews" id="reviews"><p class="access">読み込み中…</p></div>
+    <p class="access" style="margin-top:6px">クチコミはSupabaseに貯まったデータを表示しています（講座用のデモデータ）。</p>
+  </section>
+
+  <section>
+    <h3>🚃 大学への行き方</h3>
+    <div class="access-cards">
+      <div class="ac"><b>JR新三田駅から</b>バスで約15分。大阪方面から来る人はここが便利。</div>
+      <div class="ac"><b>神戸電鉄 南ウッディタウン駅から</b>バスで約10分。</div>
+      <div class="ac"><b>三ノ宮駅・新神戸駅から</b>神姫バス「関西学院エクスプレス」で、三ノ宮から約47分。</div>
+    </div>
+  </section>
+</div>
+<footer>関西学院大学 AIバイブコーディング講座のお手本です（地図はAIで作ったイメージ図で、実際の位置とは異なります）</footer>
+<script>
+const SPOTS=[{"name": "関西学院大学 神戸三田キャンパス", "x": 50.6, "y": 21.0, "oshi": false, "sub": "オープンキャンパスの会場", "desc": "丘の上に赤い屋根の校舎が並ぶキャンパス。総合政策・理・工・生命環境・建築の5学部があり、緑の中で学べます。", "tip": "芝生の広場は、見学の合間のひと休みにぴったり。学食でお昼を食べると、大学生活のイメージがぐっとわきます。", "access": "JR新三田駅からバス約15分／神戸電鉄 南ウッディタウン駅からバス約10分"}, {"name": "新三田駅", "x": 30.6, "y": 60.0, "oshi": false, "sub": "大学へのバスの出発点", "desc": "JR宝塚線の駅。大阪方面から電車で来たら、ここでバスに乗りかえてキャンパスへ向かいます。", "tip": "オープンキャンパスの日は、駅から大学へのバスが出ることがあります。大学の案内で時刻を確かめてから出発しよう。", "access": "大阪・尼崎方面からJR宝塚線で"}, {"name": "三田駅前", "x": 38.5, "y": 52.0, "oshi": false, "sub": "お店が集まる駅前", "desc": "JRと神戸電鉄の三田駅。駅前にはお店やごはん屋さんが集まり、在学生の買い物やバイトの場にもなっています。", "tip": "見学のあとに、友だちとごはんを食べて感想を話すのにちょうどいい場所。", "access": "JR宝塚線・神戸電鉄 三田駅すぐ"}, {"name": "有馬富士公園", "x": 23.5, "y": 30.0, "oshi": true, "sub": "三田のシンボル・有馬富士のふもと", "desc": "富士山に似た形の有馬富士（標高374m）のふもとに広がる県立公園。池に山が映る「逆さ富士」が見られることも。", "tip": "在学生のイチオシ。キャンパスから近いので、見学の前後に自然の中でリフレッシュできます。", "access": "JR新三田駅から神姫バスで「有馬富士公園前」下車"}, {"name": "千丈寺湖", "x": 74.5, "y": 35.0, "oshi": true, "sub": "三田の北にあるダム湖", "desc": "山と森に囲まれた静かな湖。湖のまわりは、散歩やサイクリングを楽しむ人に人気です。", "tip": "キャンパスとはまた違う、三田の大自然を感じられる場所。写真を撮るなら晴れた日がおすすめ。", "access": "三田市の北部（車やバスで）"}, {"name": "三田の里山と田んぼ", "x": 56.5, "y": 65.0, "oshi": false, "sub": "キャンパスのまわりの風景", "desc": "大学のまわりには、田んぼや里山ののどかな風景が広がります。春の田植え、秋の稲穂と、季節で表情が変わります。", "tip": "都会のキャンパスとはちがう「自然の中で学ぶ」くらしを想像してみてね。", "access": "キャンパスの周辺"}];
+const SB='https://jlcvrwamtsjzdvpnczii.supabase.co', KEY='sb_publishable_4qOIxoIVb2NTaGTdWt2DpQ_iqdmzq62';
+let REV=[];
+const pins=document.querySelectorAll('.map-pin'), navs=document.querySelectorAll('.nav-btn');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showReviews(name){
+  document.getElementById('rvSpot').textContent=name;
+  const list=REV.filter(r=>r.spot===name);
+  const el=document.getElementById('reviews');
+  if(!REV.length){return;}
+  if(!list.length){el.innerHTML='<p class="access">まだクチコミがありません。</p>';return;}
+  const avg=list.reduce((s,r)=>s+(+r.rating||0),0)/list.length;
+  el.innerHTML='<p style="font-weight:700;margin-bottom:4px">平均 <span class="st">★</span>'+avg.toFixed(1)+'（'+list.length+'件）</p>'+list.slice(0,6).map(r=>'<div class="rv"><span class="st">'+'★'.repeat(+r.rating||0)+'</span> <span class="meta">'+esc(r.grade)+'・'+esc(r.genre)+'</span><div>'+esc(r.comment)+'</div></div>').join('');
+}
+function selectSpot(i){
+  const s=SPOTS[i];
+  dNum.textContent=i+1; dTitle.textContent=s.name; dSub.textContent=s.sub; dDesc.textContent=s.desc; dTip.textContent=s.tip; dAccess.textContent=s.access;
+  dOshi.style.display=s.oshi?'inline-block':'none';
+  pins.forEach((p,j)=>p.classList.toggle('active',j===i)); navs.forEach((b,j)=>b.classList.toggle('active',j===i));
+  showReviews(s.name);
+}
+pins.forEach(p=>p.addEventListener('click',()=>selectSpot(+p.dataset.id)));
+navs.forEach(b=>b.addEventListener('click',()=>selectSpot(+b.dataset.id)));
+const scene=document.getElementById('ksu-map'), map3d=document.getElementById('map3d');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  scene.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;map3d.style.setProperty('--ry',(x*10).toFixed(2)+'deg');map3d.style.setProperty('--rx',(12-y*8).toFixed(2)+'deg');});
+  scene.addEventListener('pointerleave',()=>{map3d.style.setProperty('--ry','0deg');map3d.style.setProperty('--rx','12deg');});
+}
+selectSpot(0);
+fetch(SB+'/rest/v1/kgu_reviews_demo?select=spot,genre,grade,rating,comment&order=created_at.desc&limit=500',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}})
+ .then(r=>r.json()).then(j=>{REV=Array.isArray(j)?j:[];showReviews(dTitle.textContent);})
+ .catch(()=>{document.getElementById('reviews').innerHTML='<p class="access">クチコミを読み込めませんでした。</p>';});
+</script>
+</body>
+</html>

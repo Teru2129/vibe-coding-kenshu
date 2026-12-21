@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>みんなのMAPボード｜関学 AIバイブコーディング講座</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap">
+<style>
+:root{--brand:#0aa5dc;--teal:#0b7fb0;--teal-d:#085f86;--navy:#071c33;--navy2:#0c2f52;--acc:#ff8a3d;--bg:#f2f6fa;--ink:#1f2a37;--mute:#5f6b78;--line:#dde5ee}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;background-image:radial-gradient(1200px 500px at 100% -10%,rgba(10,165,220,.08),transparent 60%)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 18px;border-radius:10px;border:0;background:linear-gradient(135deg,#0aa5dc,#0b7fb0);color:#fff;font-weight:800;cursor:pointer;text-decoration:none;box-shadow:0 6px 16px rgba(10,165,220,.25)}
+.btn.line{background:#fff;color:var(--teal);border:1px solid var(--teal);box-shadow:none}
+.btn.vote{background:linear-gradient(135deg,#ff8a3d,#f25f5c);box-shadow:0 6px 16px rgba(255,138,61,.3)}
+.btn:disabled{opacity:.45;cursor:default}
+.bar{position:sticky;top:0;z-index:20;background:rgba(7,28,51,.94);backdrop-filter:blur(10px);color:#fff;padding:10px 22px;display:flex;align-items:center;gap:14px}
+.bar .mark{display:inline-flex;align-items:center;gap:8px;font-weight:900;letter-spacing:.06em;font-size:14px;flex:none}
+.bar .mark i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#0aa5dc,#6c5ce7);display:grid;place-items:center;font-style:normal;font-size:12px}
+.bar b{font-size:14px;opacity:.9}
+.bar a{margin-left:auto;color:#fff;font-size:13px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:99px;white-space:nowrap}
+.hero{color:#fff;background:linear-gradient(115deg,#071c33 0%,#0c2f52 55%,#123f6b 100%);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 15% 110%,rgba(10,165,220,.35),transparent 70%);pointer-events:none}
+.hero-in{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:34px 18px 40px}
+.hero h1{margin:0 0 6px;font-size:clamp(26px,4.4vw,40px);font-weight:900;line-height:1.25}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#4fd1ff,#b8a6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;opacity:.85}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:8px 16px;min-width:120px}
+.stats b{display:block;font-size:28px;font-weight:900;line-height:1.2}.stats small{opacity:.75;font-size:12px}
+main{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 30px rgba(7,28,51,.06);position:relative;overflow:hidden;margin-bottom:22px}
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#0aa5dc,#6c5ce7)}
+.panel h2{margin:0 0 4px;font-size:20px;font-weight:900}
+.f{display:grid;grid-template-columns:1fr 1.3fr 2fr auto;gap:10px;align-items:end;margin-top:12px}
+.f label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.small{font-size:13px;color:var(--mute)}
+.msg{font-size:14px;font-weight:700;margin:8px 0 0}
+.msg.ok{color:var(--teal-d)}.msg.ng{color:#c0392b}
+h3.sec{font-size:20px;font-weight:900;margin:6px 0 12px;padding-left:12px;border-left:5px solid var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 2px 10px rgba(7,28,51,.04);display:flex;flex-direction:column;gap:8px}
+.card.mine{border:2px solid var(--brand)}
+.card h4{margin:0;font-size:17px;font-weight:900;line-height:1.4}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
+.chip{font-weight:700;border-radius:99px;padding:2px 10px;background:#f5f9fc;border:1px solid var(--line)}
+.chip.star{background:#fff8e6;border-color:#ffe0a3;color:#a3620a}.chip.vt{background:#fff1ea;border-color:#ffd2b3;color:#c2551a}.chip.me{background:#e6f6fc;border-color:#b5e6f6;color:var(--teal-d)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.rv{font-size:14px;background:#f5f9fc;border-radius:10px;padding:8px 10px;white-space:pre-wrap}
+.rv b{color:#d89b00;font-weight:700;margin-right:6px}
+.rform{display:grid;gap:8px;border-top:1px dashed var(--line);padding-top:10px}
+.rform .r2{display:grid;grid-template-columns:110px 1fr;gap:8px}
+.empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px;background:#fff}
+.rank{display:grid;gap:10px}
+.rank div{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:700}
+.rank i{font-style:normal;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:900;background:linear-gradient(135deg,#ff8a3d,#f25f5c);flex:none}
+.rank span{flex:1}
+body.show .hero h1{font-size:clamp(30px,5vw,52px)}body.show .stats b{font-size:44px}
+@media(max-width:820px){.f{grid-template-columns:1fr}.bar b{display:none}}
+@media(max-width:600px){.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.stats div{min-width:0;padding:8px 10px}.stats b{font-size:24px}.hero-in{padding:26px 16px 30px}main{padding:18px 12px 48px}.panel{padding:18px 16px}.grid{grid-template-columns:1fr}.btn{min-height:44px}}
+</style>
+</head>
+<body>
+<header class="bar"><span class="mark"><i>KG</i>× AI</span><b>関西学院大学 AIバイブコーディング講座｜みんなのMAPボード</b><a href="/kgu/">講座サイトへ</a></header>
+<div class="hero"><div class="hero-in">
+  <h1>みんなのMAPを、<em>見て・書いて・選ぶ。</em></h1>
+  <p>公開できたURLをここに送ろう。ほかのペアのMAPを開いて、クチコミを書き、いいと思ったMAPに投票します。</p>
+  <div class="stats"><div><b id="sMaps">0</b><small>公開されたMAP</small></div><div><b id="sRev">0</b><small>貯まったクチコミ</small></div><div><b id="sVote">0</b><small>投票</small></div></div>
+</div></div>
+<main>
+  <section class="panel" id="submitPanel">
+    <h2>① 自分たちのMAPのURLを送る</h2>
+    <p class="small">ペアで1回だけ送ればOK。名前はニックネームで大丈夫です（本名・連絡先は書かないでください）。</p>
+    <form class="f" id="mapForm">
+      <label>ペア名<input id="fPair" maxlength="40" required placeholder="例：チームたこ焼き"></label>
+      <label>MAPのタイトル<input id="fTitle" maxlength="60" required placeholder="例：三田のひと休みMAP"></label>
+      <label>公開したURL<input id="fUrl" type="url" maxlength="300" required placeholder="https://〇〇.vercel.app"></label>
+      <button class="btn" id="fSend" type="submit">URLを送る</button>
+    </form>
+    <p class="msg" id="fMsg" hidden></p>
+  </section>
+
+  <section id="rankWrap" hidden>
+    <h3 class="sec">🏆 いま投票が多いMAP</h3>
+    <div class="rank" id="rank"></div>
+    <div class="row" style="margin:14px 0 26px"><button class="btn line" id="copyAll" type="button">クチコミ全部をAI分析用にコピー</button><span class="small" id="copyMsg"></span></div>
+  </section>
+
+  <h3 class="sec">② ほかのペアのMAPを開いて、クチコミを書く・投票する</h3>
+  <p class="small" style="margin:-4px 0 14px">投票は1人3票まで。自分たちのMAPには投票できません。この画面は自動で新しくなります。</p>
+  <div class="grid" id="list"><div class="empty">読み込み中…</div></div>
+</main>
+
+<script>
+(function(){
+const SB='https://jlcvrwamtsjzdvpnczii.supabase.co',KEY='sb_publishable_4qOIxoIVb2NTaGTdWt2DpQ_iqdmzq62',H={apikey:KEY,Authorization:'Bearer '+KEY};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SHOW=new URLSearchParams(location.search).has('show');
+if(SHOW){document.body.classList.add('show');$('submitPanel').hidden=true;$('rankWrap').hidden=false}
+let maps=[],revs=[],mine=[],voted=[],openForm=null;
+try{mine=JSON.parse(localStorage.getItem('kgu-board-mine')||'[]');voted=JSON.parse(localStorage.getItem('kgu-board-voted')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('kgu-board-mine',JSON.stringify(mine));localStorage.setItem('kgu-board-voted',JSON.stringify(voted))}catch(e){}};
+const safeUrl=u=>/^https:\/\/[^\s<>"]+$/.test(u)?u:'#';
+function msg(t,ok){const m=$('fMsg');m.hidden=false;m.textContent=t;m.className='msg '+(ok?'ok':'ng')}
+async function load(){
+  try{
+    const [a,b]=await Promise.all([
+      fetch(SB+'/rest/v1/kgu_maps?select=id,pair,title,url,votes,created_at&order=created_at.asc&limit=300',{headers:H}),
+      fetch(SB+'/rest/v1/kgu_reviews?select=id,map_id,rating,comment,created_at&order=created_at.desc&limit=2000',{headers:H})]);
+    if(!a.ok||!b.ok)throw 0;
+    maps=await a.json();revs=await b.json();render();
+  }catch(e){if(!maps.length)$('list').innerHTML='<div class="empty">読み込めませんでした。少し待って再読み込みしてください。</div>'}
+}
+function render(){
+  $('sMaps').textContent=maps.length;$('sRev').textContent=revs.length;$('sVote').textContent=maps.reduce((s,m)=>s+(m.votes||0),0);
+  if(SHOW){
+    const top=[...maps].sort((x,y)=>(y.votes||0)-(x.votes||0)).slice(0,5);
+    $('rank').innerHTML=top.length?top.map((m,i)=>`<div><i>${i+1}</i><span>${esc(m.title)}　<small class="small">${esc(m.pair)}</small></span><b>👍 ${m.votes||0}</b></div>`).join(''):'<div><span>まだ投票はありません</span></div>';
+  }
+  if(openForm&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.rform'))return;
+  if(!maps.length){$('list').innerHTML='<div class="empty">まだMAPがありません。公開できたら、上のフォームからURLを送ってください。</div>';return}
+  $('list').innerHTML=maps.map(m=>{
+    const rs=revs.filter(r=>r.map_id===m.id);const avg=rs.length?(rs.reduce((s,r)=>s+r.rating,0)/rs.length).toFixed(1):'-';
+    const isMine=mine.includes(m.id),did=voted.includes(m.id);
+    return `<article class="card${isMine?' mine':''}" data-id="${esc(m.id)}">
+      <h4>${esc(m.title)}</h4>
+      <div class="meta"><span class="chip">${esc(m.pair)}</span><span class="chip star">★ ${avg}（${rs.length}件）</span><span class="chip vt">👍 ${m.votes||0}</span>${isMine?'<span class="chip me">自分たち</span>':''}</div>
+      <div class="row"><a class="btn line" href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener">MAPを開く ↗</a>
+      ${isMine?'':`<button class="btn" type="button" data-rv="${esc(m.id)}">クチコミを書く</button><button class="btn vote" type="button" data-vote="${esc(m.id)}" ${did||voted.length>=3?'disabled':''}>${did?'投票しました':'投票する'}</button>`}</div>
+      ${rs.slice(0,3).map(r=>`<div class="rv"><b>${'★'.repeat(r.rating)}</b>${esc(r.comment)}</div>`).join('')}
+      ${openForm===m.id?`<form class="rform" data-form="${esc(m.id)}"><div class="r2"><select aria-label="評価"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select><input maxlength="200" required placeholder="いいところ・もっとよくなるところ"></div><button class="btn" type="submit">クチコミを送る</button></form>`:''}
+    </article>`}).join('');
+}
+$('list').addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.rv){openForm=openForm===t.dataset.rv?null:t.dataset.rv;render();const f=document.querySelector('.rform input');if(f)f.focus();}
+  if(t.dataset.vote){
+    const id=t.dataset.vote;if(voted.includes(id)||voted.length>=3)return;t.disabled=true;
+    try{const r=await fetch(SB+'/rest/v1/rpc/kgu_vote',{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({p_id:id})});if(!r.ok)throw 0;voted.push(id);save();load()}
+    catch(err){t.disabled=false;alertMsg(t,'投票できませんでした')}
+  }
+});
+function alertMsg(el,t){const s=document.createElement('span');s.className='small';s.textContent=t;el.after(s);setTimeout(()=>s.remove(),2500)}
+$('list').addEventListener('submit',async e=>{
+  const f=e.target.closest('.rform');if(!f)return;e.preventDefault();
+  const id=f.dataset.form,rating=+f.querySelector('select').value,comment=f.querySelector('input').value.trim();if(!comment)return;
+  const b=f.querySelector('button');b.disabled=true;
+  try{const r=await fetch(SB+'/rest/v1/kgu_reviews',{method:'POST',headers:{...H,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({map_id:id,rating,comment})});if(!r.ok)throw 0;openForm=null;load()}
+  catch(err){b.disabled=false;alertMsg(b,'送れませんでした。もう一度押してください')}
+});
+$('mapForm').onsubmit=async e=>{
+  e.preventDefault();
+  let url=$('fUrl').value.trim();if(!/^https:\/\//.test(url))url='https://'+url.replace(/^http:\/\//,'');
+  if(!/^https:\/\/[^\s<>"]+$/.test(url)){msg('URLの形を確かめてください（https:// で始まるURL）',false);return}
+  $('fSend').disabled=true;
+  try{const r=await fetch(SB+'/rest/v1/kgu_maps?select=id',{method:'POST',headers:{...H,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({pair:$('fPair').value.trim(),title:$('fTitle').value.trim(),url})});
+    if(!r.ok)throw 0;const j=await r.json();if(j[0])mine.push(j[0].id);save();$('mapForm').reset();msg('送りました！下の一覧に出ています。ほかのペアのMAPも開いてみよう。',true);load()}
+  catch(err){msg('送れませんでした。入力を確かめて、もう一度押してください。',false)}
+  $('fSend').disabled=false;
+};
+$('copyAll').onclick=async()=>{
+  const lines=revs.map(r=>{const m=maps.find(x=>x.id===r.map_id);return [m?m.title:'',r.rating,(r.comment||'').replace(/[\r\n,]/g,' ')].join(',')});
+  const text='次のデータは、大学生がペアで作った「オープンキャンパスに来る高校生向けのおすすめスポットMAP」に、ほかの学生が書いたクチコミです（CSV形式：MAP名,評価,コメント）。\nどんなMAPが評価されているか、よく出てくる意見、MAPをもっとよくするアイデアを、短くまとめてください。\n\nMAP名,評価,コメント\n'+lines.join('\n');
+  try{await navigator.clipboard.writeText(text);$('copyMsg').textContent=revs.length+'件をコピーしました。AIに貼り付けて分析しよう'}catch(e){$('copyMsg').textContent='コピーできませんでした'}
+};
+load();setInterval(load,8000);
+})();
+</script>
+</body>
+</html>

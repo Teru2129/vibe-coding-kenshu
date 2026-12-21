@@ -65,15 +65,15 @@ body.show .hero h1{font-size:clamp(30px,5vw,52px)}body.show .stats b{font-size:4
 <header class="bar"><span class="mark"><i>KG</i>× AI</span><b>関西学院大学 AIバイブコーディング講座｜みんなのMAPボード</b><a href="/kgu/">講座サイトへ</a></header>
 <div class="hero"><div class="hero-in">
   <h1>みんなのMAPを、<em>見て・書いて・選ぶ。</em></h1>
-  <p>公開できたURLをここに送ろう。ほかのペアのMAPを開いて、クチコミを書き、いいと思ったMAPに投票します。</p>
+  <p>公開できたURLをここに送ろう。ほかの人のMAPを開いて、クチコミを書き、いいと思ったMAPに投票します。</p>
   <div class="stats"><div><b id="sMaps">0</b><small>公開されたMAP</small></div><div><b id="sRev">0</b><small>貯まったクチコミ</small></div><div><b id="sVote">0</b><small>投票</small></div></div>
 </div></div>
 <main>
   <section class="panel" id="submitPanel">
-    <h2>① 自分たちのMAPのURLを送る</h2>
-    <p class="small">ペアで1回だけ送ればOK。名前はニックネームで大丈夫です（本名・連絡先は書かないでください）。</p>
+    <h2>① 自分のMAPのURLを送る</h2>
+    <p class="small">1人1回送ればOK。名前はニックネームで大丈夫です（本名・連絡先は書かないでください）。</p>
     <form class="f" id="mapForm">
-      <label>ペア名<input id="fPair" maxlength="40" required placeholder="例：チームたこ焼き"></label>
+      <label>ニックネーム<input id="fPair" maxlength="40" required placeholder="例：たこ焼き好き"></label>
       <label>MAPのタイトル<input id="fTitle" maxlength="60" required placeholder="例：三田のひと休みMAP"></label>
       <label>公開したURL<input id="fUrl" type="url" maxlength="300" required placeholder="https://〇〇.vercel.app"></label>
       <button class="btn" id="fSend" type="submit">URLを送る</button>
@@ -87,8 +87,8 @@ body.show .hero h1{font-size:clamp(30px,5vw,52px)}body.show .stats b{font-size:4
     <div class="row" style="margin:14px 0 26px"><button class="btn line" id="copyAll" type="button">クチコミ全部をAI分析用にコピー</button><span class="small" id="copyMsg"></span></div>
   </section>
 
-  <h3 class="sec">② ほかのペアのMAPを開いて、クチコミを書く・投票する</h3>
-  <p class="small" style="margin:-4px 0 14px">投票は1人3票まで。自分たちのMAPには投票できません。この画面は自動で新しくなります。</p>
+  <h3 class="sec">② ほかの人のMAPを開いて、クチコミを書く・投票する</h3>
+  <p class="small" style="margin:-4px 0 14px">投票は1人3票まで。自分のMAPには投票できません。この画面は自動で新しくなります。</p>
   <div class="grid" id="list"><div class="empty">読み込み中…</div></div>
 </main>
 
@@ -126,7 +126,7 @@ function render(){
     const isMine=mine.includes(m.id),did=voted.includes(m.id);
     return `<article class="card${isMine?' mine':''}" data-id="${esc(m.id)}">
       <h4>${esc(m.title)}</h4>
-      <div class="meta"><span class="chip">${esc(m.pair)}</span><span class="chip star">★ ${avg}（${rs.length}件）</span><span class="chip vt">👍 ${m.votes||0}</span>${isMine?'<span class="chip me">自分たち</span>':''}</div>
+      <div class="meta"><span class="chip">${esc(m.pair)}</span><span class="chip star">★ ${avg}（${rs.length}件）</span><span class="chip vt">👍 ${m.votes||0}</span>${isMine?'<span class="chip me">自分のMAP</span>':''}</div>
       <div class="row"><a class="btn line" href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener">MAPを開く ↗</a>
       ${isMine?'':`<button class="btn" type="button" data-rv="${esc(m.id)}">クチコミを書く</button><button class="btn vote" type="button" data-vote="${esc(m.id)}" ${did||voted.length>=3?'disabled':''}>${did?'投票しました':'投票する'}</button>`}</div>
       ${rs.slice(0,3).map(r=>`<div class="rv"><b>${'★'.repeat(r.rating)}</b>${esc(r.comment)}</div>`).join('')}
@@ -156,13 +156,13 @@ $('mapForm').onsubmit=async e=>{
   if(!/^https:\/\/[^\s<>"]+$/.test(url)){msg('URLの形を確かめてください（https:// で始まるURL）',false);return}
   $('fSend').disabled=true;
   try{const r=await fetch(SB+'/rest/v1/kgu_maps?select=id',{method:'POST',headers:{...H,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({pair:$('fPair').value.trim(),title:$('fTitle').value.trim(),url})});
-    if(!r.ok)throw 0;const j=await r.json();if(j[0])mine.push(j[0].id);save();$('mapForm').reset();msg('送りました！下の一覧に出ています。ほかのペアのMAPも開いてみよう。',true);load()}
+    if(!r.ok)throw 0;const j=await r.json();if(j[0])mine.push(j[0].id);save();$('mapForm').reset();msg('送りました！下の一覧に出ています。ほかの人のMAPも開いてみよう。',true);load()}
   catch(err){msg('送れませんでした。入力を確かめて、もう一度押してください。',false)}
   $('fSend').disabled=false;
 };
 $('copyAll').onclick=async()=>{
   const lines=revs.map(r=>{const m=maps.find(x=>x.id===r.map_id);return [m?m.title:'',r.rating,(r.comment||'').replace(/[\r\n,]/g,' ')].join(',')});
-  const text='次のデータは、大学生がペアで作った「オープンキャンパスに来る高校生向けのおすすめスポットMAP」に、ほかの学生が書いたクチコミです（CSV形式：MAP名,評価,コメント）。\nどんなMAPが評価されているか、よく出てくる意見、MAPをもっとよくするアイデアを、短くまとめてください。\n\nMAP名,評価,コメント\n'+lines.join('\n');
+  const text='次のデータは、大学生が作った「オープンキャンパスに来る高校生向けのおすすめスポットMAP」に、ほかの学生が書いたクチコミです（CSV形式：MAP名,評価,コメント）。\nどんなMAPが評価されているか、よく出てくる意見、MAPをもっとよくするアイデアを、短くまとめてください。\n\nMAP名,評価,コメント\n'+lines.join('\n');
   try{await navigator.clipboard.writeText(text);$('copyMsg').textContent=revs.length+'件をコピーしました。AIに貼り付けて分析しよう'}catch(e){$('copyMsg').textContent='コピーできませんでした'}
 };
 load();setInterval(load,8000);

@@ -1,9 +1,34 @@
 {
   "redirects": [
-    { "source": "/ksu", "destination": "/ksu/", "permanent": false },
-    { "source": "/map", "destination": "/ksu/map/", "permanent": false },
-    { "source": "/map/", "destination": "/ksu/map/", "permanent": false },
-    { "source": "/note", "destination": "/ksu/note/", "permanent": false },
-    { "source": "/note/", "destination": "/ksu/note/", "permanent": false }
+    {
+      "source": "/kgu",
+      "destination": "/kgu/",
+      "permanent": false
+    },
+    {
+      "source": "/ksu",
+      "destination": "/ksu/",
+      "permanent": false
+    },
+    {
+      "source": "/map",
+      "destination": "/ksu/map/",
+      "permanent": false
+    },
+    {
+      "source": "/map/",
+      "destination": "/ksu/map/",
+      "permanent": false
+    },
+    {
+      "source": "/note",
+      "destination": "/ksu/note/",
+      "permanent": false
+    },
+    {
+      "source": "/note/",
+      "destination": "/ksu/note/",
+      "permanent": false
+    }
   ]
 }

@@ -313,9 +313,10 @@ vcStepper('store','vc-chukyu-done',document.getElementById('stProg'));
         <li><b>New project</b> を押す</li>
         <li>Project name：<code>teshikaga-map</code>（自由）</li>
         <li>Database Password：<b>Generate a password</b> を押し、自分だけのメモに保存（このサイトやAIには貼らない）</li>
-        <li>Region：<b>Northeast Asia (Tokyo)</b> → <b>Create new project</b>（1〜2分待つ）</li>
+        <li>Region：<b>Asia-Pacific</b>（東京）のまま → <b>Create new project</b>（1〜2分待つ）</li>
       </ol>
       <p class="note">無料プランは2つまでプロジェクトを作れます。1週間使わないと一時停止しますが、ボタン1つで再開できます。</p>
+      <figure style="margin:12px 0 0"><img src="videos/supabase-1-project.gif" alt="プロジェクトを作る（録画は有料の組織で撮ったため「Compute size」や費用の確認画面が出ています。無料プランでは出ません）" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)"><figcaption class="note">▶ 録画：プロジェクトを作る（録画は有料の組織で撮ったため「Compute size」や費用の確認画面が出ています。無料プランでは出ません）</figcaption></figure>
       <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
     </div>
   </div>
@@ -348,6 +349,7 @@ create policy "write_reviews" on public.map_reviews
 
 grant select, insert on public.map_reviews to anon, authenticated;</pre>
       <button class="btn" data-copy="sqlMap">SQLをコピー</button>
+      <figure style="margin:12px 0 0"><img src="videos/supabase-2-sql.gif" alt="SQL Editorに貼って Run →「Success. No rows returned」" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)"><figcaption class="note">▶ 録画：SQL Editorに貼って Run →「Success. No rows returned」</figcaption></figure>
       <p class="note">左のメニューの <b>Table Editor</b> を開くと、<code>map_reviews</code> という空の表ができています。列（spot・stars・nickname・body）が「あとで比べたい切り口」です。</p>
       <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
     </div>
@@ -357,10 +359,12 @@ grant select, insert on public.map_reviews to anon, authenticated;</pre>
     <button class="stp-head" type="button"><span class="stp-num">3</span><span class="stp-title">つなぐための「住所」と「鍵」をコピー</span><span class="stp-min">3分</span><span class="stp-state"></span></button>
     <div class="stp-body">
       <ol class="steps">
-        <li>画面の上の <b>Connect</b> を押す</li>
-        <li><b>Project URL</b>（<code>https://○○○.supabase.co</code>）をコピーしてメモ帳へ</li>
-        <li><b>Publishable key</b>（<code>sb_publishable_</code>で始まる）をコピーしてメモ帳へ</li>
+        <li>画面の上の緑の <b>Connect</b> を押す</li>
+        <li>下のほうの「Add files」に出ている <b>2行</b>（<code>…SUPABASE_URL=https://○○○.supabase.co</code> と <code>…PUBLISHABLE_KEY=sb_publishable_…</code>）の右上のコピーボタンを押す</li>
+        <li>メモ帳に貼っておく</li>
       </ol>
+      <figure style="margin:12px 0 0"><img src="videos/supabase-3-connect.gif" alt="Connect → 2行をコピー" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)"><figcaption class="note">▶ 録画：Connect → 2行をコピー</figcaption></figure>
+
       <div class="warn"><b>使うのは publishable key（公開キー）だけ。</b> <code>sb_secret_</code> で始まる secret key（秘密キー）は、HTMLにもAIにも絶対に貼らないでください。公開キーはブラウザに置いてよいキーで、データは手順2のRLSで守られています。</div>
       <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
     </div>
@@ -380,8 +384,7 @@ grant select, insert on public.map_reviews to anon, authenticated;</pre>
 
 【つなぎ方】
 ・supabase-js を CDN（https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2）で読み込む
-・Project URL：ここに貼る
-・Publishable key：ここに貼る
+・接続情報（SupabaseのConnectでコピーした2行）：ここに貼る
 
 【出力】
 ・index.html の1ファイルのまま、全文を1つのコードで返してください
@@ -414,6 +417,8 @@ grant select, insert on public.map_reviews to anon, authenticated;</pre>
         <li>Supabaseの <b>Table Editor</b> → <code>map_reviews</code> を開く（右上の更新ボタン）</li>
         <li>1行増えていれば成功！</li>
       </ol>
+      <figure style="margin:12px 0 0"><img src="videos/supabase-6-check.gif" alt="Table Editor → map_reviews に1行貯まった" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)"><figcaption class="note">▶ 録画：Table Editor → map_reviews に1行貯まった</figcaption></figure>
+
       <details class="card" style="margin-top:10px"><summary><b>うまくいかないとき</b></summary>
         <ul>
           <li><b>投稿しても増えない</b>：Project URL と Publishable key の貼り間違い（前後の空白や「ここに貼る」が残っていないか）</li>

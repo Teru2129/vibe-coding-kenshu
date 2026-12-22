@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>貯めると、何が見えるか｜バイブコーディング研修 中級</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<style>
+.viz-root{--s1:#257de0;--s2:#f47230;--s3:#00b894;--grid:#ececec;--txt:#333;--sub:#5f6061}
+.hero{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.hero b.big{font-size:22px;display:block;margin-bottom:4px}
+.note{font-size:12px;color:var(--mute);background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:6px 10px;display:inline-block;margin-top:6px}
+.ctrl{position:sticky;top:46px;z-index:4;background:#fff;border:2px solid var(--brand);border-radius:14px;padding:12px 16px;margin-bottom:16px}
+.ctrl .count{font-size:28px;font-weight:900;color:var(--teal-d);line-height:1.2}
+.ctrl .count small{font-size:14px;font-weight:700;color:var(--mute);margin-left:6px}
+.ctrl input[type=range]{width:100%;padding:0;border:0;accent-color:var(--teal);height:28px}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.presets button{border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:99px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.presets button.on{background:var(--teal);color:#fff}
+.presets .play{background:#fff7ed;border-color:#f59e0b;color:#b45309;font-weight:700}
+.insight{border-radius:12px;padding:14px 16px;margin-bottom:16px;border:1px solid}
+.insight h3{margin:0 0 6px;font-size:16px}
+.insight ul{margin:0;padding-left:1.2em}.insight li{margin:3px 0}
+.lv0{background:#f3f4f6;border-color:#d1d5db}.lv1{background:#fffbeb;border-color:#fcd34d}.lv2{background:#ecfdf5;border-color:#6ee7b7}
+.lvtag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 10px;margin-right:6px;color:#fff}
+.lv0 .lvtag{background:#6b7280}.lv1 .lvtag{background:#b45309}.lv2 .lvtag{background:#047857}
+.chart{position:relative;height:300px}
+.chart.tall{height:340px}
+table.heat{border-collapse:separate;border-spacing:2px;width:100%;font-size:13px}
+table.heat th{font-weight:700;color:var(--mute);text-align:left;padding:2px 6px;white-space:nowrap}
+table.heat td{text-align:center;border-radius:4px;padding:6px 0;min-width:30px;color:#111}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.steps b{display:block;color:var(--teal-d);font-size:15px;margin-bottom:4px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}.ctrl{top:44px}.ctrl .count{font-size:22px}}
+.tbl{font-size:13px;width:100%;border-collapse:collapse}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.cap{font-size:12px;color:var(--mute);margin:6px 0 0}
+</style>
+</head>
+<body class="viz-root">
+<header>
+  <h1>貯めると、何が見えるか</h1>
+  <span class="sub">バイブコーディング研修 中級「貯める」｜データ分析デモ</span>
+</header>
+<nav id="tabs">
+  <button data-t="rev" class="on">① 弟子屈観光クチコミ</button>
+  <button data-t="nat">② 校庭いきもの図鑑</button>
+  <button data-t="sol">③ 溶解度の実験室</button>
+  <button data-t="you">④ わたしの学校なら</button>
+  <a href="../" style="padding:12px 14px;font-size:14px;font-weight:700;color:var(--teal);text-decoration:none;white-space:nowrap">← 練習サイトへ</a>
+</nav>
+<main>
+<div class="hero">
+  <b class="big">1件は「感想」。たくさん貯まると「傾向」になる。</b>
+  スライダーで、貯まったデータの件数を増やしてみてください。グラフと「わかること」が変わっていきます。
+  <div class="note">ここにあるデータはすべて練習用の架空データです。実在の旅行者・生徒の声ではありません。</div>
+</div>
+
+<!-- ① クチコミ -->
+<section id="rev" class="on">
+  <h2>① 弟子屈観光MAPのクチコミ</h2>
+  <p class="lead">初級で作った観光MAPに、クチコミ欄をつけて1年間貯めたら？</p>
+  <div class="ctrl">
+    <div class="count"><span id="revN">10</span>件<small id="revRange"></small></div>
+    <input type="range" id="revS" min="1" max="360" value="10" aria-label="貯まったクチコミの件数">
+    <div class="presets" data-for="revS"><button data-v="1">1件</button><button data-v="10">10件</button><button data-v="50">50件</button><button data-v="150">150件</button><button data-v="360">1年分（360件）</button><button class="play">▶ 貯まっていく様子を見る</button></div>
+  </div>
+  <div id="revIns"></div>
+  <div class="grid2">
+    <div class="card"><h3>スポット別の平均★</h3><div class="chart tall"><canvas id="cRank"></canvas></div><p class="cap">（ ）は件数。件数が少ないスポットは、1件で順位が大きく動きます。</p></div>
+    <div class="card"><h3>季節ごとに、どこが書かれている？（件数）</h3><div id="revHeat"></div><p class="cap">色が濃いほど件数が多い。冬は砂湯・川湯温泉、夏は900草原・摩周湖。</p></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>摩周湖の平均★：だれが書いたか</h3><div class="chart"><canvas id="cMashu"></canvas></div><p class="cap">同じ「霧の摩周湖」でも、受け取り方が違います。</p></div>
+    <div class="card"><h3>よく出てくる言葉</h3><div class="chart"><canvas id="cWord"></canvas></div><p class="cap">クチコミ本文に含まれる回数。</p></div>
+  </div>
+</section>
+
+<!-- ② 図鑑 -->
+<section id="nat">
+  <h2>② 校庭いきもの図鑑の観察記録</h2>
+  <p class="lead">「理科のアトリエ」の図鑑で見つけた生き物を、日付・場所と一緒に2年間貯めたら？</p>
+  <div class="ctrl">
+    <div class="count"><span id="natN">30</span>件<small id="natRange"></small></div>
+    <input type="range" id="natS" min="1" max="692" value="30" aria-label="貯まった観察記録の件数">
+    <div class="presets" data-for="natS"><button data-v="10">10件</button><button data-v="100">100件</button><button data-v="340">1年目まで</button><button data-v="692">2年分（692件）</button><button class="play">▶ 貯まっていく様子を見る</button></div>
+  </div>
+  <div id="natIns"></div>
+  <div class="card"><h3>校庭の季節カレンダー（月ごとの観察件数）</h3><div id="natHeat"></div><p class="cap">1年目の途中までは、まだ「空白の月」があります。貯まると、校庭の1年が1枚の表になります。</p></div>
+  <div class="grid2">
+    <div class="card"><h3>はじめて見つけた日：1年目と2年目</h3><div id="natFirst"></div><p class="cap">2年分が貯まってはじめて比べられます。</p></div>
+    <div class="card"><h3>AIの判定の自信（平均）</h3><div class="chart"><canvas id="cAi"></canvas></div><p class="cap">自信が低い生き物＝AIでも見分けにくい＝先生が教えるポイント。</p></div>
+  </div>
+</section>
+
+<!-- ③ 溶解度 -->
+<section id="sol">
+  <h2>③ 溶解度の実験室：予想とふりかえり</h2>
+  <p class="lead">実験の前に「予想」、後に「ふりかえり」を答えてもらい、クラスをまたいで貯めたら？</p>
+  <div class="ctrl">
+    <div class="count"><span id="solN">1</span>クラス分<small id="solRange"></small></div>
+    <input type="range" id="solS" min="1" max="6" value="1" aria-label="貯まったクラスの数">
+    <div class="presets" data-for="solS"><button data-v="1">1クラス</button><button data-v="3">1年目（3クラス）</button><button data-v="6">2年分（6クラス）</button></div>
+  </div>
+  <div id="solIns"></div>
+  <div class="grid2">
+    <div class="card"><h3>問題ごとの正答率：予想 → ふりかえり</h3><div class="chart tall"><canvas id="cSol"></canvas></div><div id="solQ" class="cap"></div></div>
+    <div class="card"><h3>Q2（食塩）の予想で、何と答えた？</h3><div class="chart tall"><canvas id="cQ2"></canvas></div><p class="cap">まちがい方が分かると、授業で何を見せればよいかが決まります。</p></div>
+  </div>
+</section>
+
+<!-- ④ -->
+<section id="you">
+  <h2>④ わたしの学校なら、何を貯める？</h2>
+  <p class="lead">3つの例に共通するのは「毎回、同じ形で、続けて貯めた」ことです。</p>
+  <div class="steps">
+    <div><b>1. 項目を決める</b>いつ・どこで・だれが・何を・どう感じたか。あとで比べたい切り口を、最初に列にしておく。</div>
+    <div><b>2. 毎回同じ形で</b>自由記述だけにせず、★や選択肢を混ぜる。数えられる形にしておくと、集計がすぐできる。</div>
+    <div><b>3. 続ける</b>1年目は「記録」。2年目から「比較」。3年目から「予測」。価値は時間とともに増える。</div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>考えてみよう（AI部に投稿）</h3>
+    <pre class="prompt">わたしの学校で、毎日（毎回）流れて消えているデータは？
+・だれの、どんな声／記録？
+・どの項目で貯める？（いつ・どこ・だれ・★・選択肢・自由記述）
+・1年貯まったら、どんなことが分かりそう？</pre>
+    <p class="cap">例：授業のふりかえり、部活の練習記録、図書室の貸出、保健室の来室理由、校外学習の感想、進路面談のメモ</p>
+  </div>
+  <div class="card"><h3>次回（上級）：分析する</h3>今日は「グラフで見る」まで。次回は、貯めたデータをAIにつないで要約・分析します。</div>
+</section>
+</main>
+<script>
+Chart.defaults.font.family='"Noto Sans JP",system-ui,sans-serif';Chart.defaults.color='#5f6061';
+Chart.defaults.plugins.legend.labels.boxWidth=12;
+const C1='#257de0',C2='#f47230',C3='#00b894';
+const $=id=>document.getElementById(id);
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));scrollTo(0,0)});
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const fmtD=s=>{const[y,m,d]=s.split('-');return `${+y}年${+m}月${+d}日`};
+const axis={grid:{color:'#ececec'},border:{display:false}};
+function bar(id,horizontal){return new Chart($(id),{type:'bar',data:{labels:[],datasets:[]},options:{indexAxis:horizontal?'y':'x',maintainAspectRatio:false,animation:{duration:350},plugins:{legend:{display:false}},scales:{x:{...axis},y:{...axis}},datasets:{bar:{borderRadius:4,borderSkipped:false,maxBarThickness:28}}}})}
+function heat(el,rows,cols,get,max){let h='<table class="heat"><tr><th></th>'+cols.map(c=>`<th style="text-align:center">${c}</th>`).join('')+'</tr>';rows.forEach(r=>{h+=`<tr><th>${r}</th>`+cols.map((c,i)=>{const v=get(r,i);const t=max?v/max:0;const bg=v?`rgba(37,125,224,${(0.12+0.88*t).toFixed(2)})`:'#f5f5f5';return `<td style="background:${bg};color:${t>0.55?'#fff':'#111'}" title="${r}・${c}：${v}件">${v||''}</td>`}).join('')+'</tr>'});el.innerHTML=h+'</table>'}
+function ins(el,lv,title,items){const tag=['まだ「感想」','「傾向」が見え始めた','「発見」がある'][lv];el.innerHTML=`<div class="insight lv${lv}"><h3><span class="lvtag">${tag}</span>${title}</h3><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`}
+function wire(sid,fn){const s=$(sid);s.oninput=()=>fn(+s.value);const box=document.querySelector(`.presets[data-for=${sid}]`);let timer;
+ box.querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>{clearInterval(timer);s.value=b.dataset.v;fn(+s.value)});
+ const p=box.querySelector('.play');if(p)p.onclick=()=>{clearInterval(timer);let v=1;const mx=+s.max,st=Math.max(1,Math.round(mx/60));timer=setInterval(()=>{v=Math.min(mx,v+st);s.value=v;fn(v);if(v>=mx)clearInterval(timer)},120)};
+ fn(+s.value)}
+function mark(sid,v){document.querySelectorAll(`.presets[data-for=${sid}] button[data-v]`).forEach(b=>b.classList.toggle('on',+b.dataset.v===v))}
+
+/* ① クチコミ */
+const SP=['摩周湖','屈斜路湖','硫黄山','川湯温泉','砂湯','900草原','和琴半島','摩周駅前の足湯'];
+const SEAS=['冬','春','夏','秋'],sea=m=>m==12||m<=2?0:m<=5?1:m<=8?2:3;
+const WORDS=['絶景','霧','温泉','白鳥','匂い','星空','散歩道','中国語の案内','雪','紅葉'];
+const cRank=bar('cRank',true);cRank.options.scales.x.min=1;cRank.options.scales.x.max=5;
+const cMashu=bar('cMashu');cMashu.options.scales.y.min=1;cMashu.options.scales.y.max=5;
+const cWord=bar('cWord',true);
+function rev(n){const d=REV.slice(0,n);$('revN').textContent=n;$('revRange').textContent=`${fmtD(d[0].date)}〜${fmtD(d[n-1].date)}`;mark('revS',n);
+ const g={};d.forEach(r=>(g[r.spot]=g[r.spot]||[]).push(r.stars));
+ const rk=Object.keys(g).map(k=>[k,avg(g[k]),g[k].length]).sort((a,b)=>b[1]-a[1]);
+ cRank.data.labels=rk.map(r=>`${r[0]}（${r[2]}）`);cRank.data.datasets=[{data:rk.map(r=>+r[1].toFixed(2)),backgroundColor:rk.map((r,i)=>i==0?C1:'#9cc3ef')}];cRank.update();
+ const cnt=(s,i)=>d.filter(r=>r.spot===s&&sea(+r.date.slice(5,7))===i).length;let mx=0;SP.forEach(s=>SEAS.forEach((_,i)=>mx=Math.max(mx,cnt(s,i))));heat($('revHeat'),SP,SEAS,cnt,mx);
+ const m=d.filter(r=>r.spot==='摩周湖'),W=['国内','台湾','その他の海外'];const mv=W.map(w=>m.filter(r=>r.who===w).map(r=>r.stars));
+ cMashu.data.labels=W.map((w,i)=>`${w}（${mv[i].length}件）`);cMashu.data.datasets=[{data:mv.map(a=>a.length?+avg(a).toFixed(2):null),backgroundColor:[C1,C2,C3]}];cMashu.update();
+ const wc=WORDS.map(w=>[w,d.filter(r=>r.text.includes(w)).length]).sort((a,b)=>b[1]-a[1]);cWord.data.labels=wc.map(x=>x[0]);cWord.data.datasets=[{data:wc.map(x=>x[1]),backgroundColor:wc.map(x=>x[0]==='中国語の案内'||x[0]==='霧'?C2:'#9cc3ef')}];cWord.update();
+ const top=rk[0];const fogTw=m.filter(r=>r.who!=='国内'&&r.text.includes('霧')).length;const zh=d.filter(r=>r.text.includes('中国語')).length,ov=d.filter(r=>r.who!=='国内').length;
+ if(n<10)ins($('revIns'),0,'1件の声に、全体が引っぱられる',[`いま1位は「${top[0]}」（★${top[1].toFixed(1)}）。でも${top[2]}件だけの評価です。`,'「この人はそう感じた」以上のことは、まだ言えません。']);
+ else if(n<150)ins($('revIns'),1,'傾向は見え始めたが、順位はまだ入れ替わる',[`いま1位は「${top[0]}」（${top[2]}件）。件数を増やすと、順位がどう動くか見てみましょう。`,'季節の表は、まだ一部の季節しか埋まっていません。']);
+ else ins($('revIns'),2,'1年分貯まると、打ち手が見えてくる',[`<b>季節で主役が入れ替わる</b>：冬は砂湯（白鳥）・川湯温泉、夏は900草原・摩周湖。季節ごとのおすすめルートが作れます。`,`<b>摩周湖の霧</b>：国内の人は「霧の摩周湖」を楽しむ一方、海外の人の評価は低め（霧の不満${fogTw}件）。「霧の伝説」を先に伝えるだけで満足度が上がりそう。`,`<b>中国語の案内がほしい</b>：海外の人のクチコミ${ov}件のうち${zh}件。生徒が案内板や動画を作るテーマになります。`])}
+wire('revS',rev);
+
+/* ② 図鑑 */
+const NM=['フキノトウ','エゾリス','キタキツネ','エゾエンゴサク','エゾアカガエル','タンポポ','モンシロチョウ','シロツメクサ','アキアカネ','ナナカマドの実'];
+const MON=['4月','5月','6月','7月','8月','9月','10月','11月'];
+const cAi=bar('cAi',true);cAi.options.scales.x.min=0;cAi.options.scales.x.max=1;
+function nat(n){const d=NAT.slice(0,n);$('natN').textContent=n;$('natRange').textContent=`${fmtD(d[0].date)}〜${fmtD(d[n-1].date)}`;mark('natS',n);
+ const cnt=(s,i)=>d.filter(r=>r.name===s&&+r.date.slice(5,7)===i+4).length;let mx=0;NM.forEach(s=>MON.forEach((_,i)=>mx=Math.max(mx,cnt(s,i))));heat($('natHeat'),NM,MON,cnt,mx);
+ const first=y=>{const o={};d.filter(r=>r.date.startsWith(y)).forEach(r=>{if(!o[r.name])o[r.name]=r.date});return o};const f1=first('2025'),f2=first('2026');
+ const sp=['フキノトウ','エゾエンゴサク','タンポポ','エゾアカガエル','モンシロチョウ'];const md=s=>s?`${+s.slice(5,7)}/${+s.slice(8)}`:'—';
+ const diff=s=>{if(!f1[s]||!f2[s])return '';const a=new Date('2000'+f1[s].slice(4)),b=new Date('2000'+f2[s].slice(4));const x=Math.round((a-b)/864e5);return x>0?`<b style="color:#047857">${x}日早い</b>`:x<0?`${-x}日遅い`:'同じ'};
+ $('natFirst').innerHTML='<table class="tbl"><tr><th>生き物</th><th>1年目</th><th>2年目</th><th>くらべると</th></tr>'+sp.map(s=>`<tr><td>${s}</td><td>${md(f1[s])}</td><td>${md(f2[s])}</td><td>${diff(s)}</td></tr>`).join('')+'</table>';
+ const g={};d.forEach(r=>(g[r.name]=g[r.name]||[]).push(r.ai));const ai=Object.keys(g).map(k=>[k,avg(g[k])]).sort((a,b)=>a[1]-b[1]);
+ cAi.data.labels=ai.map(x=>x[0]);cAi.data.datasets=[{data:ai.map(x=>+x[1].toFixed(2)),backgroundColor:ai.map(x=>x[1]<0.7?C2:'#9cc3ef')}];cAi.update();
+ const has2=Object.keys(f2).length>3;
+ if(n<60)ins($('natIns'),0,'まだ「今日見つけたもの」の記録',['どの季節に何がいるかは、まだ分かりません。','1件1件は、子どもたちの発見そのものです。']);
+ else if(!has2)ins($('natIns'),1,'1年目が貯まると、校庭の季節カレンダーができる',['春はフキノトウ→エゾエンゴサク→タンポポの順に見つかります。','来年の授業で「そろそろ○○が出るよ」と予告できます。']);
+ else ins($('natIns'),2,'2年目から「くらべる」ができる',['<b>今年は春が早い</b>：フキノトウなど春の生き物が、2年目は1週間以上早く見つかっています。雪どけや気温のデータと合わせれば、立派な探究テーマです。','<b>AIが迷う生き物</b>：タンポポはAIの自信が低め（在来のエゾタンポポと外来のセイヨウタンポポの見分け）。ここは先生の出番です。','<b>3年、5年と続けると</b>：校庭の変化を、生徒が自分たちのデータで語れるようになります。'])}
+wire('natS',nat);
+
+/* ③ 溶解度 */
+const CL=[...new Set(SOL.rows.map(r=>r.date+'|'+r.cls))];
+const cSol=bar('cSol');cSol.options.plugins.legend.display=true;cSol.options.scales.y.min=0;cSol.options.scales.y.max=100;cSol.options.scales.y.ticks={callback:v=>v+'%'};
+const cQ2=bar('cQ2',true);
+$('solQ').innerHTML=SOL.q.map(q=>`${q.id}：${q.text}（正解：${q.right}）`).join('<br>');
+function sol(n){const keep=new Set(CL.slice(0,n));const d=SOL.rows.filter(r=>keep.has(r.date+'|'+r.cls));$('solN').textContent=n;$('solRange').textContent=`（${n*30}人分）`;mark('solS',n);
+ const rate=(q,ph)=>{const a=d.filter(r=>r.q===q&&r.phase===ph);return Math.round(100*a.filter(r=>r.ok).length/a.length)};
+ cSol.data.labels=SOL.q.map(q=>q.id);cSol.data.datasets=[{label:'予想（実験の前）',data:SOL.q.map(q=>rate(q.id,'予想')),backgroundColor:C2},{label:'ふりかえり（実験の後）',data:SOL.q.map(q=>rate(q.id,'ふりかえり')),backgroundColor:C1}];cSol.update();
+ const a=d.filter(r=>r.q==='Q2'&&r.phase==='予想');const k={};a.forEach(r=>k[r.ans]=(k[r.ans]||0)+1);const kk=Object.entries(k).sort((x,y)=>y[1]-x[1]);
+ cQ2.data.labels=kk.map(x=>x[0]);cQ2.data.datasets=[{data:kk.map(x=>Math.round(100*x[1]/a.length)),backgroundColor:kk.map(x=>x[0]==='ほとんど変わらない'?C3:x[0]==='大きく増える'?C2:'#9cc3ef')}];cQ2.options.scales.x.ticks={callback:v=>v+'%'};cQ2.update();
+ const big=Math.round(100*(k['大きく増える']||0)/a.length);
+ if(n==1)ins($('solIns'),0,'1クラスだけでは、「このクラスの話」で終わる',[`Q2（食塩）の予想正答率は${rate('Q2','予想')}%。でも、たまたまこのクラスがそうだっただけかもしれません。`]);
+ else if(n<6)ins($('solIns'),1,'クラスをまたいでも同じ結果＝「つまずきのポイント」',[`どのクラスでも、Q2（食塩）の予想正答率が低い（${rate('Q2','予想')}%）。`,`まちがいの多くは「大きく増える」（${big}%）。硝酸カリウムと同じだと思い込んでいます。`]);
+ else ins($('solIns'),2,'2年分あると、「授業の設計図」になる',[`<b>毎年、同じところでつまずく</b>：Q2（食塩）は予想の正答率が${rate('Q2','予想')}%、実験後は${rate('Q2','ふりかえり')}%まで上がる。実験で見せる価値がいちばん大きい問題です。`,`<b>まちがい方が分かる</b>：「大きく増える」が${big}%。来年は最初に硝酸カリウムと食塩を並べて比べる授業にできます。`,'<b>先生の経験が、データとして引き継げる</b>：担当が替わっても、次の先生が同じ所から始められます。'])}
+wire('solS',sol);
+</script>
+</body>
+</html>

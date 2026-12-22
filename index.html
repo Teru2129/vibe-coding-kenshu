@@ -64,7 +64,7 @@
       <div><b>3. 速さ</b><br>完璧より、まず動く物を見せる。作って・見せて・直すを短く回すほど、理想に近づく。</div>
     </div>
   </div>
-  <div class="stp-progress"><span>進み具合</span><div class="stp-bar"><i></i></div><b id="stpCount">0 / 8</b><button class="btn ghost" id="stpReset" type="button" style="padding:4px 10px;font-size:12px">はじめから</button></div>
+  <div class="stp-progress"><span>進み具合</span><div class="stp-bar"><i></i></div><b id="stpCount" class="stp-count">0 / 8</b><button class="btn ghost stp-reset" id="stpReset" type="button" style="padding:4px 10px;font-size:12px">はじめから</button></div>
   <div class="stp-card" data-step="1">
     <button class="stp-head" type="button"><span class="stp-num">1</span><span class="stp-title">アイスブレイク：AI部のキャラクターを作って語り合う</span><span class="stp-min">10分</span><span class="stp-state"></span></button>
     <div class="stp-body">
@@ -239,15 +239,15 @@ CSSとJavaScriptも同じファイルに入れて、全文を1つのコードで
     </div>
   </details>
 <script>
-(function(){
-  var cards=[].slice.call(document.querySelectorAll('#make .stp-card'));
-  var KEY='vc-shokyu-done', done={};
+function vcStepper(SEC,KEY,prog){
+  var cards=[].slice.call(document.querySelectorAll('#'+SEC+' .stp-card'));
+  var done={};
   try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
   function paint(){
     var n=0;cards.forEach(function(c){var d=!!done[c.dataset.step];c.classList.toggle('done',d);c.querySelector('.stp-state').textContent=d?'✓ できた':'';if(d)n++;});
-    document.getElementById('stpCount').textContent=n+' / '+cards.length;
-    document.querySelector('.stp-bar i').style.width=(n/cards.length*100)+'%';
+    prog.querySelector('.stp-count').textContent=n+' / '+cards.length;
+    prog.querySelector('.stp-bar i').style.width=(n/cards.length*100)+'%';
   }
   function pop(btn,big){
     if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -268,17 +268,180 @@ CSSとJavaScriptも同じファイルに入れて、全文を1つのコードで
       c.classList.add('justdone');setTimeout(function(){c.classList.remove('justdone')},600);
       if(cards[i+1])setTimeout(function(){open(cards[i+1],true)},550);};
   });
-  document.getElementById('stpReset').onclick=function(){done={};save();paint();open(cards[0],true);};
+  prog.querySelector('.stp-reset').onclick=function(){done={};save();paint();open(cards[0],true);};
   paint();
   var first=cards.filter(function(c){return !done[c.dataset.step]})[0]||cards[cards.length-1];open(first,false);
-})();
+}
+document.addEventListener('DOMContentLoaded',function(){
+vcStepper('make','vc-shokyu-done',document.querySelector('#make .stp-progress'));
+vcStepper('store','vc-chukyu-done',document.getElementById('stProg'));
+});
 </script>
 </section>
 
 <!-- ② 貯める -->
 <section id="store">
   <i class="pg tr pg-c2" aria-hidden="true"></i>
-  <h2>② 貯める：AIが整理しながら貯める</h2>
+  <h2>② 貯める：自分のMAPに、クチコミが貯まるようにする</h2>
+  <p class="lead">初級で作った弟子屈観光MAPに、Supabase（データベース）をつなぎます。1件は「感想」、たくさん貯まると「傾向」になります。</p>
+
+  <div class="card" style="border:2px solid var(--brand)">
+    <div class="grid2" style="align-items:center">
+      <div>
+        <h3>📊 まず見る：貯めると、何が見えるか（分析デモ）</h3>
+        <p style="margin:0 0 10px">スライダーで件数を増やすと、グラフと「わかること」が「感想 → 傾向 → 発見」と変わっていきます。</p>
+        <ul style="margin:0 0 12px;padding-left:1.2em">
+          <li>① 弟子屈観光MAPのクチコミ（1年分・360件）</li>
+          <li>② 校庭いきもの図鑑の観察記録（2年分）</li>
+          <li>③ 溶解度の実験室：予想とふりかえり（6クラス分）</li>
+        </ul>
+        <a class="btn" href="data/" target="_blank" rel="noopener">分析デモを開く ▶</a>
+        <a class="btn ghost" href="https://docs.google.com/presentation/d/13P5VFSuKX7PDw-m4JLYEr_b0aHdwZroZUunI8b180Wo/edit" target="_blank" rel="noopener">📄 中級スライド</a>
+        <p class="note" style="margin-top:8px">デモのデータは練習用の架空データです。</p>
+      </div>
+      <div class="warn" style="font-size:15px"><b>今日やること</b><br>① 自分のSupabaseに「クチコミを貯める表」を作る<br>② AIに、MAPへクチコミ欄を足してもらう<br>③ GitHubで差し替えて公開<br>④ お互いのMAPに書き合って、件数が増えるのを見る</div>
+    </div>
+  </div>
+
+  <div class="stp-progress" id="stProg"><span>進み具合</span><div class="stp-bar"><i></i></div><b class="stp-count">0 / 7</b><button class="btn ghost stp-reset" type="button" style="padding:4px 10px;font-size:12px">はじめから</button></div>
+
+  <div class="stp-card" data-step="s1">
+    <button class="stp-head" type="button"><span class="stp-num">1</span><span class="stp-title">Supabaseでプロジェクトを作る</span><span class="stp-min">5分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <ol class="steps">
+        <li><a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com/dashboard</a> を開いてログイン（GitHubアカウントでOK）</li>
+        <li><b>New project</b> を押す</li>
+        <li>Project name：<code>teshikaga-map</code>（自由）</li>
+        <li>Database Password：<b>Generate a password</b> を押し、自分だけのメモに保存（このサイトやAIには貼らない）</li>
+        <li>Region：<b>Northeast Asia (Tokyo)</b> → <b>Create new project</b>（1〜2分待つ）</li>
+      </ol>
+      <p class="note">無料プランは2つまでプロジェクトを作れます。1週間使わないと一時停止しますが、ボタン1つで再開できます。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="s2">
+    <button class="stp-head" type="button"><span class="stp-num">2</span><span class="stp-title">クチコミを貯める「表」を作る（SQLを貼るだけ）</span><span class="stp-min">4分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <p>左のメニューの <b>SQL Editor</b> → 下の文を全部貼る → 右下の <b>Run</b>。「Success. No rows returned」と出ればOKです。</p>
+      <pre class="prompt" id="sqlMap" style="font-family:ui-monospace,Menlo,monospace;font-size:13px">-- 弟子屈観光MAPのクチコミを貯める表
+create table if not exists public.map_reviews (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  spot text not null check (char_length(spot) between 1 and 40),
+  stars smallint not null check (stars between 1 and 5),
+  nickname text not null default '名無し' check (char_length(nickname) between 1 and 20),
+  body text not null check (char_length(body) between 1 and 300),
+  hidden boolean not null default false
+);
+
+-- RLS（見られる人・書ける人の制限）：基本は全部禁止にして、必要なものだけ許可
+alter table public.map_reviews enable row level security;
+
+-- 読む：だれでも（非表示にしたものは除く）
+create policy "read_reviews" on public.map_reviews
+  for select to anon, authenticated using (hidden = false);
+
+-- 書く：だれでも（文字数・★1〜5の制限つき）。直す・消すは管理者だけ
+create policy "write_reviews" on public.map_reviews
+  for insert to anon, authenticated with check (hidden = false);
+
+grant select, insert on public.map_reviews to anon, authenticated;</pre>
+      <button class="btn" data-copy="sqlMap">SQLをコピー</button>
+      <p class="note">左のメニューの <b>Table Editor</b> を開くと、<code>map_reviews</code> という空の表ができています。列（spot・stars・nickname・body）が「あとで比べたい切り口」です。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="s3">
+    <button class="stp-head" type="button"><span class="stp-num">3</span><span class="stp-title">つなぐための「住所」と「鍵」をコピー</span><span class="stp-min">3分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <ol class="steps">
+        <li>画面の上の <b>Connect</b> を押す</li>
+        <li><b>Project URL</b>（<code>https://○○○.supabase.co</code>）をコピーしてメモ帳へ</li>
+        <li><b>Publishable key</b>（<code>sb_publishable_</code>で始まる）をコピーしてメモ帳へ</li>
+      </ol>
+      <div class="warn"><b>使うのは publishable key（公開キー）だけ。</b> <code>sb_secret_</code> で始まる secret key（秘密キー）は、HTMLにもAIにも絶対に貼らないでください。公開キーはブラウザに置いてよいキーで、データは手順2のRLSで守られています。</div>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="s4">
+    <button class="stp-head" type="button"><span class="stp-num">4</span><span class="stp-title">AIに、MAPへクチコミ欄を足してもらう</span><span class="stp-min">6分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <p>GitHubの自分のリポジトリで <code>index.html</code> を開き、右上のコピーボタンで全文をコピーします。下の頼み方の「ここに貼る」を書きかえ、最後に index.html を貼ってAIに送ります。</p>
+      <pre class="prompt" id="pRev">次の index.html（弟子屈観光MAP）に「クチコミ欄」を追加してください。今のデザインと地図・スポットの説明はそのまま残してください。
+
+【追加する機能】
+・スポットを選ぶ、★1〜5、ニックネーム（20文字まで）、クチコミ（300文字まで）を入力して「投稿する」
+・投稿は Supabase のテーブル map_reviews に保存する（列：spot, stars, nickname, body）
+・その下に、貯まったクチコミの件数、スポットごとの平均★、新しい順の一覧を表示する
+・スポットの選択肢は、MAPにのっているスポット名を使う
+
+【つなぎ方】
+・supabase-js を CDN（https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2）で読み込む
+・Project URL：ここに貼る
+・Publishable key：ここに貼る
+
+【出力】
+・index.html の1ファイルのまま、全文を1つのコードで返してください
+
+（ここに今の index.html を貼る）</pre>
+      <button class="btn" data-copy="pRev">頼み方をコピー</button>
+      <p class="note">返ってきたコードが途中で切れたら「続きを書いて」と頼みます。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="s5">
+    <button class="stp-head" type="button"><span class="stp-num">5</span><span class="stp-title">GitHubで index.html を差し替えて公開</span><span class="stp-min">5分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <ol class="steps">
+        <li>GitHubで <code>index.html</code> を開き、右上の <b>鉛筆マーク（Edit this file）</b></li>
+        <li>中身を全部選んで消し、AIが返したコードを貼る</li>
+        <li>右上の <b>Commit changes...</b> → もう一度 <b>Commit changes</b></li>
+        <li>1分ほどで、Vercelが自動で公開しなおします。初級で作った自分のURLを開き直す</li>
+      </ol>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="s6">
+    <button class="stp-head" type="button"><span class="stp-num">6</span><span class="stp-title">1件書いて、Supabaseに貯まったか確かめる</span><span class="stp-min">3分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <ol class="steps">
+        <li>自分のMAPで、クチコミを1件投稿する</li>
+        <li>Supabaseの <b>Table Editor</b> → <code>map_reviews</code> を開く（右上の更新ボタン）</li>
+        <li>1行増えていれば成功！</li>
+      </ol>
+      <details class="card" style="margin-top:10px"><summary><b>うまくいかないとき</b></summary>
+        <ul>
+          <li><b>投稿しても増えない</b>：Project URL と Publishable key の貼り間違い（前後の空白や「ここに貼る」が残っていないか）</li>
+          <li><b>「row-level security」「permission denied」と出る</b>：手順2のSQLを、最後の行まで実行したか</li>
+          <li><b>画面が真っ白</b>：AIのコードが途中で切れている。「続きを書いて」か、もう一度作ってもらう</li>
+          <li><b>secret key を貼ってしまった</b>：すぐにSupabaseの Settings → API Keys でそのキーを無効にして、講師に声をかける</li>
+        </ul>
+        <p class="note">どうしても間に合わなくても大丈夫。手順7で、人のMAPに書くだけでも「貯まる」を体験できます。</p>
+      </details>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="s7">
+    <button class="stp-head" type="button"><span class="stp-num">7</span><span class="stp-title">書き合って、件数が増えるのを見る</span><span class="stp-min">10分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <ol class="steps">
+        <li>自分のMAPのURLを、チャット（またはAI部）に貼る</li>
+        <li>ほかの人のMAPを開いて、行ったことのあるスポットにクチコミを書く（2〜3件）</li>
+        <li>自分のSupabaseの表で、件数が増えていくのを見る</li>
+        <li>何件貯まったら、何が言えそう？ 分析デモと見比べてみる</li>
+      </ol>
+      <p class="note">次回（上級）は、この貯まったクチコミをAIにつないで分析します。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！ ▶</button></div>
+    </div>
+  </div>
+
+  <h3 style="margin:28px 0 6px">おまけ：みんなで1つの表に貯める（PBLの口コミ・練習用）</h3>
   <p class="lead"><span class="tag way">つながり方：API</span> 投稿した瞬間、アプリが裏でAIを呼び出し「良い／悪い」「地域の人・チーム・発表…」を判定して一緒に保存します。</p>
   <div class="grid2">
     <div class="card">

@@ -165,7 +165,7 @@ function rev(n){const d=REV.slice(0,n);$('revN').textContent=n;$('revRange').tex
  cMashu.data.labels=W.map((w,i)=>`${w}（${mv[i].length}件）`);cMashu.data.datasets=[{data:mv.map(a=>a.length?+avg(a).toFixed(2):null),backgroundColor:[C1,C2,C3]}];cMashu.update();
  const wc=WORDS.map(w=>[w,d.filter(r=>r.text.includes(w)).length]).sort((a,b)=>b[1]-a[1]);cWord.data.labels=wc.map(x=>x[0]);cWord.data.datasets=[{data:wc.map(x=>x[1]),backgroundColor:wc.map(x=>x[0]==='中国語の案内'||x[0]==='霧'?C2:'#9cc3ef')}];cWord.update();
  const top=rk[0];const fogTw=m.filter(r=>r.who!=='国内'&&r.text.includes('霧')).length;const zh=d.filter(r=>r.text.includes('中国語')).length,ov=d.filter(r=>r.who!=='国内').length;
- if(n<10)ins($('revIns'),0,'1件の声に、全体が引っぱられる',[`いま1位は「${top[0]}」（★${top[1].toFixed(1)}）。でも${top[2]}件だけの評価です。`,'「この人はそう感じた」以上のことは、まだ言えません。']);
+ if(n<=10)ins($('revIns'),0,'1件の声に、全体が引っぱられる',[`いま1位は「${top[0]}」（★${top[1].toFixed(1)}）。でも${top[2]}件だけの評価です。`,'「この人はそう感じた」以上のことは、まだ言えません。']);
  else if(n<150)ins($('revIns'),1,'傾向は見え始めたが、順位はまだ入れ替わる',[`いま1位は「${top[0]}」（${top[2]}件）。件数を増やすと、順位がどう動くか見てみましょう。`,'季節の表は、まだ一部の季節しか埋まっていません。']);
  else ins($('revIns'),2,'1年分貯まると、打ち手が見えてくる',[`<b>季節で主役が入れ替わる</b>：冬は砂湯（白鳥）・川湯温泉、夏は900草原・摩周湖。季節ごとのおすすめルートが作れます。`,`<b>摩周湖の霧</b>：国内の人は「霧の摩周湖」を楽しむ一方、海外の人の評価は低め（霧の不満${fogTw}件）。「霧の伝説」を先に伝えるだけで満足度が上がりそう。`,`<b>中国語の案内がほしい</b>：海外の人のクチコミ${ov}件のうち${zh}件。生徒が案内板や動画を作るテーマになります。`])}
 wire('revS',rev);

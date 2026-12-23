@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今日の感想｜バイブコーディング研修 中級</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.stars{display:flex;gap:6px}.stars button{font-size:26px;border:0;background:none;cursor:pointer;color:#cbd5e1;padding:0}.stars button.on{color:#f59e0b}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}.seg button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.big{font-size:40px;font-weight:900;color:var(--teal-d);line-height:1}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.kpis div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpis small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}.bar i{display:block;height:16px;border-radius:4px;background:#257de0;min-width:2px}.bar b{width:9.5em;font-weight:400;color:var(--mute)}
+.chips span{display:inline-block;background:#e8f6ee;color:#1f6b45;border-radius:99px;padding:3px 10px;margin:3px;font-size:13px}
+.item{border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}.item b{color:var(--teal-d)}.item small{color:var(--mute);margin-left:6px}
+@media(max-width:760px){.kpis{grid-template-columns:1fr}}
+</style>
+<script src="../config.js"></script>
+</head>
+<body>
+<header><h1>今日の感想</h1><span class="sub">バイブコーディング研修 中級「貯める」｜書くと、その場で貯まっていきます</span></header>
+<main>
+<div class="grid2">
+  <div class="card">
+    <h3>感想を書く（1分）</h3>
+    <label>ニックネーム（20文字まで・空欄OK）</label><input id="nick" maxlength="20" placeholder="例：ふじ">
+    <label>今日の満足度</label><div class="stars" id="sat"></div>
+    <label>「自分でもできそう」と思えた？</label>
+    <div class="seg" id="dk"><button data-v="1">1 まだ不安</button><button data-v="2">2 少し</button><button data-v="3">3 できそう</button><button data-v="4">4 やってみたい！</button></div>
+    <label>わたしの学校で貯めたいデータ（100文字まで）</label><input id="tame" maxlength="100" placeholder="例：理科の実験の予想とふりかえり">
+    <label>感想（400文字まで）</label><textarea id="body" maxlength="400" placeholder="今日いちばん印象に残ったこと、もっと知りたいこと など"></textarea>
+    <p style="margin-top:10px"><button class="btn" id="send">送る</button> <span class="note" id="msg"></span></p>
+    <p class="note">ここに書いた内容は、参加者みんなの画面に表示されます。個人が特定できることは書かないでください。次回（上級）でAI分析の材料にします。</p>
+  </div>
+  <div>
+    <div class="kpis">
+      <div><span class="big" id="n">-</span><small>件 貯まっています</small></div>
+      <div><span class="big" id="avg">-</span><small>満足度の平均（★5）</small></div>
+      <div><span class="big" id="dkp">-</span><small>「できそう」以上の割合</small></div>
+    </div>
+    <div class="card"><h3>「自分でもできそう」と思えた？</h3><div id="dkbars"></div></div>
+    <div class="card"><h3>みんなが貯めたいデータ</h3><div class="chips" id="tamel"></div></div>
+  </div>
+</div>
+<div class="card"><h3>感想（新しい順・5秒ごとに更新）</h3><div id="list"></div></div>
+</main>
+<script>
+const C=window.VC_CONFIG,U=C.SUPABASE_URL+'/rest/v1/tsg_kansou',H={apikey:C.SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'};
+const $=id=>document.getElementById(id);let sat=0,dk=0;
+$('sat').innerHTML=[1,2,3,4,5].map(i=>`<button data-v="${i}" aria-label="★${i}">★</button>`).join('');
+$('sat').onclick=e=>{const v=+e.target.dataset.v;if(!v)return;sat=v;[...$('sat').children].forEach(b=>b.classList.toggle('on',+b.dataset.v<=v))};
+$('dk').onclick=e=>{const v=+e.target.dataset.v;if(!v)return;dk=v;[...$('dk').children].forEach(b=>b.classList.toggle('on',+b.dataset.v===v))};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('send').onclick=async()=>{const body=$('body').value.trim();
+ if(!sat||!dk||!body){$('msg').textContent='満足度・できそう・感想を入れてください';return}
+ $('send').disabled=true;$('msg').textContent='送信中…';
+ const r=await fetch(U,{method:'POST',headers:{...H,Prefer:'return=minimal'},body:JSON.stringify({nickname:$('nick').value.trim()||'名無し',satisfaction:sat,dekiru:dk,tametai:$('tame').value.trim(),body})});
+ $('send').disabled=false;
+ if(r.ok){$('msg').textContent='送りました！ ありがとうございます';$('body').value='';$('tame').value='';load()}else{$('msg').textContent='送れませんでした（'+r.status+'）'}};
+async function load(){try{
+ const r=await fetch(U+'?select=created_at,nickname,satisfaction,dekiru,tametai,body&session=eq.teshikaga-chukyu&order=id.desc&limit=500',{headers:H});const d=await r.json();if(!Array.isArray(d))return;
+ $('n').textContent=d.length;$('avg').textContent=d.length?(d.reduce((a,x)=>a+x.satisfaction,0)/d.length).toFixed(1):'-';
+ $('dkp').textContent=d.length?Math.round(100*d.filter(x=>x.dekiru>=3).length/d.length)+'%':'-';
+ const L=['1 まだ不安','2 少し','3 できそう','4 やってみたい！'],cnt=[1,2,3,4].map(v=>d.filter(x=>x.dekiru===v).length),mx=Math.max(1,...cnt);
+ $('dkbars').innerHTML=L.map((l,i)=>`<div class="bar"><b>${l}</b><i style="width:${Math.round(200*cnt[i]/mx)}px"></i>${cnt[i]}</div>`).join('');
+ $('tamel').innerHTML=d.filter(x=>x.tametai).map(x=>`<span>${esc(x.tametai)}</span>`).join('')||'<span style="background:#f3f4f6;color:#6b7280">まだありません</span>';
+ $('list').innerHTML=d.map(x=>`<div class="item"><b>${esc(x.nickname)}</b><small>${'★'.repeat(x.satisfaction)}｜できそう ${x.dekiru}</small><div>${esc(x.body)}</div></div>`).join('')||'<p class="note">まだありません。最初の1件を書いてみてください。</p>';
+}catch(e){}}
+load();setInterval(load,5000);
+</script>
+</body>
+</html>

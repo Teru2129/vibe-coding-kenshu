@@ -46,9 +46,9 @@ table.heat td{text-align:center;border-radius:4px;padding:6px 0;min-width:30px;c
   <span class="sub">バイブコーディング研修 中級「貯める」｜データ分析デモ</span>
 </header>
 <nav id="tabs">
-  <button data-t="rev" class="on">① 弟子屈観光クチコミ</button>
-  <button data-t="nat">② 校庭いきもの図鑑</button>
-  <button data-t="sol">③ 溶解度の実験室</button>
+  <button data-t="nat" class="on">① 校庭いきもの図鑑</button>
+  <button data-t="sol">② 溶解度の実験室</button>
+  <button data-t="rev">③ 弟子屈観光クチコミ</button>
   <button data-t="you">④ わたしの学校なら</button>
   <a href="https://docs.google.com/presentation/d/1WuI3pacIwv0hYMDJ_wd292VlXkSfpeixzO_uZlQq1eY/edit" target="_blank" rel="noopener" style="padding:12px 14px;font-size:14px;font-weight:700;color:var(--teal);text-decoration:none;white-space:nowrap">📄 中級スライド</a>
   <a href="../" style="padding:12px 14px;font-size:14px;font-weight:700;color:var(--teal);text-decoration:none;white-space:nowrap">← 練習サイトへ</a>
@@ -61,8 +61,8 @@ table.heat td{text-align:center;border-radius:4px;padding:6px 0;min-width:30px;c
 </div>
 
 <!-- ① クチコミ -->
-<section id="rev" class="on">
-  <h2>① 弟子屈観光MAPのクチコミ</h2>
+<section id="rev">
+  <h2>③ 弟子屈観光MAPのクチコミ</h2>
   <p class="lead">初級で作った観光MAPに、クチコミ欄をつけて1年間貯めたら？</p>
   <div class="ctrl">
     <div class="count"><span id="revN">10</span>件<small id="revRange"></small></div>
@@ -81,8 +81,8 @@ table.heat td{text-align:center;border-radius:4px;padding:6px 0;min-width:30px;c
 </section>
 
 <!-- ② 図鑑 -->
-<section id="nat">
-  <h2>② 校庭いきもの図鑑の観察記録</h2>
+<section id="nat" class="on">
+  <h2>① 校庭いきもの図鑑の観察記録</h2>
   <p class="lead">「理科のアトリエ」の図鑑で見つけた生き物を、日付・場所と一緒に2年間貯めたら？</p>
   <div class="ctrl">
     <div class="count"><span id="natN">30</span>件<small id="natRange"></small></div>
@@ -99,7 +99,7 @@ table.heat td{text-align:center;border-radius:4px;padding:6px 0;min-width:30px;c
 
 <!-- ③ 溶解度 -->
 <section id="sol">
-  <h2>③ 溶解度の実験室：予想とふりかえり</h2>
+  <h2>② 溶解度の実験室：予想とふりかえり（＋非認知）</h2>
   <p class="lead">実験の前に「予想」、後に「ふりかえり」を答えてもらい、クラスをまたいで貯めたら？</p>
   <div class="ctrl">
     <div class="count"><span id="solN">1</span>クラス分<small id="solRange"></small></div>
@@ -111,6 +111,14 @@ table.heat td{text-align:center;border-radius:4px;padding:6px 0;min-width:30px;c
     <div class="card"><h3>問題ごとの正答率：予想 → ふりかえり</h3><div class="chart tall"><canvas id="cSol"></canvas></div><div id="solQ" class="cap"></div></div>
     <div class="card"><h3>Q2（食塩）の予想で、何と答えた？</h3><div class="chart tall"><canvas id="cQ2"></canvas></div><p class="cap">まちがい方が分かると、授業で何を見せればよいかが決まります。</p></div>
   </div>
+  <h3 style="margin:22px 0 4px">非認知の力も一緒に貯めると</h3>
+  <p class="lead" style="margin-bottom:8px">実験の前に「予想にどれくらい自信がある？（1〜4）」、実験中に「間違えたあと、もう一度試した回数」（自動）、最後に「感想ひとこと」を一緒に記録した例です。</p>
+  <div class="card"><h3>予想の自信 × 正解（Q2 食塩・実験の前）</h3><div id="ncMat" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div><p class="cap">「自信があるのに間違えた」＝思い込み。点数だけでは見えない、声のかけ方が変わるポイントです。</p></div>
+  <div class="grid2">
+    <div class="card"><h3>粘り強さ：間違えたあと、もう一度試した回数（平均）</h3><div class="chart"><canvas id="cRetry"></canvas></div><p class="cap">同じ生徒たちの1学期と2学期。点数に出ない伸びが見えます。</p></div>
+    <div class="card"><h3>感想ひとことに出てくる言葉（AIで分類）</h3><div class="chart"><canvas id="cKan"></canvas></div><p class="cap" id="kanEx"></p></div>
+  </div>
+  <div class="note" style="display:block;margin-bottom:16px">非認知のデータは、成績や評価には使いません。見るのはクラス全体の傾向で、名前は出しません。</div>
 </section>
 
 <!-- ④ -->
@@ -129,6 +137,7 @@ table.heat td{text-align:center;border-radius:4px;padding:6px 0;min-width:30px;c
 ・1年貯まったら、どんなことが分かりそう？</pre>
     <p class="cap">例：授業のふりかえり、部活の練習記録、図書室の貸出、保健室の来室理由、校外学習の感想、進路面談のメモ</p>
   </div>
+  <div class="card"><h3>📝 今日の感想を書く</h3>書くと、その場でみんなの画面に貯まっていきます。<p style="margin-top:8px"><a class="btn" href="../kansou/" target="_blank" rel="noopener">感想を書く ▶</a></p></div>
   <div class="card"><h3>次回（上級）：分析する</h3>今日は「グラフで見る」まで。次回は、貯めたデータをAIにつないで要約・分析します。</div>
 </section>
 </main>
@@ -194,7 +203,7 @@ const CL=[...new Set(SOL.rows.map(r=>r.date+'|'+r.cls))];
 const cSol=bar('cSol');cSol.options.plugins.legend.display=true;cSol.options.scales.y.min=0;cSol.options.scales.y.max=100;cSol.options.scales.y.ticks={callback:v=>v+'%'};
 const cQ2=bar('cQ2',true);
 $('solQ').innerHTML=SOL.q.map(q=>`${q.id}：${q.text}（正解：${q.right}）`).join('<br>');
-function sol(n){const keep=new Set(CL.slice(0,n));const d=SOL.rows.filter(r=>keep.has(r.date+'|'+r.cls));$('solN').textContent=n;$('solRange').textContent=`（${n*30}人分）`;mark('solS',n);
+var sol=function(n){const keep=new Set(CL.slice(0,n));const d=SOL.rows.filter(r=>keep.has(r.date+'|'+r.cls));$('solN').textContent=n;$('solRange').textContent=`（${n*30}人分）`;mark('solS',n);
  const rate=(q,ph)=>{const a=d.filter(r=>r.q===q&&r.phase===ph);return Math.round(100*a.filter(r=>r.ok).length/a.length)};
  cSol.data.labels=SOL.q.map(q=>q.id);cSol.data.datasets=[{label:'予想（実験の前）',data:SOL.q.map(q=>rate(q.id,'予想')),backgroundColor:C2},{label:'ふりかえり（実験の後）',data:SOL.q.map(q=>rate(q.id,'ふりかえり')),backgroundColor:C1}];cSol.update();
  const a=d.filter(r=>r.q==='Q2'&&r.phase==='予想');const k={};a.forEach(r=>k[r.ans]=(k[r.ans]||0)+1);const kk=Object.entries(k).sort((x,y)=>y[1]-x[1]);
@@ -203,6 +212,19 @@ function sol(n){const keep=new Set(CL.slice(0,n));const d=SOL.rows.filter(r=>kee
  if(n==1)ins($('solIns'),0,'1クラスだけでは、「このクラスの話」で終わる',[`Q2（食塩）の予想正答率は${rate('Q2','予想')}%。でも、たまたまこのクラスがそうだっただけかもしれません。`]);
  else if(n<6)ins($('solIns'),1,'クラスをまたいでも同じ結果＝「つまずきのポイント」',[`どのクラスでも、Q2（食塩）の予想正答率が低い（${rate('Q2','予想')}%）。`,`まちがいの多くは「大きく増える」（${big}%）。硝酸カリウムと同じだと思い込んでいます。`]);
  else ins($('solIns'),2,'2年分あると、「授業の設計図」になる',[`<b>毎年、同じところでつまずく</b>：Q2（食塩）は予想の正答率が${rate('Q2','予想')}%、実験後は${rate('Q2','ふりかえり')}%まで上がる。実験で見せる価値がいちばん大きい問題です。`,`<b>まちがい方が分かる</b>：「大きく増える」が${big}%。来年は最初に硝酸カリウムと食塩を並べて比べる授業にできます。`,'<b>先生の経験が、データとして引き継げる</b>：担当が替わっても、次の先生が同じ所から始められます。'])}
+const cRetry=bar('cRetry');cRetry.options.scales.y.min=0;
+const cKan=bar('cKan',true);
+const _sol=sol;
+sol=function(n){_sol(n);const d=SOL.nc.filter(x=>x.c<n);
+ const q=(c,o)=>d.filter(x=>(x.conf>=3)===c&&x.ok===o).length,T=d.length;
+ const box=(t,v,bg,fg,sub)=>`<div style="background:${bg};border-radius:10px;padding:12px"><div style="font-size:13px;color:${fg};font-weight:700">${t}</div><div style="font-size:28px;font-weight:900;color:${fg}">${Math.round(100*v/T)}%</div><div style="font-size:12px;color:#5f6061">${sub}</div></div>`;
+ $('ncMat').innerHTML=box('自信あり × 正解',q(true,true),'#e8f6ee','#1f6b45','分かっている')+box('自信あり × 不正解',q(true,false),'#fdecea','#b42318','思い込み → 実験で見せる')+box('自信なし × 正解',q(false,true),'#e8f1fc','#1f5fae','分かっているのに不安 → ほめる')+box('自信なし × 不正解',q(false,false),'#f3f4f6','#374151','まだこれから → 丁寧に');
+ const a=k=>+(d.reduce((s,x)=>s+x[k],0)/Math.max(1,T)).toFixed(1);
+ cRetry.data.labels=['1学期','2学期'];cRetry.data.datasets=[{data:[a('r1'),a('r2')],backgroundColor:['#9cc3ef',C1]}];cRetry.update();
+ const K=['好奇心','粘り強さ','協働','戸惑い'],kc=K.map(k=>d.filter(x=>x.k===k).length);
+ cKan.data.labels=K;cKan.data.datasets=[{data:kc,backgroundColor:[C3,C1,'#8b6fd6','#9aa4ac']}];cKan.update();
+ const ex=K.map(k=>{const e=d.find(x=>x.k===k);return e?`${k}：「${e.t}」`:''}).filter(Boolean);$('kanEx').innerHTML='例）'+ex.join('　');
+};
 wire('solS',sol);
 </script>
 </body>

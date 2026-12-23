@@ -285,6 +285,43 @@ vcStepper('store','vc-chukyu-done',document.getElementById('stProg'));
   <h2>② 貯める：自分のMAPに、クチコミが貯まるようにする</h2>
   <p class="lead">初級で作った弟子屈観光MAPに、Supabase（データベース）をつなぎます。1件は「感想」、たくさん貯まると「傾向」になります。</p>
 
+  <style>
+  .terms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 6px}
+  .term{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+  .term input{width:20px;height:20px;margin-top:3px;accent-color:var(--teal);flex:none}
+  .term b{display:block;color:#1F5FAE;font-size:15px}.term small{display:block;color:var(--mute);font-size:13px;line-height:1.5}
+  .term.old{background:#f3f5f7}.term.old b{color:#6F7880}
+  .term:has(input:checked){border-color:var(--teal);background:#effaf6}
+  @media(max-width:760px){.terms{grid-template-columns:1fr}}
+  </style>
+  <div class="card">
+    <h3>✓ 用語チェック：聞いたことがあるものにチェック</h3>
+    <div class="terms" id="terms"><label class="term"><input type="checkbox" data-term="0"><span><b>データベース（DB）</b><small>データを整理して貯めておく場所</small></span></label><label class="term"><input type="checkbox" data-term="1"><span><b>テーブル（表）・行・列</b><small>行＝1件のデータ、列＝項目（spot・★など）</small></span></label><label class="term"><input type="checkbox" data-term="2"><span><b>Supabase</b><small>データベースをすぐ使える無料サービス</small></span></label><label class="term"><input type="checkbox" data-term="3"><span><b>SQL</b><small>データベースに命令する言葉。今日はコピーして貼るだけ</small></span></label><label class="term"><input type="checkbox" data-term="4"><span><b>SQL Editor／Table Editor</b><small>SQLを実行する画面／表の中身を見る画面</small></span></label><label class="term"><input type="checkbox" data-term="5"><span><b>RLS</b><small>「だれが読める・書ける」を決める決まり</small></span></label><label class="term"><input type="checkbox" data-term="6"><span><b>公開キー（publishable）</b><small>MAPに貼ってよい鍵。sb_publishable_…</small></span></label><label class="term"><input type="checkbox" data-term="7"><span><b>秘密キー（secret）</b><small>決まりを無視できる合鍵。絶対に貼らない</small></span></label><label class="term"><input type="checkbox" data-term="8"><span><b>Connect</b><small>MAPとつなぐための住所と鍵が出る場所</small></span></label><label class="term old"><input type="checkbox" data-term="9"><span><b>HTML</b><small>Webページの中身。AIが書いてくれる</small></span></label><label class="term old"><input type="checkbox" data-term="10"><span><b>GitHub</b><small>プログラムの保管庫（初級で使った）</small></span></label><label class="term old"><input type="checkbox" data-term="11"><span><b>Vercel</b><small>保存すると自動で公開してくれる場所</small></span></label></div>
+    <p class="note"><b style="color:#1F5FAE">青</b>＝今日はじめて出てくる言葉　<b style="color:#6F7880">灰色</b>＝初級の復習。今日が終わるころに、全部チェックできればOKです。<span id="termCount"></span></p>
+  </div>
+  <script>
+  (function(){var K='vc-chukyu-terms',d={};try{d=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  var bs=[].slice.call(document.querySelectorAll('#terms input'));function c(){var n=bs.filter(function(b){return b.checked}).length;document.getElementById('termCount').textContent='（'+n+' / '+bs.length+'）'}
+  bs.forEach(function(b){b.checked=!!d[b.dataset.term];b.onchange=function(){d[b.dataset.term]=b.checked;try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}c()}});c();})();
+  </script>
+
+  <div class="card">
+    <h3>🗺 今日つくるものの全体図（明るいところが今日）</h3>
+    <img src="img/chukyu-zentai.jpg" alt="全体図：WEB APP（弟子屈観光MAP）とSupabase（データの倉庫）を読み書きでつなぐのが今日。GitHubは初級、AIでの分析は上級" style="width:100%;border-radius:8px;border:1px solid var(--line)">
+    <p class="note">初級では GitHub に置いて Vercel で公開しました。今日は左下の <b>Supabase（データの倉庫）</b>を作って、MAPとつなぎます。右下のAIでの分析は次回（上級）です。</p>
+  </div>
+
+  <details class="card"><summary><b>📘 データベース・Supabase・RLS って？（ハンズオンの前に）</b></summary>
+    <p><b>データベース</b>：みんなの書き込みが1行ずつ貯まる表。1行＝1件のクチコミ、列＝項目（spot・stars・nickname・body）。アプリから自動で書き込めるのがスプレッドシートとの違いです。</p>
+    <p><b>Supabase</b>：データベースをすぐ使えるようにしてくれる無料サービス。今日さわる画面は <b>SQL Editor</b>（表を作る）・<b>Table Editor</b>（中身を見る）・<b>Connect</b>（MAPとつなぐ）の3つだけ。</p>
+    <p><b>RLSと2つのキー</b>（学校の玄関にたとえると）</p>
+    <ul>
+      <li><b>公開キー</b>（sb_publishable_…）＝玄関の鍵。だれが持っていてもOK。MAPのHTMLに貼る</li>
+      <li><b>RLS</b>＝中に入ったあとの決まり。今日は「読む：だれでも／書く：だれでも／直す・消す：管理者だけ」</li>
+      <li><b>秘密キー</b>（sb_secret_…）＝決まりを無視できる合鍵。<b>HTMLにもAIにも絶対に貼らない</b></li>
+    </ul>
+  </details>
+
   <div class="card" style="border:2px solid var(--brand)">
     <div class="grid2" style="align-items:center">
       <div>
@@ -296,7 +333,7 @@ vcStepper('store','vc-chukyu-done',document.getElementById('stProg'));
           <li>③ 溶解度の実験室：予想とふりかえり（6クラス分）</li>
         </ul>
         <a class="btn" href="data/" target="_blank" rel="noopener">分析デモを開く ▶</a>
-        <a class="btn ghost" href="https://docs.google.com/presentation/d/13P5VFSuKX7PDw-m4JLYEr_b0aHdwZroZUunI8b180Wo/edit" target="_blank" rel="noopener">📄 中級スライド</a>
+        <a class="btn ghost" href="https://docs.google.com/presentation/d/1Xj8gGmSCGUDaMLTJzNS9P2uznhNI9w8WxglXh0fS4b4/edit" target="_blank" rel="noopener">📄 中級スライド</a>
         <p class="note" style="margin-top:8px">デモのデータは練習用の架空データです。</p>
       </div>
       <div class="warn" style="font-size:15px"><b>今日やること</b><br>① 自分のSupabaseに「クチコミを貯める表」を作る<br>② AIに、MAPへクチコミ欄を足してもらう<br>③ GitHubで差し替えて公開<br>④ お互いのMAPに書き合って、件数が増えるのを見る</div>

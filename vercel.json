@@ -1,6 +1,21 @@
 {
   "redirects": [
     {
+      "source": "/tomiichi/data",
+      "destination": "/tomiichi/data/",
+      "permanent": false
+    },
+    {
+      "source": "/tomiichi/board",
+      "destination": "/tomiichi/board/",
+      "permanent": false
+    },
+    {
+      "source": "/tomiichi/kansou",
+      "destination": "/tomiichi/kansou/",
+      "permanent": false
+    },
+    {
       "source": "/tomiichi",
       "destination": "/tomiichi/",
       "permanent": false

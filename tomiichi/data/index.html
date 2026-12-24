@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分析デモ：英単語テスト｜TOMIICHI バイブコーディング研修</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tomiichi/tmc.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+.ctrl{border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px;margin-bottom:var(--s2)}
+.ctrl .big{font-size:40px;font-weight:700;color:var(--indigo);line-height:1}
+.ctrl .lv-badge{display:inline-block;margin-left:12px;font-size:15px;font-weight:700;color:var(--paper);background:var(--violet);border-radius:var(--r-sm);padding:2px 10px;vertical-align:middle}
+.ctrl input[type=range]{width:100%;accent-color:var(--violet);border:0;padding:0;margin-top:12px}
+.ticks{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.steps3{display:flex;gap:var(--s1);margin-top:12px}.steps3 div{flex:1;border:1px solid var(--line);border-radius:var(--r-md);padding:8px 12px;font-size:13.5px;color:var(--muted)}
+.steps3 div.on{background:var(--indigo);border-color:var(--indigo);color:var(--lavender-pale)}.steps3 b{display:block;font-size:15px;color:inherit}
+.steps3 div.on b{color:var(--paper)}
+.insight{background:var(--tint);border:1px solid var(--tint-line);border-radius:var(--r-md);padding:14px 18px;margin-bottom:var(--s2);font-size:15.5px}
+.insight b{color:var(--indigo)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.ch{border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px}
+.ch h3{margin:0 0 4px;font-size:16px;color:var(--indigo)}.ch .q{font-size:13px;color:var(--muted);margin:0 0 8px}
+.ch canvas{max-height:260px}
+.ch .find{font-size:14px;margin-top:8px;color:var(--ink);min-height:2.6em}
+.nc{grid-column:1/-1}
+.mx{display:grid;grid-template-columns:110px 1fr 1fr;gap:6px;font-size:14px;max-width:620px}
+.mx div{border:1px solid var(--line);border-radius:var(--r-sm);padding:10px;text-align:center}
+.mx .h{border:0;font-weight:700;color:var(--muted);padding:4px}
+.mx .v b{display:block;font-size:24px;color:var(--indigo)}
+.mx .v.hot{background:var(--indigo);border-color:var(--indigo);color:var(--lavender-pale)}.mx .v.hot b{color:var(--paper)}
+.mx .v.good{background:var(--tint);border-color:var(--tint-line)}
+@media(max-width:760px){.charts{grid-template-columns:1fr}.steps3{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="tm-sub"><h1 style="color:#fff;font-weight:700">分析デモ：英単語テスト</h1><span class="sub">貯まると、何が見える？</span><a class="back" href="../">研修サイトへ</a></header>
+<main>
+<p style="margin:0 0 var(--s2)">「自分専用の英単語テスト」アプリに、生徒の解答が1件ずつ貯まっていくとします。スライダーで件数を増やしてみてください。</p>
+
+<div class="ctrl">
+  <div><span class="big" id="nShow">10</span> 件の解答 <span class="lv-badge" id="lvBadge">感想</span></div>
+  <input type="range" id="sl" min="0" max="100" value="0" aria-label="貯まった件数">
+  <div class="ticks"><span>10件</span><span>100件</span><span>1,000件</span><span>6,000件</span></div>
+  <div class="steps3"><div id="s1"><b>1件〜｜感想</b>ひとりの「できた・できない」</div><div id="s2"><b>数百件｜傾向</b>多い・少ないが見える</div><div id="s3"><b>数千件｜発見</b>思ってもみなかったつながり</div></div>
+</div>
+
+<div class="insight" id="insight"></div>
+
+<div class="charts">
+  <div class="ch"><h3>間違えやすい単語</h3><p class="q">正答率の低い単語 TOP8</p><canvas id="cWord"></canvas><div class="find" id="fWord"></div></div>
+  <div class="ch"><h3>復習した回数と、覚えている割合</h3><p class="q">同じ単語を何回目に解いたか × 正答率</p><canvas id="cRev"></canvas><div class="find" id="fRev"></div></div>
+  <div class="ch"><h3>解いた時間帯と正答率</h3><p class="q">朝・昼・放課後・夜</p><canvas id="cTime"></canvas><div class="find" id="fTime"></div></div>
+  <div class="ch"><h3>やり直した回数（粘り強さ）</h3><p class="q">間違えたあと、もう一度挑戦した回数の平均（週ごと）</p><canvas id="cRetry"></canvas><div class="find" id="fRetry"></div></div>
+  <div class="ch nc"><h3>非認知の例：「自信」と「正解」の組み合わせ</h3><p class="q">解答のたびに「自信あり／なし」を1タップで記録すると…</p>
+    <div class="mx" id="mx"></div><div class="find" id="fMx"></div></div>
+</div>
+<p class="note" style="margin-top:var(--s2)">※ 練習用の架空データです。成績や評価には使いません。生徒の成長を見つけて支えるための見方の例です。</p>
+</main>
+<footer class="tm-foot">TOMIICHI THREADS バイブコーディング研修</footer>
+<script>
+// ---- 架空データをつくる（毎回同じになるよう乱数の種を固定）----
+let seed=20261225;const rnd=()=>(seed=(seed*1664525+1013904223)%4294967296)/4294967296;
+const WORDS=[['affect',.42],['effect',.45],['principal',.40],['principle',.43],['necessary',.48],['separate',.50],['environment',.55],['recommend',.52],['lose',.58],['loose',.50],['borrow',.62],['lend',.60],['achieve',.70],['government',.66],['experience',.75],['important',.86],['different',.84],['library',.82],['because',.88],['science',.80],['remember',.83],['future',.90],['family',.94],['school',.95]];
+const TIMES=['朝','昼','放課後','夜'],TADJ=[.04,0,.02,-.09];
+const N=6000,DATA=[];const seen={};
+for(let i=0;i<N;i++){
+  const st=Math.floor(rnd()*40),w=Math.floor(rnd()*WORDS.length),t=Math.floor(rnd()*4),wk=Math.floor(i/(N/8));
+  const k=st+'-'+w;seen[k]=(seen[k]||0)+1;const rev=Math.min(seen[k],5);
+  let p=WORDS[w][1]+TADJ[t]+[0,.03,.13,.17,.19][rev-1]+(st%5-2)*0.03;p=Math.max(.05,Math.min(.98,p));
+  const ok=rnd()<p;const conf=rnd()<(ok?.68:.38);
+  const retry=ok?0:Math.round(Math.max(0,(0.6+wk*0.18+rnd()*1.2)));
+  DATA.push({st,w,t,wk,rev,ok,conf,retry});
+}
+// ---- 件数 ----
+const sl=document.getElementById('sl');
+const count=v=>Math.round(10*Math.pow(600,v/100));
+const C={indigo:'#27205F',violet:'#5B4FCF',lav:'#C9C4F0',tl:'#B9B3E8'};
+Chart.defaults.font.family='"Noto Sans JP","Hiragino Sans",sans-serif';Chart.defaults.color='#6B6B85';
+const opt=(ymax)=>({responsive:true,animation:{duration:300},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.formattedValue+(ymax===100?'%':'')}}},scales:{y:{beginAtZero:true,max:ymax,grid:{color:'#EEEDF5'}},x:{grid:{display:false}}}});
+const mk=(id,type,ymax,extra)=>new Chart(document.getElementById(id),{type,data:{labels:[],datasets:[{data:[],backgroundColor:C.violet,borderColor:C.violet,borderRadius:4,tension:.3,pointRadius:4,...(extra||{})}]},options:opt(ymax)});
+const ch={word:mk('cWord','bar',100,{indexAxis:'x'}),rev:mk('cRev','line',100),time:mk('cTime','bar',100),retry:mk('cRetry','line',null)};
+const pct=(a)=>a.length?Math.round(a.filter(r=>r.ok).length/a.length*100):0;
+function upd(){
+  const n=count(+sl.value),d=DATA.slice(0,n);
+  document.getElementById('nShow').textContent=n.toLocaleString();
+  const lv=n<100?0:n<1500?1:2;
+  document.getElementById('lvBadge').textContent=['感想','傾向','発見'][lv];
+  ['s1','s2','s3'].forEach((id,i)=>document.getElementById(id).classList.toggle('on',i===lv));
+  // 単語
+  const byW=WORDS.map((w,i)=>({w:w[0],a:d.filter(r=>r.w===i)})).filter(x=>x.a.length>=(lv?3:1)).map(x=>({w:x.w,p:pct(x.a),n:x.a.length})).sort((a,b)=>a.p-b.p).slice(0,8);
+  ch.word.data.labels=byW.map(x=>x.w);ch.word.data.datasets[0].data=byW.map(x=>x.p);ch.word.update();
+  // 復習
+  const rv=[1,2,3,4,5].map(r=>d.filter(x=>x.rev===r));
+  ch.rev.data.labels=['1回目','2回目','3回目','4回目','5回目〜'];ch.rev.data.datasets[0].data=rv.map(a=>a.length?pct(a):null);ch.rev.update();
+  // 時間帯
+  const tm=TIMES.map((t,i)=>d.filter(x=>x.t===i));
+  ch.time.data.labels=TIMES;ch.time.data.datasets[0].data=tm.map(pct);
+  ch.time.data.datasets[0].backgroundColor=tm.map((a,i)=>lv>=1&&i===3?C.indigo:C.violet);ch.time.update();
+  // やり直し
+  const wr=[...Array(8)].map((_,i)=>d.filter(x=>x.wk===i&&!x.ok));
+  ch.retry.data.labels=wr.map((_,i)=>i+1+'週');ch.retry.data.datasets[0].data=wr.map(a=>a.length?+(a.reduce((s,x)=>s+x.retry,0)/a.length).toFixed(2):null);ch.retry.update();
+  // 自信×正解
+  const q=(c,o)=>d.filter(x=>x.conf===c&&x.ok===o).length,T=Math.max(1,d.length);
+  const cell=(c,o,cls,lab)=>`<div class="v ${cls}"><b>${Math.round(q(c,o)/T*100)}%</b>${lab}</div>`;
+  document.getElementById('mx').innerHTML=`<div class="h"></div><div class="h">正解</div><div class="h">不正解</div><div class="h">自信あり</div>${cell(true,true,'','わかっている')}${cell(true,false,lv>=1?'hot':'','思い込み')}<div class="h">自信なし</div>${cell(false,true,lv>=1?'good':'','伸びしろ')}${cell(false,false,'','これから')}`;
+  // わかること
+  const F=(id,t)=>document.getElementById(id).innerHTML=t;
+  if(lv===0){
+    F('insight','<b>1件〜数十件：感想のレベル</b>　「この生徒はaffectを間違えた」という、ひとりの出来事が見えます。まだ偶然かどうか分かりません。');
+    F('fWord','ばらつきが大きく、たまたま間違えた単語も上位に来ます。');F('fRev','件数が少なく、線がまだガタガタです。');F('fTime','時間帯の差は、まだ偶然の範囲です。');F('fRetry','週ごとの件数が少なく、比べられません。');F('fMx','割合はまだ大きく揺れます。');
+  }else if(lv===1){
+    F('insight','<b>数百件：傾向のレベル</b>　「affect / effect」「principal / principle」のような<b>似た単語のペア</b>が上位に並び、<b>復習の回数</b>が増えるほど正答率が上がる傾向が見えてきます。');
+    F('fWord','似た単語のペアが上位に。授業で「セットで教える」ヒントになります。');F('fRev','2回目・3回目と、解くたびに正答率が上がっています。');F('fTime','夜に解いた問題は、正答率がやや低め。');F('fRetry','まだ週ごとの揺れが大きいです。');F('fMx','「自信ありで不正解（思い込み）」が一定数あります。');
+  }else{
+    F('insight','<b>数千件：発見のレベル</b>　似た単語の取り違え、<b>3回の復習で定着</b>、<b>夜は正答率が下がる</b>、そして週を追うごとに<b>やり直す回数（粘り強さ）が増えている</b>こと。テストの点数だけでは見えなかった、学び方と非認知の変化が見えてきます。');
+    F('fWord','上位はほぼ「似た単語のペア」。単語ではなく「ペアの区別」が課題だと分かります。');F('fRev','3回目でぐっと上がり、5回目でほぼ定着。「3回くり返す」設計の根拠になります。');F('fTime','夜は他の時間帯より正答率が低め。「夜は復習だけ」などの声かけにつながります。');F('fRetry','週を追うごとに、間違えたあとにもう一度挑む回数が増えています。粘り強さの伸びの手がかりです。');F('fMx','「自信ありで不正解（思い込み）」は要注意、「自信なしで正解（伸びしろ）」はほめどころ。点数だけでは分からない見方です。');
+  }
+}
+sl.addEventListener('input',upd);upd();
+</script>
+</body>
+</html>

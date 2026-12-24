@@ -62,7 +62,7 @@
         <tr><td rowspan="2">AI時代</td><td>バイブコーディング</td><td>言葉で頼んで、すぐ作る（試作向き）</td></tr>
         <tr><td>仕様駆動開発</td><td>先に「仕様」を書いてから、AIに作らせる（本番向き）</td></tr>
       </table></div>
-      <p class="note">今日の ①つくる → ②貯める → ③改善する は、アジャイル開発の1周です。仕様駆動開発の4ステップは「仕様（何を作るか）→ 計画（どう作るか）→ タスク（小さく分ける）→ 実装」。手順4で「ミニ仕様」を書き、午後のAIエージェントのデモでは「指示書＝仕様書」を渡します。</p>
+      <p class="note">今日の ①つくる → ②貯める → ③改善する は、アジャイル開発の1周です。仕様駆動開発の4ステップは「仕様（何を作るか）→ 計画（どう作るか）→ タスク（小さく分ける）→ 実装」。手順4で「ミニ仕様」を書き、午後のAIエージェントのデモでは、依頼ひとつで作り、その手順を「スキル」としてAIに覚えさせます。</p>
 
       <h4>初級から上級までの道のり（今日1日でひととおり）</h4>
       <div class="lv">
@@ -418,9 +418,10 @@ grant select, insert on public.app_voice to anon, authenticated;</pre>
   </div>
 
   <div class="stp-card" data-step="20">
-    <button class="stp-head" type="button"><span class="stp-num">20</span><span class="stp-title">デモ：依頼ひとつで、全部できあがる（Claude Code）</span><span class="stp-min">15分</span><span class="stp-state"></span></button>
+    <button class="stp-head" type="button"><span class="stp-num">20</span><span class="stp-title">デモ：依頼ひとつで全部できる・スキル・Chromeで聞き比べ</span><span class="stp-min">15分</span><span class="stp-state"></span></button>
     <div class="stp-body">
-      <p>藤原がClaude Codeに、下の<b>指示書</b>を1つだけ渡します。AIが「コードを書く → GitHubに置く → Supabaseに表を作ってつなぐ → Vercelで公開する」を続けて行い、最後に公開URLが出てきます。</p>
+      <h4>① 依頼ひとつで、全部できあがる（Claude Code）</h4>
+      <p>藤原がClaude Codeに、下の依頼文を1つだけ渡します。短い1行の依頼でも動きますが、学校で使うものは、このように決めておくと結果がぶれません。AIが「コードを書く → GitHubに置く → Supabaseに表を作ってつなぐ → Vercelで公開する」を続けて行い、最後に公開URLが出てきます。</p>
 <pre class="prompt" id="pSpec"># 指示書：部活の練習記録アプリ
 
 ## 1. 仕様（何を作るか）
@@ -444,7 +445,30 @@ grant select, insert on public.app_voice to anon, authenticated;</pre>
 ## 4. 守ること
 - secret key（秘密キー）は使わない・どこにも書かない
 - ほかのプロジェクトやリポジトリには触らない</pre>
-      <button class="btn ghost" data-copy="pSpec">指示書をコピー</button>
+      <button class="btn ghost" data-copy="pSpec">依頼文をコピー</button>
+      <h4 style="margin-top:18px">② 今日の手順を「スキル」にする</h4>
+      <p>Claude Codeには、うまくいった手順を<b>スキル</b>として保存しておく仕組みがあります。今日の最後に、こう頼みます。</p>
+<pre class="prompt" id="pSkill">今日やった手順（コードを書く → Supabaseに表とRLSを作る → GitHubに置く → Vercelで公開 → 確認）を、次からは「アプリ作って」だけで同じようにできるスキルにして</pre>
+      <button class="btn ghost" data-copy="pSkill">頼み方をコピー</button>
+      <p style="margin-top:10px">次からは「英単語テストのアプリを作って」の1行で、今日と同じ流れで最後まで進みます。指示書を毎回書かなくてよくなります。</p>
+      <p class="note">ChatGPT（デスクトップ版）とCodexにも、同じ「スキル」の機能があります（ChatGPTでは @skill-creator で作れます）。</p>
+      <h4 style="margin-top:18px">③ Claude in Chrome を入れる（3ステップ）</h4>
+      <ol>
+        <li>Chromeウェブストアで「Claude」を開き、「Chromeに追加」</li>
+        <li>確認画面で「拡張機能を追加」</li>
+        <li>Claudeの有料アカウントでログインする</li>
+      </ol>
+      <p>ツールバーのClaudeアイコンで、右にサイドパネルが開きます。そこで「このページの〇〇を表にまとめて」のように頼みます。<b>パスワードの入力や支払いは人が行い、使ってよいサイトを決めてから任せます。</b></p>
+      <h4 style="margin-top:18px">④ ChatGPT・Geminiにも聞いて、いちばん良い案を持ってくる</h4>
+      <p>Claude in Chromeを使うと、Claudeが別のタブでChatGPTやGeminiに同じ質問をし、答えを比べてまとめてくれます。Claudeで作った案やコードを見せて、改善点を出してもらうこともできます。</p>
+      <ol>
+        <li>ChromeでChatGPTとGeminiに、自分でログインしておく</li>
+        <li>Claude in Chromeのサイドパネルを開く</li>
+        <li>次のように頼む</li>
+      </ol>
+<pre class="prompt" id="pCmp">〇〇について、ChatGPTとGeminiにも同じ質問をして、3つの答えを比べ、いちばん良い案にまとめて。意見が分かれたところは「どこが違ったか」も教えて</pre>
+      <button class="btn ghost" data-copy="pCmp">頼み方をコピー</button>
+      <p class="note">最後に選ぶのは人です。各サービスの利用規約を守り、生徒の個人情報は入れません。</p>
       <div class="mini hl" style="margin-top:12px"><b>伝えたいこと</b><br>午前に手でやった①〜③が、依頼ひとつで終わる時代になりました。だからこそ大事なのは、<b>「何を作りたいか」を決めて言葉にする力（仕様）</b>と、<b>任せる範囲を決めて、最後は人が確かめること</b>です。</div>
       <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
     </div>

@@ -26,25 +26,20 @@
 <body>
 <header class="tm-sub"><h1 style="color:#fff;font-weight:700">みんなのボード</h1><span class="sub">書くと、その場で貯まっていきます</span><a class="back" href="../">研修サイトへ</a></header>
 <main>
-<div class="tabs"><button data-t="komari" class="on">① 困りごと → 作ってみたいもの</button><button data-t="app">② できたアプリ</button></div>
+<div class="tabs"><button data-t="komari" class="on">① 作ってみたいもの</button><button data-t="app">② できたアプリ</button></div>
 
 <div class="grid2" id="fKomari">
   <div class="card">
-    <h3>困りごとを1つ書く（アイスブレイク）</h3>
-    <label>ニックネーム（20文字まで）</label><input id="kNick" maxlength="20" placeholder="例：ふじ">
-    <label>授業や仕事で困っていること（200文字まで）</label><textarea id="kKomari" maxlength="200" placeholder="例：英単語を覚えるのに、市販の単語帳だと自分のクラスに合わない"></textarea>
-    <label>AIのどの得意で解決できそう？</label>
-    <select id="kTokui"><option>見える化</option><option>シミュレーション</option><option>作り変える</option><option>その他</option></select>
-    <label>AIで作ってみたいもの</label><textarea id="kTsuku" maxlength="200" rows="4" style="min-height:120px" placeholder="自由に書いてください（例：授業で出た単語だけで作る、自分専用の英単語テスト）"></textarea>
+    <h3>AIで作ってみたいもの</h3>
+    <textarea id="kTsuku" maxlength="200" rows="5" style="min-height:160px;margin-top:4px" placeholder="自由に書いてください（例：授業で出た単語だけで作る、自分専用の英単語テスト）"></textarea>
     <p style="margin-top:12px"><button class="btn" id="kSend">ボードに貼る</button></p>
     <div class="msgx" id="kMsg"></div>
     <p class="note">生徒の名前など、個人情報は書かないでください。</p>
   </div>
   <div class="card" id="stats">
     <h3>いま貯まっているもの</h3>
-    <div class="kpis"><div><b id="nK">0</b><small>困りごと</small></div><div><b id="nA">0</b><small>できたアプリ</small></div><div><b id="nTop">-</b><small>いちばん多い得意</small></div></div>
-    <div id="bars"></div>
-    <p class="note">1件は「ひとりの困りごと」。貯まると「この学校で多い困りごと」が見えてきます。</p>
+    <div class="kpis" style="grid-template-columns:1fr 1fr"><div><b id="nK">0</b><small>作ってみたいもの</small></div><div><b id="nA">0</b><small>できたアプリ</small></div></div>
+    <p class="note">1件は「ひとりのアイデア」。貯まると「この学校で求められているもの」が見えてきます。</p>
   </div>
 </div>
 
@@ -59,7 +54,7 @@
   <div class="msgx" id="aMsg"></div>
 </div>
 
-<h3 id="listTitle" style="margin:28px 0 12px;font-size:22px">みんなの困りごと → 作ってみたいもの</h3>
+<h3 id="listTitle" style="margin:28px 0 12px;font-size:22px">みんなの作ってみたいもの</h3>
 <div class="cards" id="list"></div>
 </main>
 <footer class="tm-foot">TOMIICHI THREADS バイブコーディング研修 ・ 富山第一高等学校 × 青楓館高等学院</footer>
@@ -71,19 +66,15 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let tab=location.hash==='#app'?'app':'komari',rows=[];
 function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   $('fKomari').hidden=t!=='komari';$('fApp').hidden=t!=='app';
-  $('listTitle').textContent=t==='komari'?'みんなの困りごと → 作ってみたいもの':'みんなのアプリ';render();}
+  $('listTitle').textContent=t==='komari'?'みんなの作ってみたいもの':'みんなのアプリ';render();}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 const kc={'見える化':'','シミュレーション':'s','作り変える':'r','その他':'o'};
 function render(){
   const K=rows.filter(r=>r.kind==='komari'),A=rows.filter(r=>r.kind==='app');
   $('nK').textContent=K.length;$('nA').textContent=A.length;
-  const cnt={};K.forEach(r=>cnt[r.tokui||'その他']=(cnt[r.tokui||'その他']||0)+1);
-  const ks=['見える化','シミュレーション','作り変える','その他'],mx=Math.max(1,...ks.map(k=>cnt[k]||0));
-  const top=ks.filter(k=>cnt[k]).sort((a,b)=>cnt[b]-cnt[a])[0];$('nTop').textContent=top||'-';
-  $('bars').innerHTML=ks.map(k=>`<div class="bar"><span>${k}</span><div class="t"><i style="width:${(cnt[k]||0)/mx*100}%"></i></div><b>${cnt[k]||0}</b></div>`).join('');
   const L=tab==='komari'?K:A;
   $('list').innerHTML=L.length?L.map(r=>tab==='komari'
-    ?`<div class="c"><span class="k ${kc[r.tokui]??'o'}">${esc(r.tokui||'その他')}</span><p class="q">困りごと：${esc(r.komari||'')}</p><p><b>${esc(r.tsukuritai)}</b></p><div class="n">${esc(r.nickname)}</div></div>`
+    ?`<div class="c"><p style="margin:0;white-space:pre-wrap"><b>${esc(r.tsukuritai)}</b></p>${r.komari?`<p class="q">困りごと：${esc(r.komari)}</p>`:''}</div>`
     :`<div class="c"><p><b>${esc(r.tsukuritai||'（名前なし）')}</b></p><p><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a></p><div class="n">${esc(r.nickname)}</div></div>`).join('')
     :'<p class="note">まだありません。最初の1件を書いてみましょう。</p>';
 }
@@ -91,8 +82,8 @@ async function load(){try{const r=await fetch(T+'?select=kind,nickname,komari,to
 async function post(o,msg){msg.className='msgx';msg.textContent='送信中…';
   try{const r=await fetch(T,{method:'POST',headers:{...H,Prefer:'return=minimal'},body:JSON.stringify({session:S,...o})});if(!r.ok)throw 0;msg.className='msgx ok';msg.textContent='貼りました！';load();return true}
   catch(e){msg.className='msgx ng';msg.textContent='送れませんでした。入力を確かめて、もう一度押してください。';return false}}
-$('kSend').onclick=async()=>{const t=$('kTsuku').value.trim();if(!t){$('kMsg').className='msgx ng';$('kMsg').textContent='「作ってみたいもの」を書いてください';return}
-  if(await post({kind:'komari',nickname:$('kNick').value.trim()||'名無し',komari:$('kKomari').value.trim()||null,tokui:$('kTokui').value,tsukuritai:t},$('kMsg'))){$('kKomari').value='';$('kTsuku').value='';}};
+$('kSend').onclick=async()=>{const t=$('kTsuku').value.trim();if(!t){$('kMsg').className='msgx ng';$('kMsg').textContent='作ってみたいものを書いてください';return}
+  if(await post({kind:'komari',tsukuritai:t},$('kMsg'))){$('kTsuku').value='';}};
 $('aSend').onclick=async()=>{const u=$('aUrl').value.trim();if(!/^https:\/\//.test(u)){$('aMsg').className='msgx ng';$('aMsg').textContent='https:// で始まるURLを貼ってください';return}
   if(await post({kind:'app',nickname:$('aNick').value.trim()||'名無し',tsukuritai:$('aTitle').value.trim()||null,url:u},$('aMsg'))){$('aUrl').value='';}};
 setTab(tab);load();setInterval(load,5000);

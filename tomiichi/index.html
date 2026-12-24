@@ -23,7 +23,7 @@
     <li class="arw" aria-hidden="true">▶</li>
     <li data-go="improve"><b>03</b><span>任せる<small>AIエージェント・声で直す</small></span></li>
   </ul>
-  <div class="cta"><a class="go" href="#intro" data-go="intro">ステップ1からはじめる ↓</a><a class="sub2" href="board/" target="_blank" rel="noopener">みんなのボード</a></div>
+  <div class="cta"><a class="go" href="#intro" data-go="intro">ステップ1からはじめる ↓</a><a class="sub2" href="board/" target="_blank" rel="noopener">みんなのボード</a><a class="sub2" href="files/tomiichi-slides.pdf" download>スライド（PDF）</a><a class="sub2" href="files/tomiichi-slides.pptx" download>スライド（PowerPoint）</a></div>
 </div></div>
 <main>
 <section id="steps" class="on">
@@ -534,5 +534,6 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=async fun
   var first=cards.filter(function(c){return !done[c.dataset.step]})[0]||cards[cards.length-1];var h=location.hash.slice(1);if(['intro','make','store','improve'].indexOf(h)>=0){tmcShow(h,false);var fc=document.querySelector('.pane.on .stp-card');cards.forEach(function(x){x.classList.toggle('open',x===fc)})}else{open(first,false);}
 })();
 </script>
+<script src="/tomiichi/snow.js" defer></script>
 </body>
 </html>

@@ -39,12 +39,8 @@
 </div>
 
 <div class="card" id="fApp" hidden>
-  <h3>できたアプリのURLを送る</h3>
-  <div class="row">
-    <div><label>ニックネーム</label><input id="aNick" maxlength="20" placeholder="例：ふじ"></div>
-    <div><label>アプリの名前・ひとこと</label><input id="aTitle" maxlength="200" placeholder="例：授業の単語だけテスト"></div>
-  </div>
-  <label>公開URL（https:// で始まるもの）</label><input id="aUrl" maxlength="300" placeholder="https://my-app-xxxx.vercel.app">
+  <h3>できたアプリの公開URL</h3>
+  <input id="aUrl" style="margin-top:4px" maxlength="300" placeholder="https://my-app-xxxx.vercel.app">
   <p style="margin-top:12px"><button class="btn" id="aSend">URLを送る</button></p>
   <div class="msgx" id="aMsg"></div>
 </div>
@@ -69,7 +65,7 @@ function render(){
   const L=tab==='komari'?K:A;
   $('list').innerHTML=L.length?L.map(r=>tab==='komari'
     ?`<div class="c"><p style="margin:0;white-space:pre-wrap"><b>${esc(r.tsukuritai)}</b></p>${r.komari?`<p class="q">困りごと：${esc(r.komari)}</p>`:''}</div>`
-    :`<div class="c"><p><b>${esc(r.tsukuritai||'（名前なし）')}</b></p><p><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a></p><div class="n">${esc(r.nickname)}</div></div>`).join('')
+    :`<div class="c">${r.tsukuritai?`<p style="margin:0 0 4px"><b>${esc(r.tsukuritai)}</b></p>`:''}<p style="margin:0"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a></p></div>`).join('')
     :'<p class="note">まだありません。最初の1件を書いてみましょう。</p>';
 }
 async function load(){try{const r=await fetch(T+'?select=kind,nickname,komari,tokui,tsukuritai,url,created_at&session=eq.'+S+'&order=id.desc&limit=500',{headers:H});const d=await r.json();if(Array.isArray(d)){rows=d;render();}}catch(e){}}
@@ -79,7 +75,7 @@ async function post(o,msg){msg.className='msgx';msg.textContent='送信中…';
 $('kSend').onclick=async()=>{const t=$('kTsuku').value.trim();if(!t){$('kMsg').className='msgx ng';$('kMsg').textContent='作ってみたいものを書いてください';return}
   if(await post({kind:'komari',tsukuritai:t},$('kMsg'))){$('kTsuku').value='';}};
 $('aSend').onclick=async()=>{const u=$('aUrl').value.trim();if(!/^https:\/\//.test(u)){$('aMsg').className='msgx ng';$('aMsg').textContent='https:// で始まるURLを貼ってください';return}
-  if(await post({kind:'app',nickname:$('aNick').value.trim()||'名無し',tsukuritai:$('aTitle').value.trim()||null,url:u},$('aMsg'))){$('aUrl').value='';}};
+  if(await post({kind:'app',url:u},$('aMsg'))){$('aUrl').value='';}};
 setTab(tab);load();setInterval(load,5000);
 
 </script>

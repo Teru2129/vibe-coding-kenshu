@@ -111,21 +111,29 @@ h3.part small{font-size:13px;font-weight:700;color:var(--mute);margin-left:10px}
 .lv div:nth-child(2) span{background:#e8553e}.lv div:nth-child(3) span{background:#6c5ce7}
 .lv b{display:block;margin-top:6px}.lv small{color:var(--mute);font-size:13px}
 @media(max-width:700px){.lv{grid-template-columns:1fr}}
+.tmc-tabs{position:sticky;top:57px;z-index:19;display:flex;gap:6px;justify-content:center;background:#fff;border-bottom:1px solid var(--line);padding:8px 12px;overflow-x:auto}
+.tmc-tabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 18px;font:inherit;font-weight:800;font-size:15px;color:var(--ink);cursor:pointer}
+.tmc-tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.pane{display:none}.pane.on{display:block}
+.flow li[data-go]{cursor:pointer}.flow li[data-go]:hover{background:rgba(255,255,255,.16)}
+.pane-next{text-align:center;margin:24px 0 8px}
+@media(max-width:600px){.tmc-tabs{justify-content:flex-start}.tmc-tabs button{padding:7px 14px;font-size:14px}}
 </style>
 </head>
 <body>
 <header class="ksu-bar"><span class="mark"><i>TM</i>× AI</span><h1>TOMIICHI バイブコーディング研修</h1><a class="slide" href="https://docs.google.com/presentation/d/1fI3c1csFsd_IpO_rZo4uH_quzst1-FWHondotyoWsYY/edit" target="_blank" rel="noopener">📄 スライド</a></header>
+<nav class="tmc-tabs" id="tmcTabs"><button data-go="intro">はじめに</button><button data-go="make">① つくる</button><button data-go="store">② 貯める</button><button data-go="improve">③ 改善する</button></nav>
 <div class="hero"><div class="hero-in">
   <span class="eyebrow">TOMIICHI THREADS と同じ作り方を、1日で体験する</span>
   <h2>困りごとを、<wbr><em>自分の手で<wbr>アプリにする。</em></h2>
   <p class="meta">12月25日（金）午前 10:00〜12:00／午後 13:00〜15:00｜対面｜PCで進めます</p>
   <ul class="flow">
-    <li><b>00</b><span>はじめに<small>目標・進め方</small></span></li>
-    <li><b>01</b><span>つくる・修正する<small>AI・GitHub・Vercel</small></span></li>
-    <li><b>02</b><span>貯める<small>Supabase</small></span></li>
-    <li><b>03</b><span>改善する・任せる<small>声・AIエージェント</small></span></li>
+    <li data-go="intro"><b>00</b><span>はじめに<small>目標・進め方</small></span></li>
+    <li data-go="make"><b>01</b><span>つくる・修正する<small>AI・GitHub・Vercel</small></span></li>
+    <li data-go="store"><b>02</b><span>貯める<small>Supabase</small></span></li>
+    <li data-go="improve"><b>03</b><span>改善する・任せる<small>声・AIエージェント</small></span></li>
   </ul>
-  <div class="cta"><a class="go" href="#steps">ステップ1からはじめる ↓</a><a class="sub2" href="board/" target="_blank" rel="noopener">みんなのボード（困りごと・アプリ）</a><a class="sub2" href="kansou/" target="_blank" rel="noopener">感想を書く</a></div>
+  <div class="cta"><a class="go" href="#intro" data-go="intro">ステップ1からはじめる ↓</a><a class="sub2" href="board/" target="_blank" rel="noopener">みんなのボード（困りごと・アプリ）</a><a class="sub2" href="kansou/" target="_blank" rel="noopener">感想を書く</a></div>
 </div></div>
 <main>
 <section id="steps" class="on">
@@ -142,7 +150,8 @@ h3.part small{font-size:13px;font-weight:700;color:var(--mute);margin-left:10px}
 
   <div class="stp-progress"><span>進み具合</span><div class="stp-bar"><i></i></div><b id="stpCount">0 / 21</b><button class="btn ghost" id="stpReset" type="button" style="padding:4px 10px;font-size:12px">はじめから</button></div>
 
-  <h3 class="part">00　はじめに<small>10:00〜10:20</small></h3>
+  <div class="pane" data-pane="intro">
+<h3 class="part">00　はじめに<small>10:00〜10:20</small></h3>
 
   <div class="stp-card" data-step="1">
     <button class="stp-head" type="button"><span class="stp-num">1</span><span class="stp-title">今日の目標と進め方を知る</span><span class="stp-min">10分</span><span class="stp-state"></span></button>
@@ -171,7 +180,6 @@ h3.part small{font-size:13px;font-weight:700;color:var(--mute);margin-left:10px}
         <div><span>中級</span><b>貯める</b><small>Supabase（データベース）につなぐ</small></div>
         <div><span>上級</span><b>改善する・任せる</b><small>声で直す／AIエージェントに任せる</small></div>
       </div>
-      <p class="note">各コースの詳しい手順は <a href="/" target="_blank" rel="noopener">練習サイト（初級・中級）</a> にもあります。研修のあとは、このサイトと練習サイトを見ながら進めてください。</p>
       <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
     </div>
   </div>
@@ -195,7 +203,10 @@ h3.part small{font-size:13px;font-weight:700;color:var(--mute);margin-left:10px}
     </div>
   </div>
 
-  <h3 class="part">01　つくる・修正する<small>10:20〜12:00</small></h3>
+  <div class="pane-next"><button class="btn" data-go="make" type="button">次は ① つくる へ ▶</button></div>
+</div>
+<div class="pane" data-pane="make">
+<h3 class="part">01　つくる・修正する<small>10:20〜12:00</small></h3>
 
   <div class="stp-card" data-step="3">
     <button class="stp-head" type="button"><span class="stp-num">3</span><span class="stp-title">アカウントを確かめる（GitHub・Vercel・Supabase）</span><span class="stp-min">3分</span><span class="stp-state"></span></button>
@@ -318,7 +329,10 @@ CSSとJavaScriptも同じファイルに入れて、全文を1つのコードで
     </div>
   </div>
 
-  <h3 class="part">02　貯める<small>13:00〜13:50</small></h3>
+  <div class="pane-next"><button class="btn" data-go="store" type="button">次は ② 貯める へ ▶</button></div>
+</div>
+<div class="pane" data-pane="store">
+<h3 class="part">02　貯める<small>13:00〜13:50</small></h3>
 
   <div class="card">
     <h3>📘 データベース・Supabase・RLS って？</h3>
@@ -448,7 +462,10 @@ grant select, insert on public.app_voice to anon, authenticated;</pre>
     </div>
   </div>
 
-  <h3 class="part">03　改善する・任せる<small>14:00〜15:00</small></h3>
+  <div class="pane-next"><button class="btn" data-go="improve" type="button">次は ③ 改善する へ ▶</button></div>
+</div>
+<div class="pane" data-pane="improve">
+<h3 class="part">03　改善する・任せる<small>14:00〜15:00</small></h3>
 
   <div class="card">
     <h3>🔁 THREADSの改善サイクル</h3>
@@ -558,9 +575,17 @@ grant select, insert on public.app_voice to anon, authenticated;</pre>
     </div>
   </div>
 
+</div>
 </section>
 </main>
 <div id="toast" style="display:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#333;color:#fff;padding:8px 16px;border-radius:8px;z-index:60"></div>
+<script>
+function tmcShow(n,scroll){document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.dataset.pane===n)});
+ document.querySelectorAll('#tmcTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.go===n)});
+ try{history.replaceState(null,'','#'+n)}catch(e){}
+ if(scroll){var pn=document.querySelector('.pane.on');window.scrollTo({top:pn.getBoundingClientRect().top+window.scrollY-120,behavior:'smooth'})}}
+document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){tmcShow(b.dataset.go,true)})});
+</script>
 <script>
 document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=async function(){var t=document.getElementById(b.dataset.copy).innerText;try{await navigator.clipboard.writeText(t);var o=document.getElementById('toast');o.textContent='コピーしました';o.style.display='block';clearTimeout(o._h);o._h=setTimeout(function(){o.style.display='none'},1600);}catch(e){}}});
 </script>
@@ -586,7 +611,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=async fun
     
     document.body.appendChild(w);setTimeout(function(){w.remove()},1600);
   }
-  function open(c,scroll){cards.forEach(function(x){x.classList.toggle('open',x===c)});if(scroll)c.scrollIntoView({behavior:'smooth',block:'start'});}
+  function open(c,scroll){var pn=c.closest('.pane');if(pn&&!pn.classList.contains('on'))tmcShow(pn.dataset.pane,false);cards.forEach(function(x){x.classList.toggle('open',x===c)});if(scroll)c.scrollIntoView({behavior:'smooth',block:'start'});}
   cards.forEach(function(c,i){
     c.querySelector('.stp-head').onclick=function(){if(c.classList.contains('open')){c.classList.remove('open')}else{open(c,false)}};
     c.querySelector('.stp-done').onclick=function(){var b=this;done[c.dataset.step]=1;save();paint();
@@ -596,7 +621,7 @@ document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=async fun
   });
   document.getElementById('stpReset').onclick=function(){done={};save();paint();open(cards[0],true);};
   paint();
-  var first=cards.filter(function(c){return !done[c.dataset.step]})[0]||cards[cards.length-1];open(first,false);
+  var first=cards.filter(function(c){return !done[c.dataset.step]})[0]||cards[cards.length-1];var h=location.hash.slice(1);if(['intro','make','store','improve'].indexOf(h)>=0){tmcShow(h,false);var fc=document.querySelector('.pane.on .stp-card');cards.forEach(function(x){x.classList.toggle('open',x===fc)})}else{open(first,false);}
 })();
 </script>
 </body>

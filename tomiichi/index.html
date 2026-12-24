@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOMIICHI バイブコーディング研修｜研修サイト</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+.stp-progress{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:14px;color:var(--mute)}
+.stp-bar{flex:1;height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden}.stp-bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+.stp-card{scroll-margin-top:64px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.stp-card.open{border:2px solid var(--brand);box-shadow:0 4px 14px rgba(5,168,221,.15)}
+.stp-head{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:14px 18px;font:inherit;text-align:left;cursor:pointer}
+.stp-num{flex:none;width:32px;height:32px;border-radius:50%;background:#e5e7eb;color:var(--ink);display:grid;place-items:center;font-weight:900}
+.stp-card.open .stp-num{background:var(--brand);color:#fff}.stp-card.done .stp-num{background:var(--good);color:#fff}
+.stp-title{flex:1;font-weight:700;font-size:16px}.stp-min{font-size:13px;color:var(--mute)}
+.stp-state{font-size:13px;font-weight:700;color:var(--good);min-width:3.5em;text-align:right}
+.stp-card.done .stp-title{color:var(--mute)}
+.stp-body{display:none;padding:4px 18px 18px}.stp-card.open .stp-body{display:block}
+.stp-foot{margin-top:16px;text-align:right}
+.pop-wrap{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:50}
+.pop-p{position:absolute;width:10px;height:14px;border-radius:2px;will-change:transform,opacity;animation:popfly 1s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes popfly{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.pop-txt{position:absolute;transform:translate(-50%,-50%);font-weight:900;font-size:30px;color:var(--brand);text-shadow:0 2px 0 #fff,0 0 12px #fff;white-space:nowrap;animation:poptxt 1s ease-out forwards}
+@keyframes poptxt{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}25%{transform:translate(-50%,-90%) scale(1.25);opacity:1}100%{transform:translate(-50%,-160%) scale(1);opacity:0}}
+.stp-card.justdone .stp-num{animation:numpop .5s ease}
+@keyframes numpop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
+</style>
+<style id="ksu-theme">
+:root{--brand:#0aa5dc;--teal:#0b7fb0;--teal-d:#085f86;--navy:#071c33;--navy2:#0c2f52;--acc:#ff8a3d;--good:#10a37f;--bg:#f2f6fa;--line:#dde5ee}
+body{background:var(--bg);background-image:radial-gradient(1200px 500px at 100% -10%,rgba(10,165,220,.08),transparent 60%)}
+header.ksu-bar{position:sticky;top:0;z-index:20;background:rgba(7,28,51,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 22px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ksu-bar .mark{display:inline-flex;align-items:center;gap:8px;font-weight:900;letter-spacing:.06em;font-size:14px}
+.ksu-bar .mark i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#0aa5dc,#6c5ce7);display:grid;place-items:center;font-style:normal;font-size:13px}
+.ksu-bar h1{font-size:14px;font-weight:700;opacity:.9}
+.ksu-bar a.slide{margin-left:auto;color:#fff;font-size:13px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:99px}
+.ksu-bar a.slide:hover{background:rgba(255,255,255,.12)}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(115deg,var(--navy) 0%,var(--navy2) 45%,rgba(12,47,82,.55) 100%),linear-gradient(0deg,transparent,transparent)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 15% 110%,rgba(10,165,220,.35),transparent 70%);pointer-events:none}
+.hero-in{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:56px 20px 48px}
+.hero .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;color:#9fe4ff;border:1px solid rgba(159,228,255,.4);padding:4px 12px;border-radius:99px}
+.hero h2{word-break:keep-all;font-size:clamp(30px,5.2vw,54px);line-height:1.2;margin:18px 0 10px;font-weight:900;letter-spacing:.02em}
+.hero h2 em{font-style:normal;background:linear-gradient(90deg,#4fd1ff,#b8a6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .meta{font-size:15px;opacity:.85;margin:0 0 26px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:880px;margin:0 0 28px;padding:0;list-style:none}
+@media(max-width:700px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.flow li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 16px 10px 10px;font-weight:700}
+.flow li b{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:13px;background:linear-gradient(135deg,#0aa5dc,#0b7fb0)}
+.flow li:nth-child(3) b{background:linear-gradient(135deg,#ff8a3d,#f25f5c)}.flow li:nth-child(4) b{background:linear-gradient(135deg,#8b7cf6,#6c5ce7)}
+.flow li small{display:block;font-size:11px;font-weight:500;opacity:.7}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .cta a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;padding:12px 22px;border-radius:12px}
+.hero .cta .go{background:#fff;color:var(--navy)}.hero .cta .go:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.hero .cta .sub2{color:#fff;border:1px solid rgba(255,255,255,.4)}
+main{margin-top:-22px;position:relative;z-index:2}
+.msg{background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 10px 30px rgba(7,28,51,.08);margin-bottom:28px}
+.msg .k{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--brand)}
+.msg h3{font-size:22px;margin:4px 0 6px;font-weight:900}
+.msg h3 span{color:var(--acc)}
+.msg p{margin:0 0 14px;color:var(--mute)}
+.weapons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.weapons div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:linear-gradient(180deg,#fff,#f7fbfe)}
+.weapons b{display:block;font-size:14px}.weapons small{color:var(--mute);font-size:12.5px}
+@media(max-width:700px){.weapons{grid-template-columns:1fr}.hero-in{padding:40px 18px 40px}.ksu-bar h1{display:none}}
+#make>h2{font-size:24px;font-weight:900;margin-top:6px}
+.stp-progress{background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 2px 10px rgba(7,28,51,.05)}
+.stp-bar{height:10px;background:#e8eef4}.stp-bar i{background:linear-gradient(90deg,#0aa5dc,#8b7cf6)}
+.stp-card{border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(7,28,51,.04);transition:box-shadow .2s,transform .2s}
+.stp-card:hover{box-shadow:0 6px 20px rgba(7,28,51,.08)}
+.stp-card.open{border:2px solid var(--brand);box-shadow:0 12px 32px rgba(10,165,220,.18)}
+.stp-head{padding:16px 20px}
+.stp-num{width:36px;height:36px;border-radius:11px;background:#eef3f8;font-size:15px}
+.stp-card.open .stp-num{background:linear-gradient(135deg,#0aa5dc,#6c5ce7)}
+.stp-card.done .stp-num{background:var(--good)}
+.stp-min{background:#eef3f8;border-radius:99px;padding:2px 10px;font-weight:700}
+.btn{border-radius:10px;font-weight:700}
+.stp-done{background:linear-gradient(135deg,#0aa5dc,#0b7fb0);padding:10px 20px;box-shadow:0 6px 16px rgba(10,165,220,.3)}
+.stp-done:hover{filter:brightness(1.05)}
+.stp-state:empty{display:none}.stp-min{flex:none;white-space:nowrap}
+@media(max-width:600px){
+ main{padding-left:14px;padding-right:14px}
+ .ksu-bar{padding:10px 14px}.ksu-bar .mark{flex:none}
+ .hero-in{padding:32px 16px 40px}.hero .meta{font-size:13.5px;margin-bottom:20px}
+ .flow{gap:8px}.flow li{padding:8px 10px 8px 8px;gap:8px;font-size:15px}
+ .hero .cta{display:grid;gap:10px}.hero .cta a{justify-content:center;padding:13px 16px}
+ .msg{padding:18px 16px}.msg h3{font-size:20px}
+ .stp-head{padding:10px 12px;gap:10px;min-height:68px}
+ .flow{grid-auto-rows:1fr}.stp-num{width:32px;height:32px;flex:none}
+ .stp-title{font-size:15px;line-height:1.45}.stp-min{font-size:12px;padding:2px 8px}
+ .stp-body{padding-left:14px;padding-right:14px}
+ .stp-foot .btn{width:100%}
+}
+@media(max-width:380px){.stp-title{font-size:14px}.stp-num{width:30px;height:30px}}
+</style>
+<style>
+:root{--brand:#1b6fd6;--teal:#155bb0;--teal-d:#0f4790;--navy:#0b1f3a;--navy2:#123a66;--acc:#e8553e}
+header.ksu-bar{display:flex;align-items:center;gap:14px;color:#fff}
+.hero{background:linear-gradient(115deg,#0b1f3a 0%,#123a66 55%,#1b4f8a 100%)}
+h3.part{font-size:20px;font-weight:900;margin:30px 0 12px;padding-left:12px;border-left:6px solid var(--brand)}
+h3.part small{font-size:13px;font-weight:700;color:var(--mute);margin-left:10px}
+.stp-body h4{font-size:16px;margin:16px 0 6px;color:var(--teal-d)}
+.mini{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;font-size:14.5px}
+.mini.hl{background:#eef5ff;border-color:#b9d3f5}
+.tbl{overflow-x:auto}.tbl table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.tbl th{background:#eef3f8}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lv div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:linear-gradient(180deg,#fff,#f5f9ff)}
+.lv span{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--brand);border-radius:99px;padding:1px 10px}
+.lv div:nth-child(2) span{background:#e8553e}.lv div:nth-child(3) span{background:#6c5ce7}
+.lv b{display:block;margin-top:6px}.lv small{color:var(--mute);font-size:13px}
+@media(max-width:700px){.lv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="ksu-bar"><span class="mark"><i>TM</i>× AI</span><h1>TOMIICHI バイブコーディング研修</h1><a class="slide" href="SLIDE_URL" target="_blank" rel="noopener">📄 スライド</a></header>
+<div class="hero"><div class="hero-in">
+  <span class="eyebrow">TOMIICHI THREADS と同じ作り方を、1日で体験する</span>
+  <h2>困りごとを、<wbr><em>自分の手で<wbr>アプリにする。</em></h2>
+  <p class="meta">12月25日（金）午前 10:00〜12:00／午後 13:00〜15:00｜対面｜PCで進めます</p>
+  <ul class="flow">
+    <li><b>00</b><span>はじめに<small>目標・進め方</small></span></li>
+    <li><b>01</b><span>つくる・修正する<small>AI・GitHub・Vercel</small></span></li>
+    <li><b>02</b><span>貯める<small>Supabase</small></span></li>
+    <li><b>03</b><span>改善する・任せる<small>声・AIエージェント</small></span></li>
+  </ul>
+  <div class="cta"><a class="go" href="#steps">ステップ1からはじめる ↓</a><a class="sub2" href="board/" target="_blank" rel="noopener">みんなのボード（困りごと・アプリ）</a><a class="sub2" href="kansou/" target="_blank" rel="noopener">感想を書く</a></div>
+</div></div>
+<main>
+<section id="steps" class="on">
+  <div class="msg">
+    <div class="k">今日の目標</div>
+    <h3>みなさんが<span>TOMIICHIのAIチーム</span>になる。</h3>
+    <p>自分で作りたいと思ったものを、自分で作れるようになること。そして、TOMIICHIのAI活用の最先端を、みなさんの手で走り続けてほしいと願っています。</p>
+    <div class="weapons">
+      <div><b>🙋 分からなくて当たり前</b><small>途中は分からないことだらけです。いつでも、何度でも聞いてください。</small></div>
+      <div><b>🏃 先に進んでOK</b><small>進めたい方は、このサイトで次のステップへどんどん進んでください。</small></div>
+      <div><b>🔁 研修のあとも</b><small>このサイトの手順は、明日からも自分で見ながら進められます。</small></div>
+    </div>
+  </div>
+
+  <div class="stp-progress"><span>進み具合</span><div class="stp-bar"><i></i></div><b id="stpCount">0 / 21</b><button class="btn ghost" id="stpReset" type="button" style="padding:4px 10px;font-size:12px">はじめから</button></div>
+
+  <h3 class="part">00　はじめに<small>10:00〜10:20</small></h3>
+
+  <div class="stp-card" data-step="1">
+    <button class="stp-head" type="button"><span class="stp-num">1</span><span class="stp-title">今日の目標と進め方を知る</span><span class="stp-min">10分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <h4>バイブコーディングとは</h4>
+      <p>プログラムを自分で書かずに、<b>「こんなものが欲しい」と言葉でAIに伝えて作ってもらう</b>作り方です。2025年にAI研究者のアンドレイ・カルパシー氏が名づけて広まりました。TOMIICHI THREADS も、この作り方で作ってきました。</p>
+      <div class="grid2">
+        <div class="mini"><b>これまで</b><br>プログラミング言語を覚える → 自分で書く → 何か月もかかる</div>
+        <div class="mini hl"><b>バイブコーディング</b><br>困りごとを言葉にする → AIが書く → その日のうちに動く</div>
+      </div>
+      <p class="note">人がやることは2つ：<b>「何を作るか決める」</b>と<b>「ちゃんと動くか確かめる」</b>。</p>
+
+      <h4>開発の進め方（開発手法）</h4>
+      <div class="tbl"><table>
+        <tr><th></th><th>手法</th><th>ひとことで</th></tr>
+        <tr><td rowspan="2">これまで</td><td>V字開発（ウォーターフォール）</td><td>最初に全部決めて、順番に作る</td></tr>
+        <tr><td>アジャイル開発</td><td>小さく作って、くり返し直す</td></tr>
+        <tr><td rowspan="2">AI時代</td><td>バイブコーディング</td><td>言葉で頼んで、すぐ作る（試作向き）</td></tr>
+        <tr><td>仕様駆動開発</td><td>先に「仕様」を書いてから、AIに作らせる（本番向き）</td></tr>
+      </table></div>
+      <p class="note">今日の ①つくる → ②貯める → ③改善する は、アジャイル開発の1周です。仕様駆動開発の4ステップは「仕様（何を作るか）→ 計画（どう作るか）→ タスク（小さく分ける）→ 実装」。手順4で「ミニ仕様」を書き、午後のAIエージェントのデモでは「指示書＝仕様書」を渡します。</p>
+
+      <h4>初級から上級までの道のり（今日1日でひととおり）</h4>
+      <div class="lv">
+        <div><span>初級</span><b>つくる・修正する</b><small>AIで作って、GitHubに置いて、Vercelで公開</small></div>
+        <div><span>中級</span><b>貯める</b><small>Supabase（データベース）につなぐ</small></div>
+        <div><span>上級</span><b>改善する・任せる</b><small>声で直す／AIエージェントに任せる</small></div>
+      </div>
+      <p class="note">各コースの詳しい手順は <a href="/" target="_blank" rel="noopener">練習サイト（初級・中級）</a> にもあります。研修のあとは、このサイトと練習サイトを見ながら進めてください。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="2">
+    <button class="stp-head" type="button"><span class="stp-num">2</span><span class="stp-title">アイスブレイク：困りごと → AIで作ってみたいもの</span><span class="stp-min">5分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <ol class="steps">
+        <li><b>1分</b>：授業や仕事で「困っていること」を1つ思い浮かべる</li>
+        <li><b>1分</b>：AIの3つの得意のどれで解決できそうか考え、「作ってみたいもの」を1行で書く</li>
+        <li><b>3分</b>：となりの人と見せ合う</li>
+      </ol>
+      <div class="lv tokui">
+        <div><span>得意 1</span><b>見える化（図にする）</b><small>例：世界史の年代と地理を、写真つきの地図で把握する</small></div>
+        <div><span>得意 2</span><b>シミュレーション</b><small>例：物理の運動エネルギーを、動かして試す</small></div>
+        <div><span>得意 3</span><b>作り変える（自分に合う形に）</b><small>例：自分だけの英単語帳／古典を現代版の物語にする</small></div>
+      </div>
+      <p style="margin-top:12px"><a class="btn" href="board/" target="_blank" rel="noopener">みんなのボードに書く ▶</a></p>
+      <p class="note">ここで書いた1行が、手順4のAIへの最初の依頼文になります。生徒の名前など個人情報は書かないでください。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <h3 class="part">01　つくる・修正する<small>10:20〜12:00</small></h3>
+
+  <div class="stp-card" data-step="3">
+    <button class="stp-head" type="button"><span class="stp-num">3</span><span class="stp-title">アカウントを確かめる（GitHub・Vercel・Supabase）</span><span class="stp-min">3分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <ol style="line-height:1.9;padding-left:1.3em;margin:0">
+        <li><a href="https://github.com/login" target="_blank" rel="noopener">GitHub</a>：プログラムを保管する場所（履歴つきの保管庫）</li>
+        <li><a href="https://vercel.com/login" target="_blank" rel="noopener">Vercel</a>：GitHubに置いたものを、自動でWebに公開してくれる場所（Continue with GitHub）</li>
+        <li><a href="https://supabase.com/dashboard" target="_blank" rel="noopener">Supabase</a>：データを貯める倉庫（午後に使います）</li>
+      </ol>
+      <p class="note">3つともログインできればOK。まだの方は、その場で作れます（GitHub → Vercel → Supabase の順。Vercel と Supabase は「GitHubで続ける」でOK）。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="4">
+    <button class="stp-head" type="button"><span class="stp-num">4</span><span class="stp-title">ミニ仕様を書いて、AIと一緒に頼み方を作る</span><span class="stp-min">8分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <p>アイスブレイクの1行を、3行の「ミニ仕様」にします。〇〇を書きかえて、ふだん使っているAI（ChatGPT・Gemini・Claudeなど）に貼ってください。</p>
+<pre class="prompt" id="p1">学校で使うWebページ（アプリ）を作りたいです。
+作りたいもの：〇〇（アイスブレイクで書いた1行）
+だれが使う：〇〇（例：高校2年生が家で）
+何ができる：〇〇（例：単語を登録して、4択テストができる）
+どうなればOK：〇〇（例：スマホでも使えて、間違えた単語だけもう一度出る）
+作る前に、私に質問を3つしてください。答えたら、AIにWebページを作ってもらうためのプロンプトを一緒に作ってください。</pre>
+<button class="btn" data-copy="p1">頼み方をコピー</button>
+      <p class="note">AIの質問に答えていくと、頼み方（プロンプト）ができあがります。これが仕様駆動開発の「仕様」の小さい版です。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="5">
+    <button class="stp-head" type="button"><span class="stp-num">5</span><span class="stp-title">AIで作る：index.html を1ファイルで書いてもらう</span><span class="stp-min">8分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <div class="grid2"><div>
+<pre class="prompt" id="p2">上のプロンプトで、index.html の1ファイルだけで動くWebページを作ってください。
+CSSとJavaScriptも同じファイルに入れて、全文を1つのコードで返してください。</pre>
+<button class="btn" data-copy="p2">頼み方をコピー</button>
+      <p class="note">返ってきたコードは、右上のコピーボタンで全部コピーします。途中で切れたら「続きを書いて」と頼みます。</p>
+      </div><div><p class="note" style="margin:0">▶ 作業動画：AIに作ってもらう（練習サイトの例）</p><video controls preload="none" poster="/videos/v1.jpg" src="/videos/v1.mp4" style="width:100%;border-radius:8px;margin-top:6px"></video></div></div>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="6">
+    <button class="stp-head" type="button"><span class="stp-num">6</span><span class="stp-title">GitHubに置く：箱を作って index.html を保存</span><span class="stp-min">10分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <div class="grid2"><div>
+      <ol style="margin:0;padding-left:1.3em;line-height:1.9">
+        <li>「GitHubで新しく作る」を押す</li>
+        <li>名前は <b>my-app</b>（英数字なら自由）、<b>Add README を On</b> → Create repository</li>
+        <li><b>Add file → Create new file</b></li>
+        <li>名前は <b>index.html</b>、AIのコードを貼り付け</li>
+        <li><b>Commit changes...</b> → もう一度 <b>Commit changes</b></li>
+      </ol>
+      <p style="margin-top:10px"><a class="btn" href="https://github.com/new" target="_blank" rel="noopener">GitHubで新しく作る</a></p>
+      </div><div><p class="note" style="margin:0">▶ 作業動画：箱（リポジトリ）を作る</p><video controls preload="none" poster="/videos/v2.jpg" src="/videos/v2.mp4" style="width:100%;border-radius:8px;margin-top:6px"></video><p class="note" style="margin:10px 0 0">▶ 作業動画：index.html を置いて保存</p><video controls preload="none" poster="/videos/v3.jpg" src="/videos/v3.mp4" style="width:100%;border-radius:8px;margin-top:6px"></video></div></div>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="7">
+    <button class="stp-head" type="button"><span class="stp-num">7</span><span class="stp-title">Vercelで公開：自分のURLを開く</span><span class="stp-min">9分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <div class="grid2"><div>
+      <ol style="margin:0;padding-left:1.3em;line-height:1.9">
+        <li>「Vercelを開く」を押す</li>
+        <li>my-app の <b>Import</b>（出ないときは左の選択で自分のGitHubの名前）</li>
+        <li>何も変えずに <b>Deploy</b></li>
+        <li>Continue to Project → Domains の下の <b>URL</b> を開く</li>
+      </ol>
+      <p style="margin-top:10px"><a class="btn" href="https://vercel.com/new" target="_blank" rel="noopener">Vercelを開く</a></p>
+      </div><div><p class="note" style="margin:0">▶ 作業動画：Vercelで公開する</p><video controls preload="none" poster="/videos/v4.jpg" src="/videos/v4.mp4" style="width:100%;border-radius:8px;margin-top:6px"></video></div></div>
+      <p class="pairtip">🙌 <b>公開できたら手を挙げてください！</b> ここまでで「初級」の半分です。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="8">
+    <button class="stp-head" type="button"><span class="stp-num">8</span><span class="stp-title">修正する：AIに直してもらい、差し替える</span><span class="stp-min">15分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <p>作ったら終わりではなく、<b>「直して、また公開する」</b>までが1セットです。直したいところを<b>1つだけ</b>選んで頼みます。</p>
+      <div class="grid2"><div>
+<pre class="prompt" id="p3">いまの index.html を、次のように直してください。
+直したいところ：〇〇（例：文字をもっと大きく／正解したら色が変わるように）
+ほかの部分はそのまま残し、直したあとの index.html の全文を返してください。</pre>
+<button class="btn" data-copy="p3">直し方の頼み方をコピー</button>
+      <ol style="margin:12px 0 0;padding-left:1.3em;line-height:1.9">
+        <li>新しいコードを全部コピー</li>
+        <li>GitHubで index.html を開き、右上の<b>鉛筆マーク</b></li>
+        <li>Ctrl+A（Macは ⌘+A）で全部選んで、貼りかえ → <b>Commit changes</b></li>
+        <li>1分待って、自分のURLを<b>再読み込み</b></li>
+      </ol>
+      </div><div><p class="note" style="margin:0">▶ 作業動画：AIに頼んで直す</p><video controls preload="none" poster="/videos/v5.jpg" src="/videos/v5.mp4" style="width:100%;border-radius:8px;margin-top:6px"></video></div></div>
+      <p class="note">同じAIのチャットで続けて頼むと、前のやりとりを覚えているので話が早いです。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="9">
+    <button class="stp-head" type="button"><span class="stp-num">9</span><span class="stp-title">困ったら、前の版に戻す（失敗しても大丈夫）</span><span class="stp-min">5分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <p>GitHubには、<b>いつ・何を変えたかが全部残っています</b>。直して壊れても、前の版に戻せます。</p>
+      <div class="grid2">
+        <div class="mini"><b>いちばん早い：Vercelで戻す</b><ol style="margin:6px 0 0;padding-left:1.3em"><li>Vercelのプロジェクト → <b>Deployments</b></li><li>前に動いていた版の右の「…」→ <b>Instant Rollback</b>（または Promote to Production）</li></ol></div>
+        <div class="mini"><b>GitHubで中身を戻す</b><ol style="margin:6px 0 0;padding-left:1.3em"><li>index.html を開き、右上の <b>History</b></li><li>前の版を開いて中身をコピー → 鉛筆マークで貼りかえ → Commit</li></ol></div>
+      </div>
+      <p class="note">「戻せる」と分かっていると、思い切って直せます。これが③改善するの土台になります。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="10">
+    <button class="stp-head" type="button"><span class="stp-num">10</span><span class="stp-title">見せ合う：ボードにURLを送り、説明し合う</span><span class="stp-min">10分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <p>公開したURLをボードに送り、1人1分で説明します。聞く人は「いいね」と「質問」を1つずつ返します。</p>
+      <ul style="line-height:1.9;margin:0;padding-left:1.3em"><li>どんな困りごとを助けるアプリ？</li><li>どこを直した？</li><li>AIとのやりとりで、うまくいったこと・困ったこと</li></ul>
+      <p style="margin-top:10px"><a class="btn" href="board/#app" target="_blank" rel="noopener">ボードにURLを送る ▶</a></p>
+      <p class="note">うまく作れなかった方も「ここまでできた」「ここで止まった」を話せばOKです。午後もこのアプリを育てます。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <h3 class="part">02　貯める<small>13:00〜13:50</small></h3>
+
+  <div class="card">
+    <h3>📘 データベース・Supabase・RLS って？</h3>
+    <p style="margin:0 0 6px"><b>データベース</b>：みんなの書き込みが1行ずつ貯まる表。アプリから自動で書き込めるのが、スプレッドシートとの違いです。<b>Supabase</b>は、データベースをすぐ使えるようにしてくれる無料サービス（1人2つまで）です。</p>
+    <ul style="margin:0;padding-left:1.3em"><li><b>公開キー</b>（sb_publishable_…）＝玄関の鍵。アプリのHTMLに貼ってOK</li><li><b>RLS</b>＝中に入ったあとの決まり。今日は「読む・書く：だれでも／直す・消す：管理者だけ」</li><li><b>秘密キー</b>（sb_secret_…）＝決まりを無視できる合鍵。<b>HTMLにもAIにも絶対に貼らない</b></li></ul>
+    <p class="note">THREADSでも、生徒の学籍番号の持ち方や、要配慮個人情報を保存前に止める仕組みなど、「何を・どう貯めるか」をいちばん大切にしています。</p>
+  </div>
+
+  <div class="stp-card" data-step="11">
+    <button class="stp-head" type="button"><span class="stp-num">11</span><span class="stp-title">Supabaseでプロジェクトを作る</span><span class="stp-min">5分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <ol class="steps">
+        <li><a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com/dashboard</a> を開いてログイン</li>
+        <li><b>New project</b> を押す</li>
+        <li>Project name：<code>my-app</code>（自由）</li>
+        <li>Database Password：<b>Generate a password</b> を押し、自分だけのメモに保存（このサイトやAIには貼らない）</li>
+        <li>Region：<b>Asia-Pacific</b>（東京）のまま → <b>Create new project</b>（1〜2分待つ）</li>
+      </ol>
+      <p class="note">無料プランは2つまで。すでに2つ使っている方は、今あるプロジェクトの中に表を作ってもOKです。</p>
+      <figure style="margin:12px 0 0"><img src="/videos/supabase-1-project.gif" alt="プロジェクトを作る" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)"><figcaption class="note">▶ 録画：プロジェクトを作る（録画は有料の組織で撮ったため、費用の確認画面が出ています。無料プランでは出ません）</figcaption></figure>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="12">
+    <button class="stp-head" type="button"><span class="stp-num">12</span><span class="stp-title">「使ってみた声」を貯める表を作る（SQLを貼るだけ）</span><span class="stp-min">4分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <p>左のメニューの <b>SQL Editor</b> → 下の文を全部貼る → 右下の <b>Run</b>。「Success. No rows returned」と出ればOKです。</p>
+      <pre class="prompt" id="sqlVoice" style="font-family:ui-monospace,Menlo,monospace;font-size:13px">-- アプリを「使ってみた声」を貯める表
+create table if not exists public.app_voice (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  nickname text not null default '名無し' check (char_length(nickname) between 1 and 20),
+  stars smallint not null check (stars between 1 and 5),
+  good text not null default '' check (char_length(good) <= 200),
+  wish text not null default '' check (char_length(wish) <= 200),
+  hidden boolean not null default false
+);
+
+-- RLS（見られる人・書ける人の制限）：基本は全部禁止にして、必要なものだけ許可
+alter table public.app_voice enable row level security;
+
+-- 読む：だれでも（非表示にしたものは除く）
+create policy "read_voice" on public.app_voice
+  for select to anon, authenticated using (hidden = false);
+
+-- 書く：だれでも（文字数・★1〜5の制限つき）。直す・消すは管理者だけ
+create policy "write_voice" on public.app_voice
+  for insert to anon, authenticated with check (hidden = false);
+
+grant select, insert on public.app_voice to anon, authenticated;</pre>
+      <button class="btn" data-copy="sqlVoice">SQLをコピー</button>
+      <figure style="margin:12px 0 0"><img src="/videos/supabase-2-sql.gif" alt="SQL Editorに貼って Run" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)"><figcaption class="note">▶ 録画：SQL Editorに貼って Run（録画の表の名前は map_reviews ですが、手順は同じです）</figcaption></figure>
+      <p class="note">列は ★（stars）・よかったところ（good）・直してほしいところ（wish）。この「直してほしいところ」が、③改善するの材料になります。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="13">
+    <button class="stp-head" type="button"><span class="stp-num">13</span><span class="stp-title">つなぐための「住所」と「鍵」をコピー</span><span class="stp-min">3分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <ol class="steps">
+        <li>画面の上の <b>Connect</b> を押す</li>
+        <li>下のほうに出ている <b>2行</b>（<code>…SUPABASE_URL=https://○○○.supabase.co</code> と <code>…PUBLISHABLE_KEY=sb_publishable_…</code>）をコピー</li>
+        <li>メモ帳に貼っておく</li>
+      </ol>
+      <figure style="margin:12px 0 0"><img src="/videos/supabase-3-connect.gif" alt="Connect → 2行をコピー" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)"><figcaption class="note">▶ 録画：Connect → 2行をコピー</figcaption></figure>
+      <div class="warn"><b>使うのは publishable key（公開キー）だけ。</b> <code>sb_secret_</code> で始まる secret key（秘密キー）は、HTMLにもAIにも絶対に貼らないでください。</div>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="14">
+    <button class="stp-head" type="button"><span class="stp-num">14</span><span class="stp-title">AIに「使ってみた声」の欄を足してもらい、差し替える</span><span class="stp-min">10分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <p>GitHubで自分の <code>index.html</code> を開き、全文をコピーします。下の頼み方の「ここに貼る」を書きかえ、最後に index.html を貼ってAIに送ります。</p>
+      <pre class="prompt" id="pVoice">次の index.html に「使ってみた声」の欄を追加してください。今のデザインと機能はそのまま残してください。
+
+【追加する機能】
+・ページのいちばん下に、ニックネーム（20文字まで）、★1〜5、よかったところ（200文字まで）、直してほしいところ（200文字まで）を入力して「送る」
+・送った声は Supabase のテーブル app_voice に保存する（列：nickname, stars, good, wish）
+・その下に、貯まった声の件数、平均★、新しい順の一覧を表示する
+
+【つなぎ方】
+・supabase-js を CDN（https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2）で読み込む
+・接続情報（SupabaseのConnectでコピーした2行）：ここに貼る
+
+【出力】
+・index.html の1ファイルのまま、全文を1つのコードで返してください
+
+（ここに今の index.html を貼る）</pre>
+      <button class="btn" data-copy="pVoice">頼み方をコピー</button>
+      <p class="note">返ってきたコードを、手順8と同じように GitHub の鉛筆マークで貼りかえて Commit。1分ほどで自動で公開しなおされます。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="15">
+    <button class="stp-head" type="button"><span class="stp-num">15</span><span class="stp-title">書き合って、Supabaseに貯まったか確かめる</span><span class="stp-min">8分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <ol class="steps">
+        <li><a href="board/#app" target="_blank" rel="noopener">ボード</a>から、ほかの先生のアプリを開いて使ってみる</li>
+        <li>それぞれのアプリの「使ってみた声」に、よかったところと直してほしいところを書く（2〜3件）</li>
+        <li>自分のSupabaseの <b>Table Editor</b> → <code>app_voice</code> を開く（右上の更新ボタン）</li>
+        <li>声が増えていれば成功！</li>
+      </ol>
+      <figure style="margin:12px 0 0"><img src="/videos/supabase-6-check.gif" alt="Table Editorで1行貯まったのを確かめる" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--line)"><figcaption class="note">▶ 録画：Table Editor で1行貯まったのを確かめる</figcaption></figure>
+      <details class="card" style="margin-top:10px"><summary><b>うまくいかないとき</b></summary>
+        <ul>
+          <li><b>送っても増えない</b>：Project URL と Publishable key の貼り間違い（前後の空白や「ここに貼る」が残っていないか）</li>
+          <li><b>「row-level security」「permission denied」と出る</b>：手順12のSQLを、最後の行まで実行したか</li>
+          <li><b>画面が真っ白</b>：AIのコードが途中で切れている。「続きを書いて」か、もう一度作ってもらう。手順9で前の版に戻してもOK</li>
+          <li><b>secret key を貼ってしまった</b>：すぐにSupabaseの Settings → API Keys でそのキーを無効にして、藤原に声をかける</li>
+        </ul>
+      </details>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="16">
+    <button class="stp-head" type="button"><span class="stp-num">16</span><span class="stp-title">貯まると何が見える？（分析デモ・非認知の例）</span><span class="stp-min">10分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <p>スライダーで件数を増やすと、グラフと「わかること」が<b>「感想 → 傾向 → 発見」</b>と変わっていきます。②の「溶解度の実験室」には、自信と正解の組み合わせ・粘り強さ・感想の分類など、<b>非認知</b>の見え方の例があります。</p>
+      <p><a class="btn" href="/data/" target="_blank" rel="noopener">分析デモを開く ▶</a> <a class="btn ghost" href="board/?show=1" target="_blank" rel="noopener">今日のボードの集計を見る</a></p>
+      <p class="note">デモのデータは練習用の架空データです。成績や評価には使いません。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <h3 class="part">03　改善する・任せる<small>14:00〜15:00</small></h3>
+
+  <div class="card">
+    <h3>🔁 THREADSの改善サイクル</h3>
+    <p style="margin:0">パイロットで使ってもらう → 先生方の声を聞く → AIで整理する → 直す → 公開する。11月にいただいた指摘も、この流れで1つずつ直してきました。いまから、自分のアプリでこの1周を体験します。</p>
+  </div>
+
+  <div class="stp-card" data-step="17">
+    <button class="stp-head" type="button"><span class="stp-num">17</span><span class="stp-title">貯まった声をAIに渡して、優先順位をつける</span><span class="stp-min">8分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <ol class="steps">
+        <li>自分のアプリに表示されている「使ってみた声」の一覧をコピーする（または Supabase の Table Editor → app_voice から書き出す）</li>
+        <li>下の頼み方と一緒にAIに貼る</li>
+      </ol>
+<pre class="prompt" id="pRank">私の作ったWebアプリに届いた「使ってみた声」です。
+直すべきところを、使う人にとっての大事さと、直しやすさで考えて、優先順位の高い順に3つ挙げてください。
+それぞれ「なぜ大事か」を1行で書いてください。
+
+（ここに声の一覧を貼る）</pre>
+      <button class="btn" data-copy="pRank">頼み方をコピー</button>
+      <p class="note">AIの順番をそのまま使わなくてOK。最後に何を直すか決めるのは、作った人です。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="18">
+    <button class="stp-head" type="button"><span class="stp-num">18</span><span class="stp-title">1か所だけ直して、公開しなおす</span><span class="stp-min">12分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+<pre class="prompt" id="pFix">さきほどの1番目を直します。
+いまの index.html を次に貼るので、ほかの部分（「使ってみた声」の欄も）はそのまま残して、直したあとの index.html の全文を返してください。
+
+（ここに今の index.html を貼る）</pre>
+      <button class="btn" data-copy="pFix">頼み方をコピー</button>
+      <ol style="margin:12px 0 0;padding-left:1.3em;line-height:1.9">
+        <li>GitHub の鉛筆マークで貼りかえ → Commit</li>
+        <li>1分待って、自分のURLを再読み込み</li>
+        <li>声をくれた先生に「ここを直しました」と伝える</li>
+      </ol>
+      <p class="pairtip">🎉 これで <b>作る → 貯める → 改善する</b> の1周、アジャイル開発の1回分が完了です。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="19">
+    <button class="stp-head" type="button"><span class="stp-num">19</span><span class="stp-title">AIエージェントを知る：得意・苦手の一覧</span><span class="stp-min">10分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <p><b>AIエージェント</b>は、答えるだけでなく<b>作業そのものを代わりにやってくれるAI</b>です。今日手でやった「作る・置く・公開する・貯める」を、まとめて任せられるものも出てきました。</p>
+      <div class="tbl"><table>
+        <tr><th>エージェント</th><th>得意</th><th>苦手・注意</th></tr>
+        <tr><td><b>Claude Code</b></td><td>アプリを作り、GitHub・Supabase・Vercelまで自分で操作する</td><td>最初のつなぎ込みに準備がいる</td></tr>
+        <tr><td><b>Claude in Chrome</b></td><td>ブラウザの画面を人の代わりにクリック・入力</td><td>速さは人と同じくらい。決済やパスワード入力はしない</td></tr>
+        <tr><td><b>Claude（ファイル作業）</b></td><td>手元の資料・表の整理やまとめ</td><td>アプリの公開は苦手</td></tr>
+        <tr><td><b>ChatGPT Agent</b></td><td>Webを調べて、予約やフォームの入力まで</td><td>最後の確定は人が行う</td></tr>
+        <tr><td><b>Muse（Meta）</b></td><td>個人の用事を代行。ブラウザ・ファイルを使い、アプリを閉じても作業を続ける</td><td>まずアメリカで提供開始。日本ではまだ使えない可能性が高い</td></tr>
+        <tr><td><b>Manus</b></td><td>目標を渡すと、調べ物から公開できるアプリまで完成させる</td><td>作ったものがManusの中に残りやすい</td></tr>
+        <tr><td><b>Replit Agent</b></td><td>文章だけで、データベースつきのアプリを公開</td><td>Replitの外に持ち出すのに手間がかかる</td></tr>
+        <tr><td><b>Genspark</b></td><td>調べ物・スライド・資料づくり</td><td>アプリづくりや自動化は得意ではない</td></tr>
+        <tr><td><b>Perplexity Comet</b></td><td>AIつきブラウザで、調べて比べる</td><td>作る・公開するは担当外</td></tr>
+        <tr><td><b>Devin・Cursor</b></td><td>エンジニア向けの開発作業</td><td>先生方が最初に使うには難しい</td></tr>
+      </table></div>
+      <p class="note">選ぶときの目安：<b>学校のデータは、学校で持つ</b>。作ったものが自分たちのGitHub・Supabaseに残るものを選ぶと、あとから直したり引き継いだりできます。（2026年12月時点の情報です）</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="20">
+    <button class="stp-head" type="button"><span class="stp-num">20</span><span class="stp-title">デモ：依頼ひとつで、全部できあがる（Claude Code）</span><span class="stp-min">15分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <p>藤原がClaude Codeに、下の<b>指示書</b>を1つだけ渡します。AIが「コードを書く → GitHubに置く → Supabaseに表を作ってつなぐ → Vercelで公開する」を続けて行い、最後に公開URLが出てきます。</p>
+<pre class="prompt" id="pSpec"># 指示書：部活の練習記録アプリ
+
+## 1. 仕様（何を作るか）
+- 使う人：部活動の生徒と顧問の先生
+- できること：日付・練習メニュー・時間（分）・調子（★1〜5）・ひとことを記録する。記録の一覧と、メニューごとの合計時間のグラフを見る
+- どうなればOK：スマホで使える／記録するとすぐ一覧とグラフに出る／名前など個人情報は入れない
+
+## 2. 計画（どう作るか）
+- index.html の1ファイル（supabase-js は CDN で読み込む）
+- データは Supabase のプロジェクト「tomiichi-demo」に、新しい表 practice_logs を作って貯める
+- RLS は「読む・書く：だれでも／直す・消す：管理者だけ」。公開キー（publishable key）だけを使う
+
+## 3. タスク
+1. Supabase に表 practice_logs を作り、RLS を設定する
+2. index.html を作る
+3. GitHub に新しいリポジトリ tomiichi-practice-log を作って置く
+4. Vercel で本番公開する
+5. 公開URLで1件記録し、Supabase に入ったか確かめる
+6. 最後に、公開URLとやったことを日本語で報告する
+
+## 4. 守ること
+- secret key（秘密キー）は使わない・どこにも書かない
+- ほかのプロジェクトやリポジトリには触らない</pre>
+      <button class="btn ghost" data-copy="pSpec">指示書をコピー</button>
+      <div class="mini hl" style="margin-top:12px"><b>伝えたいこと</b><br>午前に手でやった①〜③が、依頼ひとつで終わる時代になりました。だからこそ大事なのは、<b>「何を作りたいか」を決めて言葉にする力（仕様）</b>と、<b>任せる範囲を決めて、最後は人が確かめること</b>です。</div>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <h3 class="part">おわりに<small>14:50〜15:00</small></h3>
+
+  <div class="stp-card" data-step="21">
+    <button class="stp-head" type="button"><span class="stp-num">21</span><span class="stp-title">感想を書く・次の一歩を決める</span><span class="stp-min">10分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <p>満足度・「自分でもできそう」・学校で貯めたいデータ・感想を書くと、その場でみんなの画面に貯まっていきます。</p>
+      <p><a class="btn" href="kansou/" target="_blank" rel="noopener">感想を書く ▶</a></p>
+      <div class="mini hl"><b>次の一歩：TOMIICHIのAIチームとして</b><br>・今日のアプリを、生徒や同僚に1回使ってもらい、声を貯める<br>・「こんなツール作ってみました」を、チームで見せ合う<br>・分からないことは、いつでも藤原に聞いてください</div>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！ ▶</button></div>
+    </div>
+  </div>
+
+</section>
+</main>
+<div id="toast" style="display:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#333;color:#fff;padding:8px 16px;border-radius:8px;z-index:60"></div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=async function(){var t=document.getElementById(b.dataset.copy).innerText;try{await navigator.clipboard.writeText(t);var o=document.getElementById('toast');o.textContent='コピーしました';o.style.display='block';clearTimeout(o._h);o._h=setTimeout(function(){o.style.display='none'},1600);}catch(e){}}});
+</script>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('#steps .stp-card'));
+  var KEY='vc-tmc-done', done={};
+  try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+  function paint(){
+    var n=0;cards.forEach(function(c){var d=!!done[c.dataset.step];c.classList.toggle('done',d);c.querySelector('.stp-state').textContent=d?'✓ できた':'';if(d)n++;});
+    document.getElementById('stpCount').textContent=n+' / '+cards.length;
+    document.querySelector('.stp-bar i').style.width=(n/cards.length*100)+'%';
+  }
+  function pop(btn,big){
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var r=btn.getBoundingClientRect(),w=document.createElement('div');w.className='pop-wrap';
+    w.style.left=(r.left+r.width/2)+'px';w.style.top=(r.top+r.height/2)+'px';
+    var cols=['#05a8dd','#f59e0b','#ef4444','#10b981','#8b5cf6','#ec4899','#facc15'],n=big?90:40;
+    for(var i=0;i<n;i++){var e=document.createElement('i');e.className='pop-p';var a=Math.random()*Math.PI*2,d=(big?160:90)+Math.random()*(big?260:140);
+      e.style.background=cols[i%cols.length];e.style.setProperty('--dx',Math.cos(a)*d+'px');e.style.setProperty('--dy',(Math.sin(a)*d-60)+'px');e.style.setProperty('--r',(Math.random()*720-360)+'deg');
+      e.style.animationDuration=(0.8+Math.random()*0.6)+'s';w.appendChild(e);}
+    
+    document.body.appendChild(w);setTimeout(function(){w.remove()},1600);
+  }
+  function open(c,scroll){cards.forEach(function(x){x.classList.toggle('open',x===c)});if(scroll)c.scrollIntoView({behavior:'smooth',block:'start'});}
+  cards.forEach(function(c,i){
+    c.querySelector('.stp-head').onclick=function(){if(c.classList.contains('open')){c.classList.remove('open')}else{open(c,false)}};
+    c.querySelector('.stp-done').onclick=function(){var b=this;done[c.dataset.step]=1;save();paint();
+      var all=cards.every(function(x){return done[x.dataset.step]});pop(b,all);
+      c.classList.add('justdone');setTimeout(function(){c.classList.remove('justdone')},600);
+      if(cards[i+1])setTimeout(function(){open(cards[i+1],true)},550);};
+  });
+  document.getElementById('stpReset').onclick=function(){done={};save();paint();open(cards[0],true);};
+  paint();
+  var first=cards.filter(function(c){return !done[c.dataset.step]})[0]||cards[cards.length-1];open(first,false);
+})();
+</script>
+</body>
+</html>

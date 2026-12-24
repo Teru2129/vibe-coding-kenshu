@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>みんなのボード｜TOMIICHI バイブコーディング研修</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+:root{--brand:#1b6fd6;--teal:#155bb0;--teal-d:#0f4790}
+header{background:#0b1f3a}
+.tabs{display:flex;gap:8px;margin:0 0 14px}.tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.kpis div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpis b{display:block;font-size:30px;font-weight:900;color:var(--teal-d);line-height:1.2}.kpis small{color:var(--mute);font-size:12px}
+.bar{display:grid;grid-template-columns:9em 1fr 2.5em;align-items:center;gap:8px;font-size:14px;margin:6px 0}
+.bar .t{background:#eef3f8;border-radius:6px;height:18px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--brand)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.c .k{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--brand);border-radius:99px;padding:1px 10px}
+.c .k.s{background:#e8553e}.c .k.r{background:#6c5ce7}.c .k.o{background:#6b7280}
+.c p{margin:6px 0 0}.c .q{color:var(--mute);font-size:14px}.c .n{font-size:12px;color:var(--mute);margin-top:8px}
+.c a{word-break:break-all;font-weight:700}
+.msgx{font-weight:700;margin-top:8px}.ok{color:#047857}.ng{color:#b91c1c}
+@media(max-width:700px){.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>みんなのボード</h1><span class="sub">TOMIICHI バイブコーディング研修｜書くと、その場で貯まっていきます</span><a href="../" style="margin-left:auto;color:#fff;font-size:13px">← 研修サイトへ</a></header>
+<main>
+<div class="tabs"><button data-t="komari" class="on">① 困りごと → 作ってみたいもの</button><button data-t="app">② できたアプリ</button></div>
+
+<div class="grid2" id="fKomari">
+  <div class="card">
+    <h3>困りごとを1つ書く（アイスブレイク）</h3>
+    <label>ニックネーム（20文字まで）</label><input id="kNick" maxlength="20" placeholder="例：ふじ">
+    <label>授業や仕事で困っていること（200文字まで）</label><textarea id="kKomari" maxlength="200" placeholder="例：英単語を覚えるのに、市販の単語帳だと自分のクラスに合わない"></textarea>
+    <label>AIのどの得意で解決できそう？</label>
+    <select id="kTokui"><option>見える化</option><option>シミュレーション</option><option>作り変える</option><option>その他</option></select>
+    <label>AIで作ってみたいもの（1行・200文字まで）</label><input id="kTsuku" maxlength="200" placeholder="例：授業で出た単語だけで作る、自分専用の英単語テスト">
+    <p style="margin-top:12px"><button class="btn" id="kSend">ボードに貼る</button></p>
+    <div class="msgx" id="kMsg"></div>
+    <p class="note">生徒の名前など、個人情報は書かないでください。</p>
+  </div>
+  <div class="card" id="stats">
+    <h3>いま貯まっているもの</h3>
+    <div class="kpis"><div><b id="nK">0</b><small>困りごと</small></div><div><b id="nA">0</b><small>できたアプリ</small></div><div><b id="nTop">-</b><small>いちばん多い得意</small></div></div>
+    <div id="bars"></div>
+    <p class="note">1件は「ひとりの困りごと」。貯まると「この学校で多い困りごと」が見えてきます。</p>
+  </div>
+</div>
+
+<div class="card" id="fApp" hidden>
+  <h3>できたアプリのURLを送る</h3>
+  <div class="row">
+    <div><label>ニックネーム</label><input id="aNick" maxlength="20" placeholder="例：ふじ"></div>
+    <div><label>アプリの名前・ひとこと</label><input id="aTitle" maxlength="200" placeholder="例：授業の単語だけテスト"></div>
+  </div>
+  <label>公開URL（https:// で始まるもの）</label><input id="aUrl" maxlength="300" placeholder="https://my-app-xxxx.vercel.app">
+  <p style="margin-top:12px"><button class="btn" id="aSend">URLを送る</button></p>
+  <div class="msgx" id="aMsg"></div>
+</div>
+
+<h3 id="listTitle" style="margin:20px 0 10px">みんなの困りごと → 作ってみたいもの</h3>
+<div class="cards" id="list"></div>
+</main>
+<script>
+const SB='https://jlcvrwamtsjzdvpnczii.supabase.co',KEY='sb_publishable_4qOIxoIVb2NTaGTdWt2DpQ_iqdmzq62',H={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'};
+const S='tomiichi-1225',T=SB+'/rest/v1/tmc_board';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tab=location.hash==='#app'?'app':'komari',rows=[];
+function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  $('fKomari').hidden=t!=='komari';$('fApp').hidden=t!=='app';
+  $('listTitle').textContent=t==='komari'?'みんなの困りごと → 作ってみたいもの':'みんなのアプリ';render();}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+const kc={'見える化':'','シミュレーション':'s','作り変える':'r','その他':'o'};
+function render(){
+  const K=rows.filter(r=>r.kind==='komari'),A=rows.filter(r=>r.kind==='app');
+  $('nK').textContent=K.length;$('nA').textContent=A.length;
+  const cnt={};K.forEach(r=>cnt[r.tokui||'その他']=(cnt[r.tokui||'その他']||0)+1);
+  const ks=['見える化','シミュレーション','作り変える','その他'],mx=Math.max(1,...ks.map(k=>cnt[k]||0));
+  const top=ks.filter(k=>cnt[k]).sort((a,b)=>cnt[b]-cnt[a])[0];$('nTop').textContent=top||'-';
+  $('bars').innerHTML=ks.map(k=>`<div class="bar"><span>${k}</span><div class="t"><i style="width:${(cnt[k]||0)/mx*100}%"></i></div><b>${cnt[k]||0}</b></div>`).join('');
+  const L=tab==='komari'?K:A;
+  $('list').innerHTML=L.length?L.map(r=>tab==='komari'
+    ?`<div class="c"><span class="k ${kc[r.tokui]??'o'}">${esc(r.tokui||'その他')}</span><p class="q">困りごと：${esc(r.komari||'')}</p><p><b>${esc(r.tsukuritai)}</b></p><div class="n">${esc(r.nickname)}</div></div>`
+    :`<div class="c"><p><b>${esc(r.tsukuritai||'（名前なし）')}</b></p><p><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a></p><div class="n">${esc(r.nickname)}</div></div>`).join('')
+    :'<p class="note">まだありません。最初の1件を書いてみましょう。</p>';
+}
+async function load(){try{const r=await fetch(T+'?select=kind,nickname,komari,tokui,tsukuritai,url,created_at&session=eq.'+S+'&order=id.desc&limit=500',{headers:H});const d=await r.json();if(Array.isArray(d)){rows=d;render();}}catch(e){}}
+async function post(o,msg){msg.className='msgx';msg.textContent='送信中…';
+  try{const r=await fetch(T,{method:'POST',headers:{...H,Prefer:'return=minimal'},body:JSON.stringify({session:S,...o})});if(!r.ok)throw 0;msg.className='msgx ok';msg.textContent='貼りました！';load();return true}
+  catch(e){msg.className='msgx ng';msg.textContent='送れませんでした。入力を確かめて、もう一度押してください。';return false}}
+$('kSend').onclick=async()=>{const t=$('kTsuku').value.trim();if(!t){$('kMsg').className='msgx ng';$('kMsg').textContent='「作ってみたいもの」を書いてください';return}
+  if(await post({kind:'komari',nickname:$('kNick').value.trim()||'名無し',komari:$('kKomari').value.trim()||null,tokui:$('kTokui').value,tsukuritai:t},$('kMsg'))){$('kKomari').value='';$('kTsuku').value='';}};
+$('aSend').onclick=async()=>{const u=$('aUrl').value.trim();if(!/^https:\/\//.test(u)){$('aMsg').className='msgx ng';$('aMsg').textContent='https:// で始まるURLを貼ってください';return}
+  if(await post({kind:'app',nickname:$('aNick').value.trim()||'名無し',tsukuritai:$('aTitle').value.trim()||null,url:u},$('aMsg'))){$('aUrl').value='';}};
+setTab(tab);load();setInterval(load,5000);
+if(new URLSearchParams(location.search).get('show'))$('stats').scrollIntoView();
+</script>
+</body>
+</html>

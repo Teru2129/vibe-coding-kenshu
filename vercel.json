@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/tomiichi",
+      "destination": "/tomiichi/",
+      "permanent": false
+    },
+    {
       "source": "/kgu",
       "destination": "/kgu/",
       "permanent": false

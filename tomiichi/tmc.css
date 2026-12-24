@@ -29,9 +29,6 @@ header.tm-bar,header.tm-sub{position:sticky;top:0;z-index:20;display:flex;align-
 
 /* 表紙（indigo＋糸のグリッド） */
 .hero{position:relative;overflow:hidden;background:var(--indigo);color:var(--paper)}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='420' viewBox='0 0 1200 420'%3E%3Cg fill='none' stroke='%23C9C4F0' stroke-width='1'%3E%3Cpath d='M0 300 C300 260 500 360 820 300 S1100 250 1200 290'/%3E%3Cpath d='M0 340 C260 320 560 400 860 340 S1100 300 1200 330'/%3E%3Cpath d='M0 380 C340 360 600 420 900 380 S1120 350 1200 372'/%3E%3Cpath d='M760 0 C740 140 820 260 780 420'/%3E%3Cpath d='M880 0 C900 160 840 280 880 420'/%3E%3Cpath d='M1000 0 C980 120 1040 300 1000 420'/%3E%3Cpath d='M1110 0 C1130 150 1080 260 1120 420'/%3E%3C/g%3E%3C/svg%3E");
-  background-size:cover;background-position:right bottom}
 .hero-in{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:56px var(--s3) 48px}
 .hero .eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--lavender);letter-spacing:.06em}
 .hero h2{word-break:keep-all;font-size:clamp(30px,5vw,48px);line-height:1.2;margin:var(--s1) 0 var(--s2);font-weight:700;color:var(--paper)}

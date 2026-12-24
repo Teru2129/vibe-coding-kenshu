@@ -21,7 +21,7 @@
     <li class="arw" aria-hidden="true">▶</li>
     <li data-go="store"><b>02</b><span>貯める<small>Supabase</small></span></li>
     <li class="arw" aria-hidden="true">▶</li>
-    <li data-go="improve"><b>03</b><span>任せる<small>改善・AIエージェント</small></span></li>
+    <li data-go="improve"><b>03</b><span>任せる<small>AIエージェント・声で直す</small></span></li>
   </ul>
   <div class="cta"><a class="go" href="#intro" data-go="intro">ステップ1からはじめる ↓</a><a class="sub2" href="board/" target="_blank" rel="noopener">みんなのボード</a><a class="sub2" href="kansou/" target="_blank" rel="noopener">感想を書く</a></div>
 </div></div>
@@ -351,51 +351,10 @@ grant select, insert on public.app_voice to anon, authenticated;</pre>
   <div class="pane-next"><button class="btn" data-go="improve" type="button">次は ③ 任せる へ ▶</button></div>
 </div>
 <div class="pane" data-pane="improve">
-<h3 class="part"><span class="no">03</span>改善する・任せる<small>14:00〜15:00</small></h3>
-
-  <div class="card">
-    <h3>THREADSの改善サイクル</h3>
-    <p style="margin:0">パイロットで使ってもらう → 先生方の声を聞く → AIで整理する → 直す → 公開する。11月にいただいた指摘も、この流れで1つずつ直してきました。いまから、自分のアプリでこの1周を体験します。</p>
-  </div>
+<h3 class="part"><span class="no">03</span>任せる・声で直す<small>14:00〜14:50</small></h3>
 
   <div class="stp-card" data-step="17">
-    <button class="stp-head" type="button"><span class="stp-num">17</span><span class="stp-title">貯まった声をAIに渡して、優先順位をつける</span><span class="stp-min">8分</span><span class="stp-state"></span></button>
-    <div class="stp-body">
-      <ol class="steps">
-        <li>自分のアプリに表示されている「使ってみた声」の一覧をコピーする（または Supabase の Table Editor → app_voice から書き出す）</li>
-        <li>下の頼み方と一緒にAIに貼る</li>
-      </ol>
-<pre class="prompt" id="pRank">私の作ったWebアプリに届いた「使ってみた声」です。
-直すべきところを、使う人にとっての大事さと、直しやすさで考えて、優先順位の高い順に3つ挙げてください。
-それぞれ「なぜ大事か」を1行で書いてください。
-
-（ここに声の一覧を貼る）</pre>
-      <button class="btn" data-copy="pRank">頼み方をコピー</button>
-      <p class="note">AIの順番をそのまま使わなくてOK。最後に何を直すか決めるのは、作った人です。</p>
-      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
-    </div>
-  </div>
-
-  <div class="stp-card" data-step="18">
-    <button class="stp-head" type="button"><span class="stp-num">18</span><span class="stp-title">1か所だけ直して、公開しなおす</span><span class="stp-min">12分</span><span class="stp-state"></span></button>
-    <div class="stp-body">
-<pre class="prompt" id="pFix">さきほどの1番目を直します。
-いまの index.html を次に貼るので、ほかの部分（「使ってみた声」の欄も）はそのまま残して、直したあとの index.html の全文を返してください。
-
-（ここに今の index.html を貼る）</pre>
-      <button class="btn" data-copy="pFix">頼み方をコピー</button>
-      <ol style="margin:12px 0 0;padding-left:1.3em;line-height:1.9">
-        <li>GitHub の鉛筆マークで貼りかえ → Commit</li>
-        <li>1分待って、自分のURLを再読み込み</li>
-        <li>声をくれた先生に「ここを直しました」と伝える</li>
-      </ol>
-      <p class="pairtip">これで <b>作る → 貯める → 改善する</b> の1周、アジャイル開発の1回分が完了です。</p>
-      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
-    </div>
-  </div>
-
-  <div class="stp-card" data-step="19">
-    <button class="stp-head" type="button"><span class="stp-num">19</span><span class="stp-title">AIエージェントを知る：得意・苦手の一覧</span><span class="stp-min">10分</span><span class="stp-state"></span></button>
+    <button class="stp-head" type="button"><span class="stp-num">17</span><span class="stp-title">AIエージェントを知る：得意・苦手の一覧</span><span class="stp-min">10分</span><span class="stp-state"></span></button>
     <div class="stp-body">
       <p><b>AIエージェント</b>は、答えるだけでなく<b>作業そのものを代わりにやってくれるAI</b>です。今日手でやった「作る・置く・公開する・貯める」を、まとめて任せられるものも出てきました。</p>
       <div class="tbl"><table>
@@ -417,8 +376,8 @@ grant select, insert on public.app_voice to anon, authenticated;</pre>
     </div>
   </div>
 
-  <div class="stp-card" data-step="20">
-    <button class="stp-head" type="button"><span class="stp-num">20</span><span class="stp-title">デモ：依頼ひとつで全部できる・スキル・Chromeで聞き比べ</span><span class="stp-min">15分</span><span class="stp-state"></span></button>
+  <div class="stp-card" data-step="18">
+    <button class="stp-head" type="button"><span class="stp-num">18</span><span class="stp-title">デモ：依頼ひとつで全部できる・スキル・Chromeで聞き比べ</span><span class="stp-min">15分</span><span class="stp-state"></span></button>
     <div class="stp-body">
       <h4>① 依頼ひとつで、全部できあがる（Claude Code）</h4>
       <p>藤原がClaude Codeに、下の依頼文を1つだけ渡します。短い1行の依頼でも動きますが、学校で使うものは、このように決めておくと結果がぶれません。AIが「コードを書く → GitHubに置く → Supabaseに表を作ってつなぐ → Vercelで公開する」を続けて行い、最後に公開URLが出てきます。</p>
@@ -470,6 +429,47 @@ grant select, insert on public.app_voice to anon, authenticated;</pre>
       <button class="btn ghost" data-copy="pCmp">頼み方をコピー</button>
       <p class="note">最後に選ぶのは人です。各サービスの利用規約を守り、生徒の個人情報は入れません。</p>
       <div class="mini hl" style="margin-top:12px"><b>伝えたいこと</b><br>午前に手でやった①〜③が、依頼ひとつで終わる時代になりました。だからこそ大事なのは、<b>「何を作りたいか」を決めて言葉にする力（仕様）</b>と、<b>任せる範囲を決めて、最後は人が確かめること</b>です。</div>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>実例：THREADSの改善サイクル</h3>
+    <p style="margin:0">パイロットで使ってもらう → 先生方の声を聞く → AIで整理する → 直す → 公開する。11月にいただいた指摘も、この流れで1つずつ直してきました。最後に、自分のアプリでこの1周を体験します。Claude Codeを使う方は「app_voiceの声を読んで、いちばん大事な1つを直して公開して」の1行でも任せられます。</p>
+  </div>
+
+  <div class="stp-card" data-step="19">
+    <button class="stp-head" type="button"><span class="stp-num">19</span><span class="stp-title">貯まった声をAIに渡して、優先順位をつける</span><span class="stp-min">8分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+      <ol class="steps">
+        <li>自分のアプリに表示されている「使ってみた声」の一覧をコピーする（または Supabase の Table Editor → app_voice から書き出す）</li>
+        <li>下の頼み方と一緒にAIに貼る</li>
+      </ol>
+<pre class="prompt" id="pRank">私の作ったWebアプリに届いた「使ってみた声」です。
+直すべきところを、使う人にとっての大事さと、直しやすさで考えて、優先順位の高い順に3つ挙げてください。
+それぞれ「なぜ大事か」を1行で書いてください。
+
+（ここに声の一覧を貼る）</pre>
+      <button class="btn" data-copy="pRank">頼み方をコピー</button>
+      <p class="note">AIの順番をそのまま使わなくてOK。最後に何を直すか決めるのは、作った人です。</p>
+      <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
+    </div>
+  </div>
+
+  <div class="stp-card" data-step="20">
+    <button class="stp-head" type="button"><span class="stp-num">20</span><span class="stp-title">1か所だけ直して、公開しなおす</span><span class="stp-min">12分</span><span class="stp-state"></span></button>
+    <div class="stp-body">
+<pre class="prompt" id="pFix">さきほどの1番目を直します。
+いまの index.html を次に貼るので、ほかの部分（「使ってみた声」の欄も）はそのまま残して、直したあとの index.html の全文を返してください。
+
+（ここに今の index.html を貼る）</pre>
+      <button class="btn" data-copy="pFix">頼み方をコピー</button>
+      <ol style="margin:12px 0 0;padding-left:1.3em;line-height:1.9">
+        <li>GitHub の鉛筆マークで貼りかえ → Commit</li>
+        <li>1分待って、自分のURLを再読み込み</li>
+        <li>声をくれた先生に「ここを直しました」と伝える</li>
+      </ol>
+      <p class="pairtip">これで <b>作る → 貯める → 任せる → 声で直す</b> の1周、アジャイル開発の1回分が完了です。</p>
       <div class="stp-foot"><button class="btn stp-done" type="button">できた！次へ ▶</button></div>
     </div>
   </div>
